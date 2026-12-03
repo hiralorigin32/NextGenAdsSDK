@@ -24,6 +24,7 @@ import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
 import com.ogmediaapps.nextgen.ads.R
+import com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout
 import com.ogmediaapps.nextgen.ads.moreapps.NextGenMoreAppsManager
 import com.ogmediaapps.nextgen.ads.moreapps.model.MoreAppsApp
 import com.ogmediaapps.nextgen.ads.moreapps.ui.MoreAppsCardBinder
@@ -67,7 +68,7 @@ internal class BannerAdLoader(
         }
 
         val placeholder = NativeAdShimmerView(activity)
-        val frame = FrameLayout(activity).apply {
+        val frame: FrameLayout = AdTouchObserverLayout(activity).apply {
             addView(placeholder, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         }
         shimmer = placeholder
@@ -181,7 +182,7 @@ internal class BannerAdLoader(
         activity.lifecycleScope.launch {
             val apps = NextGenMoreAppsManager.awaitApps()
             if (isReleased) return@launch
-            if (apps.isNotEmpty()) showMoreAppsCard(apps.random()) else hideSlot()
+            if (apps.isNotEmpty() && NextGenAds.isOnline()) showMoreAppsCard(apps.random()) else hideSlot()
         }
     }
 

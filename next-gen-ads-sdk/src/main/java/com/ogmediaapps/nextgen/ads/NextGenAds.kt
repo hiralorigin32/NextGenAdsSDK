@@ -12,6 +12,7 @@ import com.google.android.libraries.ads.mobile.sdk.initialization.Initialization
 import com.ogmediaapps.nextgen.ads.banner.BannerAdLoader
 import com.ogmediaapps.nextgen.ads.banner.BannerAdPreloader
 import com.ogmediaapps.nextgen.ads.banner.BannerType
+import com.ogmediaapps.nextgen.ads.common.network.NetworkState
 import com.ogmediaapps.nextgen.ads.moreapps.MoreAppsConfig
 import com.ogmediaapps.nextgen.ads.moreapps.NextGenMoreAppsManager
 import com.ogmediaapps.nextgen.ads.nativeads.NativeAdLoader
@@ -33,6 +34,11 @@ object NextGenAds {
     private var isInitializeCalled = false
 
     @Volatile
+    private var appContext: Context? = null
+
+    internal fun isOnline(): Boolean = appContext?.let(NetworkState::isOnline) ?: true
+
+    @Volatile
     @JvmStatic
     var moreAppsConfig: MoreAppsConfig? = null
         set(value) {
@@ -50,6 +56,7 @@ object NextGenAds {
         moreAppsConfig: MoreAppsConfig? = null,
         listener: NextGenAdsInitListener? = null,
     ) {
+        appContext = context.applicationContext
         NextGenMoreAppsManager.initialize(context)
         if (moreAppsConfig != null) this.moreAppsConfig = moreAppsConfig
 
@@ -99,6 +106,12 @@ object NextGenAds {
             callback?.onAdHidden()
             return
         }
+        if (!isOnline()) {
+            Log.e(TAG, "No internet; not loading $type banner $adUnitId")
+            BannerAdLoader.hide(container)
+            callback?.onAdHidden()
+            return
+        }
         BannerAdLoader(activity, container, adUnitId, type, showMoreApp, onlyShowMoreApp, callback).load()
     }
 
@@ -120,6 +133,11 @@ object NextGenAds {
             Log.e(TAG, "NextGenAds.initialize() must be called before preloadBanner()")
             return
         }
+        if (!isOnline()) {
+            Log.e(TAG, "No internet; not preloading banner ($adUnitId)")
+            callback?.onAdFailedToLoad("no_internet", "No internet connection")
+            return
+        }
         BannerAdPreloader.preload(context, adUnitId, type, callback)
     }
 
@@ -133,6 +151,11 @@ object NextGenAds {
         }
         if (!isInitializeCalled) {
             Log.e(TAG, "NextGenAds.initialize() must be called before preloadNative()")
+            return
+        }
+        if (!isOnline()) {
+            Log.e(TAG, "No internet; not preloading native ($adUnitId)")
+            callback?.onAdFailedToLoad("no_internet", "No internet connection")
             return
         }
         NativeAdPreloader.preload(adUnitId, callback)
@@ -168,6 +191,12 @@ object NextGenAds {
         }
         if (!isInitializeCalled) {
             Log.e(TAG, "NextGenAds.initialize() must be called before showNative()")
+            NativeAdLoader.hide(container)
+            callback?.onAdHidden()
+            return
+        }
+        if (!isOnline()) {
+            Log.e(TAG, "No internet; not loading $type native $adUnitId")
             NativeAdLoader.hide(container)
             callback?.onAdHidden()
             return

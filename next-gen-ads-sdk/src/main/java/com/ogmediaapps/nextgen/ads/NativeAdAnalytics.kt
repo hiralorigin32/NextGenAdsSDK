@@ -37,7 +37,10 @@ internal object NativeAdAnalytics {
     }
     fun logShowed(placement: String) = log(placement, "showed")
     fun logMoreShowed(placement: String) = log(placement, "more_showed")
-    fun logMoreClicked(placement: String) = log(placement, "more_clicked")
+    fun logMoreClicked(placement: String) {
+        AppOpenAds.onAdClicked()
+        log(placement, "more_clicked")
+    }
 
     fun logDebug(message: String?) = logDebug(DEFAULT_DEV_TAG, message)
 

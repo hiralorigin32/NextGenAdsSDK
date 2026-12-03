@@ -62,6 +62,8 @@ object AppOpenAds {
 
     internal fun onAdClicked() {
         lastAdClickMs = SystemClock.elapsedRealtime()
+        // The SDK can report a click only after the ad has already taken the user out of the app.
+        mainHandler.post { if (leftApp) skipNextShow = true }
     }
 
     @JvmStatic

@@ -82,6 +82,13 @@ object SplashAds {
             if (onDone != null) finish("all formats failed")
             return
         }
+        if (!NextGenAds.isOnline()) {
+            Log.e(TAG, "Splash ad: no internet")
+            state = State.FAILED
+            callback?.onAdFailedToLoad("splash", "No internet connection")
+            if (onDone != null) finish("no internet")
+            return
+        }
         state = State.LOADING
         val gen = ++generation
         val adUnitId = if (format == Format.INTER) interAdUnitId else openAdUnitId

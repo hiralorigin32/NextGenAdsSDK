@@ -20,15 +20,13 @@ object AdsConfig {
     fun isBigNativeLanguage(): Boolean = showBigNativeLanguage.trim().equals("yes", ignoreCase = true)
 
     const val EXIT_NATIVE_AD_UNIT_ID = "ca-app-pub-3940256099942544/2247696110"
-
     const val INTER_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712"
-
     const val APP_OPEN_AD_UNIT_ID = "ca-app-pub-3940256099942544/9257395921"
-
     const val SPLASH_INTER_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712"
     const val SPLASH_APP_OPEN_AD_UNIT_ID = "ca-app-pub-3940256099942544/9257395921"
 
     val TEST_DEVICE_IDS = listOf<String>(
+        // 345672899188766466637737
     )
 
 

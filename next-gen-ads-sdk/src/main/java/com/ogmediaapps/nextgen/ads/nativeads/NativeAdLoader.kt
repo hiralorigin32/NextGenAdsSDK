@@ -178,7 +178,7 @@ internal class NativeAdLoader(
         activity.lifecycleScope.launch {
             val apps = NextGenMoreAppsManager.awaitApps()
             if (isReleased) return@launch
-            if (apps.isNotEmpty()) showMoreAppsCard(apps.random()) else hideSlot()
+            if (apps.isNotEmpty() && NextGenAds.isOnline()) showMoreAppsCard(apps.random()) else hideSlot()
         }
     }
 
