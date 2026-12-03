@@ -49,8 +49,8 @@ afterEvaluate {
         publications {
             create<MavenPublication>("release") {
                 from(components["release"])
-                groupId = "com.github.ogmediaapps18"
-                artifactId = "nextgen-ads"
+                groupId = "com.github.hiralorigin32"
+                artifactId = "next-gen-ads"
                 version = libVersion
             }
         }
