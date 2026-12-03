@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="next_gen_ads_shimmer_base">#FF2A2F3A</color>
+    <color name="next_gen_ads_shimmer_highlight">#FF3D4452</color>
+    <color name="nextgen_ad_background_color">#FF1A1F2B</color>
+    <color name="nextgen_ad_textColor">#FFFFFF</color>
+    <color name="nextgen_dialog_background_color">#FF1A1F2B</color>
+</resources>

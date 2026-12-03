@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="next_gen_ads_shimmer_base">#F5F5F5</color>
+    <color name="next_gen_ads_shimmer_highlight">#D1D1D1</color>
+
+    <color name="nextgen_ad_background_color">#F5F5F5</color>
+    <color name="nextgen_ad_textColor">#000000</color>
+
+    <color name="nextgen_ad_badge_background_color">#FFF5A623</color>
+    <color name="nextgen_ad_badge_text_color">#FFFFFFFF</color>
+
+    <color name="nextgen_ad_cta_background_color">#FF2F5BEA</color>
+    <color name="nextgen_ad_cta_textColor">#FFFFFFFF</color>
+
+    <color name="nextgen_dialog_background_color">#FFFFFFFF</color>
+</resources>

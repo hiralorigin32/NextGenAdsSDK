@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">Next Gen Ads SDK</string>
+
+    <string name="splash_tagline">Smarter ads, simpler integration</string>
+    <string name="splash_loading">Loading…</string>
+
+    <string name="main_title">NextGen Ads</string>
+    <string name="btn_native_ads">Native Ads</string>
+    <string name="btn_banner_ads">Banner Ads</string>
+    <string name="btn_interstitial_ads">Interstitial Ads</string>
+    <string name="btn_event">Event</string>
+    <string name="btn_box">Box</string>
+    <string name="msg_button_clicked">%1$s clicked</string>
+
+    <string name="btn_simple_banner">Simple Banner</string>
+    <string name="btn_adaptive_banner">Adaptive Banner</string>
+    <string name="btn_inline_banner">Inline Banner</string>
+    <string name="btn_medium_rectangle">Medium Rectangle</string>
+    <string name="btn_collapsible_banner">Collapsible Banner</string>
+
+    <string name="btn_big_native">Big Native</string>
+    <string name="btn_small_native_130">Small Native (130)</string>
+    <string name="btn_small_native_60">Small Native (60)</string>
+
+    <string name="btn_show_inter">Show Ad</string>
+
+    <string name="nextgen_select_language">Select Language</string>
+    <string name="nextgen_language_continue">Continue</string>
+    <string name="nextgen_language_code_format">(%1$s)</string>
+    <string name="back_icon_desc">Back</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_rate">Rate Us</string>
+    <string name="settings_rate_subtitle">Rate the app on the Play Store</string>
+
+    <string name="rate_emoji_default" translatable="false">😢</string>
+    <string name="rate_title">Hey, can I ask you?</string>
+    <string name="rate_message">How is the experience of our app?</string>
+    <string name="rate_hint">The best we can get :&gt;</string>
+    <string name="rate_star_1">1 star</string>
+    <string name="rate_star_2">2 stars</string>
+    <string name="rate_star_3">3 stars</string>
+    <string name="rate_star_4">4 stars</string>
+    <string name="rate_star_5">5 stars</string>
+    <string name="rate_give_feedback">Give Feedback</string>
+    <string name="rate_on_play_store">Rate on Play Store</string>
+    <string name="rate_close">Close</string>
+    <string name="rate_no_store">Could not open the Play Store</string>
+    <string name="feedback_title">Share your feedback</string>
+    <string name="feedback_hint">Please tell us more details so that we can locate and solve your problem faster (at least 6 characters)</string>
+    <string name="feedback_submit">Submit</string>
+    <string name="feedback_pick_category">Please select at least one option</string>
+    <string name="feedback_too_short">Please enter at least 6 characters</string>
+    <string name="feedback_email" translatable="false"></string>
+    <string name="feedback_email_subject">%1$s Feedback</string>
+    <string name="feedback_email_body">App: %1$s (version %2$s)\nRating: %3$d / 5\nCategories: %4$s\n\nFeedback:\n%5$s\n\n---\nDevice: %6$s\nAndroid: %7$s</string>
+    <string name="feedback_no_email_app">No email app found</string>
+    <string name="feedback_header">Feedback</string>
+    <string-array name="feedback_categories">
+        <item>Crashes</item>
+        <item>Bad Quality</item>
+        <item>Many Ads</item>
+        <item>Suggestion</item>
+        <item>Slow App</item>
+        <item>Bugs</item>
+        <item>Add Functionality</item>
+        <item>Others</item>
+    </string-array>
+
+    <string name="exit_dialog_title">Exit App</string>
+    <string name="exit_dialog_message">Are you sure you want to exit the application?</string>
+    <string name="exit_dialog_btn_cancel">Cancel</string>
+    <string name="exit_dialog_btn_exit">Exit</string>
+
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

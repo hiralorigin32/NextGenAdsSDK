@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="screen_background">#FF0F121A</color>
+    <color name="card_background">#FF1A1F2B</color>
+    <color name="card_stroke">#FF2A3142</color>
+    <color name="text_primary">#FFF1F3F8</color>
+    <color name="text_secondary">#FF9CA3AF</color>
+
+    <color name="nextgen_language_item_bg">#FF1A1F2B</color>
+    <color name="nextgen_language_item_selected_bg">#FF1E2A4A</color>
+
+    <color name="next_gen_ads_shimmer_base">#FF2A2F3A</color>
+    <color name="next_gen_ads_shimmer_highlight">#FF3D4452</color>
+    <color name="nextgen_ad_background_color">#FF1A1F2B</color>
+    <color name="nextgen_ad_textColor">#FFFFFF</color>
+    <color name="nextgen_dialog_background_color">#FF1A1F2B</color>
+</resources>

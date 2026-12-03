@@ -1,0 +1,249 @@
+package com.ogmediaapps.nextgen.ads.nativeads
+
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdEventCallback
+import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
+import com.ogmediaapps.nextgen.ads.NextGenAdCallback
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdRequest
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
+import com.ogmediaapps.nextgen.ads.NextGenAds
+import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
+import com.ogmediaapps.nextgen.ads.R
+import com.ogmediaapps.nextgen.ads.moreapps.NextGenMoreAppsManager
+import com.ogmediaapps.nextgen.ads.moreapps.model.MoreAppsApp
+import com.ogmediaapps.nextgen.ads.moreapps.ui.MoreAppsCardBinder
+import kotlinx.coroutines.launch
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader as GoogleNativeAdLoader
+
+internal class NativeAdLoader(
+    private val activity: ComponentActivity,
+    private val container: ViewGroup,
+    private val adUnitId: String,
+    private val type: NativeType,
+    private val showMoreApp: Boolean,
+    private val onlyShowMoreApp: Boolean,
+    private val callback: NextGenAdCallback? = null,
+) : DefaultLifecycleObserver {
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var slot: View? = null
+    private var nativeAd: NativeAd? = null
+    private var isReleased = false
+    private var isMoreAppsRequested = false
+    private val placement = "native_" + type.name.lowercase()
+
+    fun load() {
+        if (activity.lifecycle.currentState == Lifecycle.State.DESTROYED) return
+
+        release(container)
+        container.setTag(R.id.next_gen_ads_native_loader, this)
+        activity.lifecycle.addObserver(this)
+
+        val root = LayoutInflater.from(activity).inflate(type.layoutRes, container, false)
+        val heightPx = (type.heightDp * activity.resources.displayMetrics.density).toInt()
+        container.addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, heightPx))
+        container.visibility = View.VISIBLE
+        slot = root
+
+        if (onlyShowMoreApp) {
+            loadMoreApps()
+        } else {
+            loadGoogleAd()
+        }
+    }
+
+    private var preloadWaiter: ((NativeAd?) -> Unit)? = null
+
+    private fun loadGoogleAd() {
+        val waiter: (NativeAd?) -> Unit = { ad ->
+            preloadWaiter = null
+            if (ad != null) onGoogleAdLoaded(ad) else if (!isReleased) requestGoogleAd()
+        }
+        preloadWaiter = waiter
+        if (!NativeAdPreloader.take(adUnitId, waiter)) {
+            preloadWaiter = null
+            requestGoogleAd()
+        }
+    }
+
+    private fun requestGoogleAd() {
+        val request = NativeAdRequest.Builder(adUnitId, listOf(NativeAd.NativeAdType.NATIVE)).build()
+        NativeAdAnalytics.logRequested(placement, adUnitId)
+        callback?.onAdRequested()
+
+        NextGenAds.adsExecutor.execute {
+            if (isReleased) return@execute
+            GoogleNativeAdLoader.load(request, object : NativeAdLoaderCallback {
+                override fun onNativeAdLoaded(nativeAd: NativeAd) {
+                    NativeAdAnalytics.logLoaded(placement, adUnitId)
+                    mainHandler.post { onGoogleAdLoaded(nativeAd) }
+                }
+
+                override fun onAdFailedToLoad(adError: LoadAdError) {
+                    Log.e(TAG, "$type native failed to load ($adUnitId): ${adError.code} ${adError.message}")
+                    NativeAdAnalytics.logFailed(placement, adUnitId, adError.code, adError.message)
+                    mainHandler.post {
+                        if (!isReleased) callback?.onAdFailedToLoad(adError.code.toString(), adError.message)
+                        onGoogleAdFailed()
+                    }
+                }
+            })
+        }
+    }
+
+    private fun onGoogleAdLoaded(ad: NativeAd) {
+        if (isReleased) {
+            ad.destroy()
+            return
+        }
+        val adView = slot?.findViewById<NativeAdView>(R.id.nextgen_native_ad_view) ?: run {
+            ad.destroy()
+            return
+        }
+        nativeAd = ad
+        ad.adEventCallback = object : NativeAdEventCallback {
+            override fun onAdImpression() {
+                NativeAdAnalytics.logShowed(placement)
+                mainHandler.post { callback?.onAdShowed() }
+            }
+
+            override fun onAdClicked() {
+                NativeAdAnalytics.logClicked(placement)
+                mainHandler.post { callback?.onAdClicked() }
+            }
+        }
+        bindNativeAd(adView, ad)
+        Log.e(TAG, "$type native loaded ($adUnitId)")
+        reveal(adView)
+        callback?.onAdLoaded()
+    }
+
+    private fun bindNativeAd(adView: NativeAdView, ad: NativeAd) {
+        val headline = adView.findViewById<TextView>(R.id.nextgen_native_ad_headline)
+        val body = adView.findViewById<TextView>(R.id.nextgen_native_ad_body)
+        val advertiser = adView.findViewById<TextView>(R.id.nextgen_native_ad_advertiser)
+        val cta = adView.findViewById<TextView>(R.id.nextgen_native_ad_cta)
+        val icon = adView.findViewById<ImageView>(R.id.nextgen_native_ad_icon)
+        val media: MediaView? = adView.findViewById(R.id.nextgen_native_ad_media)
+
+        headline.text = ad.headline
+        adView.headlineView = headline
+
+        body.setTextOrHide(ad.body)
+        adView.bodyView = body
+
+        advertiser.setTextOrHide(ad.advertiser)
+        adView.advertiserView = advertiser
+
+        cta.setTextOrHide(ad.callToAction)
+        adView.callToActionView = cta
+
+        val iconDrawable = ad.icon?.drawable
+        icon.setImageDrawable(iconDrawable)
+        icon.visibility = if (iconDrawable == null) View.GONE else View.VISIBLE
+        adView.iconView = icon
+
+        adView.registerNativeAd(ad, media)
+    }
+
+    private fun TextView.setTextOrHide(value: String?) {
+        text = value
+        visibility = if (value.isNullOrBlank()) View.GONE else View.VISIBLE
+    }
+
+    private fun onGoogleAdFailed() {
+        if (isReleased) return
+        if (showMoreApp) loadMoreApps() else hideSlot()
+    }
+
+    private fun loadMoreApps() {
+        if (isMoreAppsRequested) return
+        isMoreAppsRequested = true
+        activity.lifecycleScope.launch {
+            val apps = NextGenMoreAppsManager.awaitApps()
+            if (isReleased) return@launch
+            if (apps.isNotEmpty()) showMoreAppsCard(apps.random()) else hideSlot()
+        }
+    }
+
+    private fun showMoreAppsCard(app: MoreAppsApp) {
+        val card = slot?.findViewById<View>(R.id.nextgen_more_apps_card) ?: return hideSlot()
+        MoreAppsCardBinder.bind(card, app) {
+            NativeAdAnalytics.logMoreClicked(placement)
+            callback?.onMoreAppsClicked()
+        }
+        NativeAdAnalytics.logMoreShowed(placement)
+        Log.e(TAG, "$type native slot showing More Apps")
+        reveal(card)
+        callback?.onMoreAppsShowed()
+    }
+
+    private fun reveal(content: View) {
+        content.visibility = View.VISIBLE
+        val shimmer = slot?.findViewById<View>(R.id.nextgen_native_ad_shimmer) ?: return
+        shimmer.animate()
+            .alpha(0f)
+            .setDuration(SHIMMER_FADE_MS)
+            .withEndAction { shimmer.visibility = View.GONE }
+            .start()
+    }
+
+    private fun hideSlot() {
+        if (isReleased) return
+        destroy()
+        container.visibility = View.GONE
+        callback?.onAdHidden()
+    }
+
+    override fun onDestroy(owner: LifecycleOwner) = destroy()
+
+    private fun destroy() {
+        if (isReleased) return
+        isReleased = true
+        activity.lifecycle.removeObserver(this)
+        mainHandler.removeCallbacksAndMessages(null)
+        preloadWaiter?.let { NativeAdPreloader.cancel(adUnitId, it) }
+        preloadWaiter = null
+        slot?.let { root ->
+            root.findViewById<View>(R.id.nextgen_native_ad_shimmer)?.animate()?.cancel()
+            root.findViewById<NativeAdView>(R.id.nextgen_native_ad_view)?.destroy()
+            container.removeView(root)
+        }
+        slot = null
+        nativeAd?.destroy()
+        nativeAd = null
+        if (container.getTag(R.id.next_gen_ads_native_loader) === this) {
+            container.setTag(R.id.next_gen_ads_native_loader, null)
+        }
+    }
+
+    companion object {
+        private const val SHIMMER_FADE_MS = 200L
+
+        fun release(container: ViewGroup) {
+            (container.getTag(R.id.next_gen_ads_native_loader) as? NativeAdLoader)?.destroy()
+            container.removeAllViews()
+        }
+
+        fun hide(container: ViewGroup) {
+            release(container)
+            container.visibility = View.GONE
+        }
+    }
+}

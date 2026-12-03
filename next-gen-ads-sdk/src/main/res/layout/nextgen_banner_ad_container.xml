@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/nextgen_banner_ad_root"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/nextgen_banner_ad_height">
+
+    <com.ogmediaapps.nextgen.ads.nativeads.ui.NativeAdShimmerView
+        android:id="@+id/nextgen_banner_ad_shimmer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <FrameLayout
+        android:id="@+id/nextgen_banner_ad_frame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+</com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout>

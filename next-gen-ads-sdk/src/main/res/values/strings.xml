@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nextgen_native_ad_badge_text">Ad</string>
+    <string name="nextgen_more_apps_cta">Install</string>
+    <string name="update_msg">A new version of this app is available. Please update to continue.</string>
+    <string name="nextgen_update_now">Update Now</string>
+    <string name="nextgen_update_open_failed">Unable to open the Play Store.</string>
+</resources>

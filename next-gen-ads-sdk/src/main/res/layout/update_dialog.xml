@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lytDialog"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginHorizontal="10dp"
+    android:background="@drawable/nextgen_dialog_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <ImageView
+        android:id="@+id/ivDialogLogo"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="10dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@null" />
+
+    <TextView
+        android:id="@+id/tvDialogHeading"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_marginTop="5dp"
+        android:fontFamily="?attr/nextgenAdFontMedium"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:textColor="@color/nextgen_ad_textColor"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvDialogText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="?attr/nextgenAdFontRegular"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/update_msg"
+        android:textColor="@color/nextgen_ad_textColor"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/btnUpdateApp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/nextgen_ad_cta_background"
+        android:fontFamily="?attr/nextgenAdFontMedium"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:padding="10dp"
+        android:text="@string/nextgen_update_now"
+        android:textColor="@color/nextgen_ad_cta_textColor"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

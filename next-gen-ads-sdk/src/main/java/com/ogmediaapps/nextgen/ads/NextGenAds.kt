@@ -1,0 +1,183 @@
+package com.ogmediaapps.nextgen.ads
+
+import android.content.Context
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.view.ViewGroup
+import androidx.activity.ComponentActivity
+import com.google.android.libraries.ads.mobile.sdk.MobileAds
+import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
+import com.ogmediaapps.nextgen.ads.banner.BannerAdLoader
+import com.ogmediaapps.nextgen.ads.banner.BannerAdPreloader
+import com.ogmediaapps.nextgen.ads.banner.BannerType
+import com.ogmediaapps.nextgen.ads.moreapps.MoreAppsConfig
+import com.ogmediaapps.nextgen.ads.moreapps.NextGenMoreAppsManager
+import com.ogmediaapps.nextgen.ads.nativeads.NativeAdLoader
+import com.ogmediaapps.nextgen.ads.nativeads.NativeAdPreloader
+import com.ogmediaapps.nextgen.ads.nativeads.NativeType
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+
+
+object NextGenAds {
+
+    internal const val TAG = "NextGenAds"
+
+    internal val adsExecutor: ExecutorService = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "NextGenAds-worker")
+    }
+
+    @Volatile
+    private var isInitializeCalled = false
+
+    @Volatile
+    @JvmStatic
+    var moreAppsConfig: MoreAppsConfig? = null
+        set(value) {
+            field = value
+            if (value != null && NextGenMoreAppsManager.repository != null) {
+                NextGenMoreAppsManager.configureMoreAppsApi(value.baseUrl, value.accountName, value.cacheExpiryHours)
+            }
+        }
+
+    @JvmStatic
+    @JvmOverloads
+    fun initialize(
+        context: Context,
+        appId: String,
+        moreAppsConfig: MoreAppsConfig? = null,
+        listener: NextGenAdsInitListener? = null,
+    ) {
+        NextGenMoreAppsManager.initialize(context)
+        if (moreAppsConfig != null) this.moreAppsConfig = moreAppsConfig
+
+        val isFirstCall = synchronized(this) {
+            if (isInitializeCalled) false else true.also { isInitializeCalled = true }
+        }
+        if (!isFirstCall) {
+            if (listener != null) adsExecutor.execute { notifyInitialized(listener, MobileAds.isInitialized) }
+            return
+        }
+
+        val appContext = context.applicationContext
+        adsExecutor.execute {
+            val isSuccess = try {
+                MobileAds.initialize(appContext, InitializationConfig.Builder(appId).build())
+                true
+            } catch (e: Exception) {
+                false
+            }
+            if (listener != null) notifyInitialized(listener, isSuccess)
+        }
+    }
+
+    private fun notifyInitialized(listener: NextGenAdsInitListener, isSuccess: Boolean) {
+        Handler(Looper.getMainLooper()).post { listener.onInitialized(isSuccess) }
+    }
+    @JvmStatic
+    @JvmOverloads
+    fun showBanner(
+        activity: ComponentActivity,
+        container: ViewGroup,
+        adUnitId: String,
+        type: BannerType = BannerType.ADAPTIVE,
+        isEnabled: Boolean,
+        showMoreApp: Boolean = false,
+        onlyShowMoreApp: Boolean = false,
+        callback: NextGenAdCallback? = null,
+    ) {
+        if (!isEnabled) {
+            Log.e(TAG, "Banner disabled; not loading $type $adUnitId")
+            BannerAdLoader.hide(container)
+            callback?.onAdHidden()
+            return
+        }
+        if (!isInitializeCalled) {
+            Log.e(TAG, "NextGenAds.initialize() must be called before showBanner()")
+            BannerAdLoader.hide(container)
+            callback?.onAdHidden()
+            return
+        }
+        BannerAdLoader(activity, container, adUnitId, type, showMoreApp, onlyShowMoreApp, callback).load()
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    fun preloadBanner(
+        context: Context,
+        adUnitId: String,
+        type: BannerType = BannerType.ADAPTIVE,
+        isEnabled: Boolean = true,
+        callback: NextGenAdCallback? = null,
+    ) {
+        if (!isEnabled) {
+            Log.e(TAG, "Banner preload disabled ($adUnitId)")
+            callback?.onAdHidden()
+            return
+        }
+        if (!isInitializeCalled) {
+            Log.e(TAG, "NextGenAds.initialize() must be called before preloadBanner()")
+            return
+        }
+        BannerAdPreloader.preload(context, adUnitId, type, callback)
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    fun preloadNative(adUnitId: String, isEnabled: Boolean = true, callback: NextGenAdCallback? = null) {
+        if (!isEnabled) {
+            Log.e(TAG, "Native preload disabled ($adUnitId)")
+            callback?.onAdHidden()
+            return
+        }
+        if (!isInitializeCalled) {
+            Log.e(TAG, "NextGenAds.initialize() must be called before preloadNative()")
+            return
+        }
+        NativeAdPreloader.preload(adUnitId, callback)
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    fun preloadLaguageNative(
+        bigAdUnitId: String,
+        smallAdUnitId: String,
+        showBig: Boolean,
+        isEnabled: Boolean = true,
+        callback: NextGenAdCallback? = null,
+    ) = preloadNative(if (showBig) bigAdUnitId else smallAdUnitId, isEnabled, callback)
+
+    @JvmStatic
+    @JvmOverloads
+    fun showNative(
+        activity: ComponentActivity,
+        container: ViewGroup,
+        adUnitId: String,
+        type: NativeType = NativeType.BIG,
+        isEnabled: Boolean,
+        showMoreApp: Boolean = false,
+        onlyShowMoreApp: Boolean = false,
+        callback: NextGenAdCallback? = null,
+    ) {
+        if (!isEnabled) {
+            Log.e(TAG, "Native disabled; not loading $type $adUnitId")
+            NativeAdLoader.hide(container)
+            callback?.onAdHidden()
+            return
+        }
+        if (!isInitializeCalled) {
+            Log.e(TAG, "NextGenAds.initialize() must be called before showNative()")
+            NativeAdLoader.hide(container)
+            callback?.onAdHidden()
+            return
+        }
+        NativeAdLoader(activity, container, adUnitId, type, showMoreApp, onlyShowMoreApp, callback).load()
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    fun logEvent(name: String, params: Bundle = Bundle()) = NativeAdAnalytics.logEventE(name, params)
+
+}

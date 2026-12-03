@@ -1,0 +1,62 @@
+package com.ogmediaapps.nextgen.ads.sample.language
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.content.res.Configuration
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
+import java.util.Locale
+
+data class AppLanguage(val code: String, val nativeName: String, val flag: String)
+
+object NextGenLanguage {
+    private const val PREFS_NAME = "nextgen_language"
+    private const val KEY_LANGUAGE = "language_code"
+
+    val LANGUAGES = listOf(
+        AppLanguage("en", "English", "🇬🇧"),
+        AppLanguage("hi", "हिन्दी", "🇮🇳"),
+        AppLanguage("zh", "普通话", "🇨🇳"),
+        AppLanguage("es", "Español", "🇪🇸"),
+        AppLanguage("fr", "Français", "🇫🇷"),
+        AppLanguage("ar", "عربي", "🇦🇪"),
+        AppLanguage("bn", "বাংলা", "🇧🇩"),
+        AppLanguage("ru", "Русский", "🇷🇺"),
+        AppLanguage("de", "Deutsch", "🇩🇪"),
+        AppLanguage("ja", "日本語", "🇯🇵"),
+        AppLanguage("pt", "Português", "🇵🇹"),
+        AppLanguage("ur", "اردو", "🇵🇰"),
+    )
+
+    private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    fun isSelected(context: Context): Boolean = prefs(context).contains(KEY_LANGUAGE)
+
+    fun selectedCode(context: Context): String =
+        prefs(context).getString(KEY_LANGUAGE, null)
+            ?: Locale.getDefault().language.takeIf { code -> LANGUAGES.any { it.code == code } }
+            ?: "en"
+
+    fun save(context: Context, code: String) {
+        prefs(context).edit().putString(KEY_LANGUAGE, code).apply()
+        apply(code)
+    }
+
+    fun wrap(context: Context): Context {
+        val code = prefs(context).getString(KEY_LANGUAGE, null) ?: return context
+        val locale = Locale.forLanguageTag(code)
+        Locale.setDefault(locale)
+        val config = Configuration(context.resources.configuration)
+        config.setLocale(locale)
+        config.setLayoutDirection(locale)
+        return context.createConfigurationContext(config)
+    }
+
+    fun createIntent(context: Context): Intent = Intent(context, LanguageActivity::class.java)
+
+    fun createIntent(context: Context, next: Class<out Activity>): Intent =
+        Intent(context, LanguageActivity::class.java).putExtra(LanguageActivity.EXTRA_NEXT_ACTIVITY, next.name)
+
+    private fun apply(code: String) = AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))
+}
