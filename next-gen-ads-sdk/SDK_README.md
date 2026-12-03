@@ -12,7 +12,7 @@
     <th>🔒 Distribution</th>
   </tr>
   <tr>
-    <td align="center"><code>1.0.3-alpha-04</code></td>
+    <td align="center"><code>1.0.0-alpha-01</code></td>
     <td align="center"><b>Android 8.0+</b> (API 26)</td>
     <td align="center"><b>Kotlin</b></td>
     <td align="center"><b>Internal</b></td>
@@ -415,8 +415,8 @@ The version is `libVersion` in `next-gen-ads-sdk/build.gradle.kts`.
 
 | Field | Value |
 |-------|-------|
-| groupId | `com.github.ogmediaapps18` |
-| artifactId | `nextgen-ads` |
+| groupId | `com.github.hiralorigin32` |
+| artifactId | `next-gen-ads` |
 
 ```bash
 ./gradlew :next-gen-ads-sdk:publishToMavenLocal
