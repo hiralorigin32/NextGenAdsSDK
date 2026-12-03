@@ -34,7 +34,7 @@
                     style="@style/Widget.NextGenAds.MenuButton"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/button_height"
-                    android:text="Preload Ads"
+                    android:text="@string/btn_preload_ads"
                     app:backgroundTint="@null" />
 
                 <!-- elevation keeps the spinner drawn above the button -->

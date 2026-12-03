@@ -61,10 +61,9 @@ object NextGenAds {
             return
         }
 
-        val appContext = context.applicationContext
         adsExecutor.execute {
             val isSuccess = try {
-                MobileAds.initialize(appContext, InitializationConfig.Builder(appId).build())
+                MobileAds.initialize(context, InitializationConfig.Builder(appId).build())
                 true
             } catch (e: Exception) {
                 false

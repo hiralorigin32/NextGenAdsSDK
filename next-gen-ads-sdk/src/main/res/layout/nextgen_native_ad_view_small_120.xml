@@ -75,6 +75,7 @@
                             android:layout_marginHorizontal="3dp"
                             android:layout_weight="1"
                             android:ellipsize="end"
+                            android:textAlignment="viewStart"
                             android:fontFamily="?attr/nextgenAdFontMedium"
                             android:includeFontPadding="false"
                             android:lines="1"
@@ -82,12 +83,14 @@
                             android:textSize="15sp" />
 
                         <TextView
+                            android:includeFontPadding="false"
                             android:id="@+id/nextgen_native_ad_advertiser"
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
                             android:layout_marginEnd="3dp"
                             android:ellipsize="end"
                             android:gravity="bottom"
+                            android:textAlignment="viewStart"
                             android:maxLines="1"
                             android:fontFamily="?attr/nextgenAdFontRegular"
                             android:textColor="@color/nextgen_ad_textColor"
@@ -102,6 +105,7 @@
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="2"
+                        android:textAlignment="viewStart"
                         android:fontFamily="?attr/nextgenAdFontRegular"
                         android:textColor="@color/nextgen_ad_textColor"
                         android:textSize="12sp" />
@@ -111,6 +115,7 @@
         </LinearLayout>
 
         <TextView
+            android:includeFontPadding="false"
             android:id="@+id/nextgen_native_ad_cta"
             android:layout_width="match_parent"
             android:layout_height="46dp"

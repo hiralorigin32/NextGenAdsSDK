@@ -22,6 +22,7 @@
             android:scaleType="centerCrop" />
 
         <TextView
+            android:includeFontPadding="false"
             android:id="@+id/nextgen_native_ad_cta"
             android:layout_width="wrap_content"
             android:layout_height="40dp"
@@ -85,6 +86,7 @@
                         android:layout_marginStart="3dp"
                         android:layout_weight="0.8"
                         android:ellipsize="end"
+                        android:textAlignment="viewStart"
                         android:fontFamily="?attr/nextgenAdFontMedium"
                         android:includeFontPadding="false"
                         android:lines="1"
@@ -93,6 +95,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:includeFontPadding="false"
                         android:id="@+id/nextgen_native_ad_advertiser"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -100,6 +103,7 @@
                         android:layout_marginEnd="3dp"
                         android:layout_weight="1.2"
                         android:ellipsize="end"
+                        android:textAlignment="viewStart"
                         android:gravity="bottom"
                         android:maxWidth="80dp"
                         android:maxLines="1"
@@ -117,6 +121,7 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
+                android:textAlignment="viewStart"
                 android:fontFamily="?attr/nextgenAdFontRegular"
                 android:textColor="@color/nextgen_ad_textColor"
                 android:textSize="12sp" />

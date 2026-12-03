@@ -1,10 +1,10 @@
 <resources>
-    <string name="app_name">Next Gen Ads SDK</string>
+    <string name="app_name" translatable="false">Next Gen Ads SDK</string>
 
     <string name="splash_tagline">Smarter ads, simpler integration</string>
     <string name="splash_loading">Loading…</string>
 
-    <string name="main_title">NextGen Ads</string>
+    <string name="main_title" translatable="false">NextGen Ads</string>
     <string name="btn_native_ads">Native Ads</string>
     <string name="btn_banner_ads">Banner Ads</string>
     <string name="btn_interstitial_ads">Interstitial Ads</string>
@@ -26,7 +26,7 @@
 
     <string name="nextgen_select_language">Select Language</string>
     <string name="nextgen_language_continue">Continue</string>
-    <string name="nextgen_language_code_format">(%1$s)</string>
+    <string name="nextgen_language_code_format" translatable="false">(%1$s)</string>
     <string name="back_icon_desc">Back</string>
 
     <string name="settings_title">Settings</string>
@@ -76,6 +76,14 @@
     <string name="exit_dialog_message">Are you sure you want to exit the application?</string>
     <string name="exit_dialog_btn_cancel">Cancel</string>
     <string name="exit_dialog_btn_exit">Exit</string>
+
+    <string name="btn_preload_ads">Preload Ads</string>
+    <string name="toast_native_preloaded">Native ad preloaded</string>
+    <string name="toast_native_preload_failed">Native ad preload failed: %1$s</string>
+    <string name="toast_native_preload_disabled">Native ad preload is disabled</string>
+    <string name="toast_banner_preloaded">Banner ad preloaded: %1$s</string>
+    <string name="toast_banner_preload_failed">Banner ad preload failed: %1$s</string>
+    <string name="toast_banner_preload_disabled">Banner ad preload is disabled</string>
 
     <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
 </resources>

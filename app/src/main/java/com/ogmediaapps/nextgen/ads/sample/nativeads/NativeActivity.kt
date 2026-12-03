@@ -57,18 +57,18 @@ class NativeActivity : BaseActivity() {
                 override fun onAdLoaded() {
                     super.onAdLoaded()
                     setPreloading(false)
-                    showToast("Native ad preloaded")
+                    showToast(getString(R.string.toast_native_preloaded))
                 }
 
                 override fun onAdFailedToLoad(code: String, message: String) {
                     super.onAdFailedToLoad(code, message)
                     setPreloading(false)
-                    showToast("Native ad preload failed: $message")
+                    showToast(getString(R.string.toast_native_preload_failed, message))
                 }
 
                 override fun onAdHidden() {
                     super.onAdHidden()
-                    showToast("Native ad preload is disabled")
+                    showToast(getString(R.string.toast_native_preload_disabled))
                 }
             },
         )
@@ -77,7 +77,7 @@ class NativeActivity : BaseActivity() {
     private fun setPreloading(isPreloading: Boolean) = with(binding) {
         preloadProgress.isVisible = isPreloading
         preloadBigNative.isEnabled = !isPreloading
-        preloadBigNative.text = if (isPreloading) "" else "Preload Ads"
+        preloadBigNative.text = if (isPreloading) "" else getString(R.string.btn_preload_ads)
     }
 
     private fun showToast(message: String) {

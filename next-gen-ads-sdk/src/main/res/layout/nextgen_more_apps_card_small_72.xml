@@ -20,6 +20,7 @@
         app:shapeAppearanceOverlay="@style/ShapeAppearance.NextGenAds.MoreAppsImage" />
 
     <TextView
+        android:includeFontPadding="false"
         android:id="@+id/nextgen_more_apps_cta"
         android:layout_width="wrap_content"
         android:layout_height="38dp"
@@ -78,6 +79,7 @@
                 android:layout_marginHorizontal="3dp"
                 android:layout_weight="1"
                 android:ellipsize="end"
+                android:textAlignment="viewStart"
                 android:fontFamily="?attr/nextgenAdFontMedium"
                 android:includeFontPadding="false"
                 android:lines="1"
@@ -94,6 +96,7 @@
             android:ellipsize="end"
             android:includeFontPadding="false"
             android:maxLines="1"
+            android:textAlignment="viewStart"
             android:fontFamily="?attr/nextgenAdFontRegular"
             android:textColor="@color/nextgen_ad_textColor"
             android:textSize="12sp" />

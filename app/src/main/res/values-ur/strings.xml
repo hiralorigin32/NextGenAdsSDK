@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_tagline">بہتر اشتہارات، آسان انضمام</string>
+    <string name="splash_loading">لوڈ ہو رہا ہے…</string>
+    <string name="btn_native_ads">نیٹو اشتہارات</string>
+    <string name="btn_banner_ads">بینر اشتہارات</string>
+    <string name="btn_interstitial_ads">انٹرسٹیشل اشتہارات</string>
+    <string name="btn_event">ایونٹ</string>
+    <string name="btn_box">باکس</string>
+    <string name="msg_button_clicked">%1$s پر کلک کیا گیا</string>
+    <string name="btn_simple_banner">سادہ بینر</string>
+    <string name="btn_adaptive_banner">اڈاپٹو بینر</string>
+    <string name="btn_inline_banner">ان لائن بینر</string>
+    <string name="btn_medium_rectangle">درمیانہ مستطیل</string>
+    <string name="btn_collapsible_banner">سمٹنے والا بینر</string>
+    <string name="btn_big_native">بڑا نیٹو</string>
+    <string name="btn_small_native_130">چھوٹا نیٹو (130)</string>
+    <string name="btn_small_native_60">چھوٹا نیٹو (60)</string>
+    <string name="btn_show_inter">اشتہار دکھائیں</string>
+    <string name="nextgen_select_language">زبان منتخب کریں</string>
+    <string name="nextgen_language_continue">جاری رکھیں</string>
+    <string name="back_icon_desc">واپس</string>
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_theme">تھیم</string>
+    <string name="settings_theme_system">سسٹم ڈیفالٹ</string>
+    <string name="settings_theme_light">لائٹ</string>
+    <string name="settings_theme_dark">ڈارک</string>
+    <string name="settings_rate">ہمیں ریٹ کریں</string>
+    <string name="settings_rate_subtitle">Play Store پر ایپ کو ریٹ کریں</string>
+    <string name="rate_title">کیا ہم آپ سے کچھ پوچھ سکتے ہیں؟</string>
+    <string name="rate_message">ہماری ایپ کا تجربہ کیسا رہا؟</string>
+    <string name="rate_hint">سب سے بہترین ریٹنگ :&gt;</string>
+    <string name="rate_star_1">1 ستارہ</string>
+    <string name="rate_star_2">2 ستارے</string>
+    <string name="rate_star_3">3 ستارے</string>
+    <string name="rate_star_4">4 ستارے</string>
+    <string name="rate_star_5">5 ستارے</string>
+    <string name="rate_give_feedback">رائے دیں</string>
+    <string name="rate_on_play_store">Play Store پر ریٹ کریں</string>
+    <string name="rate_close">بند کریں</string>
+    <string name="rate_no_store">Play Store نہیں کھل سکا</string>
+    <string name="feedback_title">اپنی رائے دیں</string>
+    <string name="feedback_hint">براہ کرم مزید تفصیل بتائیں تاکہ ہم آپ کا مسئلہ جلد تلاش کر کے حل کر سکیں (کم از کم 6 حروف)</string>
+    <string name="feedback_submit">جمع کرائیں</string>
+    <string name="feedback_pick_category">براہ کرم کم از کم ایک آپشن منتخب کریں</string>
+    <string name="feedback_too_short">براہ کرم کم از کم 6 حروف درج کریں</string>
+    <string name="feedback_email_subject">%1$s کے بارے میں رائے</string>
+    <string name="feedback_email_body">ایپ: %1$s (ورژن %2$s)\nریٹنگ: %3$d / 5\nزمرے: %4$s\n\nرائے:\n%5$s\n\n---\nڈیوائس: %6$s\nAndroid: %7$s</string>
+    <string name="feedback_no_email_app">کوئی ای میل ایپ نہیں ملی</string>
+    <string name="feedback_header">رائے</string>
+    <string name="exit_dialog_title">ایپ سے باہر نکلیں</string>
+    <string name="exit_dialog_message">کیا آپ واقعی ایپ سے باہر نکلنا چاہتے ہیں؟</string>
+    <string name="exit_dialog_btn_cancel">منسوخ کریں</string>
+    <string name="exit_dialog_btn_exit">باہر نکلیں</string>
+    <string name="btn_preload_ads">اشتہارات پہلے سے لوڈ کریں</string>
+    <string name="toast_native_preloaded">نیٹو اشتہار پہلے سے لوڈ ہو گیا</string>
+    <string name="toast_native_preload_failed">نیٹو اشتہار پہلے سے لوڈ نہیں ہو سکا: %1$s</string>
+    <string name="toast_native_preload_disabled">نیٹو اشتہار کی پری لوڈنگ بند ہے</string>
+    <string name="toast_banner_preloaded">بینر اشتہار پہلے سے لوڈ ہو گیا: %1$s</string>
+    <string name="toast_banner_preload_failed">بینر اشتہار پہلے سے لوڈ نہیں ہو سکا: %1$s</string>
+    <string name="toast_banner_preload_disabled">بینر اشتہار کی پری لوڈنگ بند ہے</string>
+    <string-array name="feedback_categories">
+        <item>کریش</item>
+        <item>خراب معیار</item>
+        <item>بہت زیادہ اشتہارات</item>
+        <item>تجویز</item>
+        <item>سست ایپ</item>
+        <item>خرابیاں</item>
+        <item>فیچر شامل کریں</item>
+        <item>دیگر</item>
+    </string-array>
+</resources>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_tagline">স্মার্ট বিজ্ঞাপন, সহজ ইন্টিগ্রেশন</string>
+    <string name="splash_loading">লোড হচ্ছে…</string>
+    <string name="btn_native_ads">নেটিভ বিজ্ঞাপন</string>
+    <string name="btn_banner_ads">ব্যানার বিজ্ঞাপন</string>
+    <string name="btn_interstitial_ads">ইন্টারস্টিশিয়াল বিজ্ঞাপন</string>
+    <string name="btn_event">ইভেন্ট</string>
+    <string name="btn_box">বক্স</string>
+    <string name="msg_button_clicked">%1$s ক্লিক করা হয়েছে</string>
+    <string name="btn_simple_banner">সাধারণ ব্যানার</string>
+    <string name="btn_adaptive_banner">অ্যাডাপ্টিভ ব্যানার</string>
+    <string name="btn_inline_banner">ইনলাইন ব্যানার</string>
+    <string name="btn_medium_rectangle">মাঝারি আয়তক্ষেত্র</string>
+    <string name="btn_collapsible_banner">সংকোচনযোগ্য ব্যানার</string>
+    <string name="btn_big_native">বড় নেটিভ</string>
+    <string name="btn_small_native_130">ছোট নেটিভ (130)</string>
+    <string name="btn_small_native_60">ছোট নেটিভ (60)</string>
+    <string name="btn_show_inter">বিজ্ঞাপন দেখান</string>
+    <string name="nextgen_select_language">ভাষা নির্বাচন করুন</string>
+    <string name="nextgen_language_continue">চালিয়ে যান</string>
+    <string name="back_icon_desc">পিছনে</string>
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="settings_theme">থিম</string>
+    <string name="settings_theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="settings_theme_light">লাইট</string>
+    <string name="settings_theme_dark">ডার্ক</string>
+    <string name="settings_rate">আমাদের রেটিং দিন</string>
+    <string name="settings_rate_subtitle">Play Store-এ অ্যাপটিকে রেটিং দিন</string>
+    <string name="rate_title">আপনাকে একটা প্রশ্ন করতে পারি?</string>
+    <string name="rate_message">আমাদের অ্যাপের অভিজ্ঞতা কেমন লাগল?</string>
+    <string name="rate_hint">সেরা রেটিং আমাদের কাম্য :&gt;</string>
+    <string name="rate_star_1">1 তারা</string>
+    <string name="rate_star_2">2 তারা</string>
+    <string name="rate_star_3">3 তারা</string>
+    <string name="rate_star_4">4 তারা</string>
+    <string name="rate_star_5">5 তারা</string>
+    <string name="rate_give_feedback">মতামত দিন</string>
+    <string name="rate_on_play_store">Play Store-এ রেটিং দিন</string>
+    <string name="rate_close">বন্ধ করুন</string>
+    <string name="rate_no_store">Play Store খোলা যায়নি</string>
+    <string name="feedback_title">আপনার মতামত জানান</string>
+    <string name="feedback_hint">আরও বিস্তারিত লিখুন যাতে আমরা দ্রুত আপনার সমস্যা খুঁজে সমাধান করতে পারি (কমপক্ষে 6টি অক্ষর)</string>
+    <string name="feedback_submit">জমা দিন</string>
+    <string name="feedback_pick_category">অন্তত একটি বিকল্প নির্বাচন করুন</string>
+    <string name="feedback_too_short">অন্তত 6টি অক্ষর লিখুন</string>
+    <string name="feedback_email_subject">%1$s মতামত</string>
+    <string name="feedback_email_body">অ্যাপ: %1$s (সংস্করণ %2$s)\nরেটিং: %3$d / 5\nবিভাগ: %4$s\n\nমতামত:\n%5$s\n\n---\nডিভাইস: %6$s\nAndroid: %7$s</string>
+    <string name="feedback_no_email_app">কোনো ইমেল অ্যাপ পাওয়া যায়নি</string>
+    <string name="feedback_header">মতামত</string>
+    <string name="exit_dialog_title">অ্যাপ থেকে বের হন</string>
+    <string name="exit_dialog_message">আপনি কি নিশ্চিত যে অ্যাপ থেকে বের হতে চান?</string>
+    <string name="exit_dialog_btn_cancel">বাতিল</string>
+    <string name="exit_dialog_btn_exit">বের হন</string>
+    <string name="btn_preload_ads">বিজ্ঞাপন প্রিলোড করুন</string>
+    <string name="toast_native_preloaded">নেটিভ বিজ্ঞাপন প্রিলোড হয়েছে</string>
+    <string name="toast_native_preload_failed">নেটিভ বিজ্ঞাপন প্রিলোড ব্যর্থ: %1$s</string>
+    <string name="toast_native_preload_disabled">নেটিভ বিজ্ঞাপন প্রিলোড বন্ধ আছে</string>
+    <string name="toast_banner_preloaded">ব্যানার বিজ্ঞাপন প্রিলোড হয়েছে: %1$s</string>
+    <string name="toast_banner_preload_failed">ব্যানার বিজ্ঞাপন প্রিলোড ব্যর্থ: %1$s</string>
+    <string name="toast_banner_preload_disabled">ব্যানার বিজ্ঞাপন প্রিলোড বন্ধ আছে</string>
+    <string-array name="feedback_categories">
+        <item>ক্র্যাশ</item>
+        <item>খারাপ মান</item>
+        <item>অনেক বিজ্ঞাপন</item>
+        <item>পরামর্শ</item>
+        <item>ধীর অ্যাপ</item>
+        <item>বাগ</item>
+        <item>নতুন ফিচার যোগ</item>
+        <item>অন্যান্য</item>
+    </string-array>
+</resources>

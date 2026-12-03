@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_tagline">よりスマートな広告、よりシンプルな導入</string>
+    <string name="splash_loading">読み込み中…</string>
+    <string name="btn_native_ads">ネイティブ広告</string>
+    <string name="btn_banner_ads">バナー広告</string>
+    <string name="btn_interstitial_ads">インタースティシャル広告</string>
+    <string name="btn_event">イベント</string>
+    <string name="btn_box">ボックス</string>
+    <string name="msg_button_clicked">%1$sをクリックしました</string>
+    <string name="btn_simple_banner">シンプルバナー</string>
+    <string name="btn_adaptive_banner">アダプティブバナー</string>
+    <string name="btn_inline_banner">インラインバナー</string>
+    <string name="btn_medium_rectangle">ミディアムレクタングル</string>
+    <string name="btn_collapsible_banner">折りたたみ式バナー</string>
+    <string name="btn_big_native">大型ネイティブ</string>
+    <string name="btn_small_native_130">小型ネイティブ (130)</string>
+    <string name="btn_small_native_60">小型ネイティブ (60)</string>
+    <string name="btn_show_inter">広告を表示</string>
+    <string name="nextgen_select_language">言語を選択</string>
+    <string name="nextgen_language_continue">続行</string>
+    <string name="back_icon_desc">戻る</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_theme_system">システムのデフォルト</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_rate">評価する</string>
+    <string name="settings_rate_subtitle">Playストアでアプリを評価</string>
+    <string name="rate_title">お聞きしてもいいですか？</string>
+    <string name="rate_message">アプリの使い心地はいかがですか？</string>
+    <string name="rate_hint">最高の評価をお待ちしています :&gt;</string>
+    <string name="rate_star_1">星1つ</string>
+    <string name="rate_star_2">星2つ</string>
+    <string name="rate_star_3">星3つ</string>
+    <string name="rate_star_4">星4つ</string>
+    <string name="rate_star_5">星5つ</string>
+    <string name="rate_give_feedback">フィードバックを送る</string>
+    <string name="rate_on_play_store">Playストアで評価</string>
+    <string name="rate_close">閉じる</string>
+    <string name="rate_no_store">Playストアを開けませんでした</string>
+    <string name="feedback_title">ご意見をお聞かせください</string>
+    <string name="feedback_hint">問題をより早く特定して解決できるよう、詳しくご記入ください（6文字以上）</string>
+    <string name="feedback_submit">送信</string>
+    <string name="feedback_pick_category">少なくとも1つ選択してください</string>
+    <string name="feedback_too_short">6文字以上入力してください</string>
+    <string name="feedback_email_subject">%1$sへのフィードバック</string>
+    <string name="feedback_email_body">アプリ：%1$s（バージョン %2$s）\n評価：%3$d / 5\nカテゴリ：%4$s\n\nフィードバック：\n%5$s\n\n---\n端末：%6$s\nAndroid：%7$s</string>
+    <string name="feedback_no_email_app">メールアプリが見つかりません</string>
+    <string name="feedback_header">フィードバック</string>
+    <string name="exit_dialog_title">アプリを終了</string>
+    <string name="exit_dialog_message">アプリを終了してもよろしいですか？</string>
+    <string name="exit_dialog_btn_cancel">キャンセル</string>
+    <string name="exit_dialog_btn_exit">終了</string>
+    <string name="btn_preload_ads">広告を事前読み込み</string>
+    <string name="toast_native_preloaded">ネイティブ広告を事前読み込みしました</string>
+    <string name="toast_native_preload_failed">ネイティブ広告の事前読み込みに失敗：%1$s</string>
+    <string name="toast_native_preload_disabled">ネイティブ広告の事前読み込みは無効です</string>
+    <string name="toast_banner_preloaded">バナー広告を事前読み込みしました：%1$s</string>
+    <string name="toast_banner_preload_failed">バナー広告の事前読み込みに失敗：%1$s</string>
+    <string name="toast_banner_preload_disabled">バナー広告の事前読み込みは無効です</string>
+    <string-array name="feedback_categories">
+        <item>クラッシュ</item>
+        <item>品質が悪い</item>
+        <item>広告が多い</item>
+        <item>提案</item>
+        <item>動作が遅い</item>
+        <item>バグ</item>
+        <item>機能の追加</item>
+        <item>その他</item>
+    </string-array>
+</resources>

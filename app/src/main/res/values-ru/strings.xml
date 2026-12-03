@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_tagline">Умная реклама, простая интеграция</string>
+    <string name="splash_loading">Загрузка…</string>
+    <string name="btn_native_ads">Нативная реклама</string>
+    <string name="btn_banner_ads">Баннерная реклама</string>
+    <string name="btn_interstitial_ads">Межстраничная реклама</string>
+    <string name="btn_event">Событие</string>
+    <string name="btn_box">Бокс</string>
+    <string name="msg_button_clicked">Нажато: %1$s</string>
+    <string name="btn_simple_banner">Простой баннер</string>
+    <string name="btn_adaptive_banner">Адаптивный баннер</string>
+    <string name="btn_inline_banner">Встроенный баннер</string>
+    <string name="btn_medium_rectangle">Средний прямоугольник</string>
+    <string name="btn_collapsible_banner">Сворачиваемый баннер</string>
+    <string name="btn_big_native">Большая нативная</string>
+    <string name="btn_small_native_130">Малая нативная (130)</string>
+    <string name="btn_small_native_60">Малая нативная (60)</string>
+    <string name="btn_show_inter">Показать рекламу</string>
+    <string name="nextgen_select_language">Выберите язык</string>
+    <string name="nextgen_language_continue">Продолжить</string>
+    <string name="back_icon_desc">Назад</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Как в системе</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_rate">Оцените нас</string>
+    <string name="settings_rate_subtitle">Оцените приложение в Play Маркете</string>
+    <string name="rate_title">Можно вас спросить?</string>
+    <string name="rate_message">Как вам наше приложение?</string>
+    <string name="rate_hint">Лучшая оценка для нас :&gt;</string>
+    <string name="rate_star_1">1 звезда</string>
+    <string name="rate_star_2">2 звезды</string>
+    <string name="rate_star_3">3 звезды</string>
+    <string name="rate_star_4">4 звезды</string>
+    <string name="rate_star_5">5 звёзд</string>
+    <string name="rate_give_feedback">Оставить отзыв</string>
+    <string name="rate_on_play_store">Оценить в Play Маркете</string>
+    <string name="rate_close">Закрыть</string>
+    <string name="rate_no_store">Не удалось открыть Play Маркет</string>
+    <string name="feedback_title">Поделитесь отзывом</string>
+    <string name="feedback_hint">Расскажите подробнее, чтобы мы быстрее нашли и решили вашу проблему (не менее 6 символов)</string>
+    <string name="feedback_submit">Отправить</string>
+    <string name="feedback_pick_category">Выберите хотя бы один вариант</string>
+    <string name="feedback_too_short">Введите не менее 6 символов</string>
+    <string name="feedback_email_subject">Отзыв о %1$s</string>
+    <string name="feedback_email_body">Приложение: %1$s (версия %2$s)\nОценка: %3$d / 5\nКатегории: %4$s\n\nОтзыв:\n%5$s\n\n---\nУстройство: %6$s\nAndroid: %7$s</string>
+    <string name="feedback_no_email_app">Почтовое приложение не найдено</string>
+    <string name="feedback_header">Отзыв</string>
+    <string name="exit_dialog_title">Выход из приложения</string>
+    <string name="exit_dialog_message">Вы действительно хотите выйти из приложения?</string>
+    <string name="exit_dialog_btn_cancel">Отмена</string>
+    <string name="exit_dialog_btn_exit">Выйти</string>
+    <string name="btn_preload_ads">Предзагрузить рекламу</string>
+    <string name="toast_native_preloaded">Нативная реклама предзагружена</string>
+    <string name="toast_native_preload_failed">Не удалось предзагрузить нативную рекламу: %1$s</string>
+    <string name="toast_native_preload_disabled">Предзагрузка нативной рекламы отключена</string>
+    <string name="toast_banner_preloaded">Баннер предзагружен: %1$s</string>
+    <string name="toast_banner_preload_failed">Не удалось предзагрузить баннер: %1$s</string>
+    <string name="toast_banner_preload_disabled">Предзагрузка баннеров отключена</string>
+    <string-array name="feedback_categories">
+        <item>Сбои</item>
+        <item>Плохое качество</item>
+        <item>Много рекламы</item>
+        <item>Предложение</item>
+        <item>Медленная работа</item>
+        <item>Ошибки</item>
+        <item>Добавить функцию</item>
+        <item>Другое</item>
+    </string-array>
+</resources>

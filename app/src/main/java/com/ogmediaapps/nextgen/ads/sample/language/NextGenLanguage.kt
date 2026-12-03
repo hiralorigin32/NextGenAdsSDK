@@ -7,6 +7,7 @@ import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import java.util.Locale
+import androidx.core.content.edit
 
 data class AppLanguage(val code: String, val nativeName: String, val flag: String)
 
@@ -39,14 +40,14 @@ object NextGenLanguage {
             ?: "en"
 
     fun save(context: Context, code: String) {
-        prefs(context).edit().putString(KEY_LANGUAGE, code).apply()
-        apply(code)
+        prefs(context).edit { putString(KEY_LANGUAGE, code) }
     }
 
+    fun savedCode(context: Context): String? = prefs(context).getString(KEY_LANGUAGE, null)
+
     fun wrap(context: Context): Context {
-        val code = prefs(context).getString(KEY_LANGUAGE, null) ?: return context
+        val code = savedCode(context) ?: return context
         val locale = Locale.forLanguageTag(code)
-        Locale.setDefault(locale)
         val config = Configuration(context.resources.configuration)
         config.setLocale(locale)
         config.setLayoutDirection(locale)
@@ -58,5 +59,9 @@ object NextGenLanguage {
     fun createIntent(context: Context, next: Class<out Activity>): Intent =
         Intent(context, LanguageActivity::class.java).putExtra(LanguageActivity.EXTRA_NEXT_ACTIVITY, next.name)
 
-    private fun apply(code: String) = AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))
+    fun clearAppLocale() {
+        if (!AppCompatDelegate.getApplicationLocales().isEmpty) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+        }
+    }
 }

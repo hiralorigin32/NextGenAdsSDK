@@ -61,18 +61,18 @@ class BannerActivity : BaseActivity() {
                 override fun onAdLoaded() {
                     super.onAdLoaded()
                     setPreloading(false)
-                    showToast("Banner ad preloaded $type")
+                    showToast(getString(R.string.toast_banner_preloaded, type.name))
                 }
 
                 override fun onAdFailedToLoad(code: String, message: String) {
                     super.onAdFailedToLoad(code, message)
                     setPreloading(false)
-                    showToast("Banner ad preload failed: $message")
+                    showToast(getString(R.string.toast_banner_preload_failed, message))
                 }
 
                 override fun onAdHidden() {
                     super.onAdHidden()
-                    showToast("Banner ad preload is disabled")
+                    showToast(getString(R.string.toast_banner_preload_disabled))
                 }
             },
         )
@@ -81,7 +81,7 @@ class BannerActivity : BaseActivity() {
     private fun setPreloading(isPreloading: Boolean) = with(binding) {
         preloadProgress.isVisible = isPreloading
         preloadBanner.isEnabled = !isPreloading
-        preloadBanner.text = if (isPreloading) "" else "Preload Ads"
+        preloadBanner.text = if (isPreloading) "" else getString(R.string.btn_preload_ads)
     }
 
     private fun showToast(message: String) {

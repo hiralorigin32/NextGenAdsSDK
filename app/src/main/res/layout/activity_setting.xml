@@ -41,6 +41,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:includeFontPadding="false"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/settings_language"
@@ -49,6 +50,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:includeFontPadding="false"
                         android:id="@+id/tvCurrentLanguage"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -59,6 +61,7 @@
                 </LinearLayout>
 
                 <TextView
+                    android:includeFontPadding="false"
                     android:id="@+id/tvCurrentFlag"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -77,6 +80,7 @@
                 android:padding="@dimen/spacing_large">
 
                 <TextView
+                    android:includeFontPadding="false"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_theme"
@@ -126,6 +130,7 @@
                 android:padding="@dimen/spacing_large">
 
                 <TextView
+                    android:includeFontPadding="false"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_rate"
@@ -134,6 +139,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:includeFontPadding="false"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_small"

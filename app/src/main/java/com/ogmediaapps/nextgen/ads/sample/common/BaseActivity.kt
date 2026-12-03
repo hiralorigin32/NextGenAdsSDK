@@ -17,8 +17,23 @@ open class BaseActivity : AppCompatActivity() {
     protected fun logScreenEvent(action: String, params: Bundle = Bundle()) =
         NextGenAds.logEvent(eventPrefix + action, params)
 
+    private var attachedLanguage: String? = null
+
     override fun attachBaseContext(newBase: Context) {
+        attachedLanguage = NextGenLanguage.savedCode(newBase)
         super.attachBaseContext(NextGenLanguage.wrap(newBase))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.decorView.layoutDirection = resources.configuration.layoutDirection
+        NextGenLanguage.clearAppLocale()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // The language was changed on a screen above this one.
+        if (attachedLanguage != NextGenLanguage.savedCode(this)) recreate()
     }
 
     protected fun setupHeader(header: ViewHeaderBinding, title: Int) {

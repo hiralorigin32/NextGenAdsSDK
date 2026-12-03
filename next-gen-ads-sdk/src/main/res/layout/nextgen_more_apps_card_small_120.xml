@@ -75,6 +75,7 @@
                         android:fontFamily="?attr/nextgenAdFontMedium"
                         android:includeFontPadding="false"
                         android:lines="1"
+                        android:textAlignment="viewStart"
                         android:textColor="@color/nextgen_ad_textColor"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -88,6 +89,7 @@
                     android:ellipsize="end"
                     android:includeFontPadding="false"
                     android:maxLines="2"
+                    android:textAlignment="viewStart"
                     android:fontFamily="?attr/nextgenAdFontRegular"
                     android:textColor="@color/nextgen_ad_textColor"
                     android:textSize="12sp" />
@@ -97,6 +99,7 @@
     </LinearLayout>
 
     <TextView
+        android:includeFontPadding="false"
         android:id="@+id/nextgen_more_apps_cta"
         android:layout_width="match_parent"
         android:layout_height="48dp"

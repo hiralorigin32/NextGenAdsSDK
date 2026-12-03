@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_tagline">Des publicités plus intelligentes, une intégration plus simple</string>
+    <string name="splash_loading">Chargement…</string>
+    <string name="btn_native_ads">Publicités natives</string>
+    <string name="btn_banner_ads">Bannières publicitaires</string>
+    <string name="btn_interstitial_ads">Publicités interstitielles</string>
+    <string name="btn_event">Événement</string>
+    <string name="btn_box">Boîte</string>
+    <string name="msg_button_clicked">%1$s sélectionné</string>
+    <string name="btn_simple_banner">Bannière simple</string>
+    <string name="btn_adaptive_banner">Bannière adaptative</string>
+    <string name="btn_inline_banner">Bannière intégrée</string>
+    <string name="btn_medium_rectangle">Rectangle moyen</string>
+    <string name="btn_collapsible_banner">Bannière réductible</string>
+    <string name="btn_big_native">Grande pub native</string>
+    <string name="btn_small_native_130">Petite pub native (130)</string>
+    <string name="btn_small_native_60">Petite pub native (60)</string>
+    <string name="btn_show_inter">Afficher la publicité</string>
+    <string name="nextgen_select_language">Choisir la langue</string>
+    <string name="nextgen_language_continue">Continuer</string>
+    <string name="back_icon_desc">Retour</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_theme_system">Valeur par défaut du système</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_rate">Notez-nous</string>
+    <string name="settings_rate_subtitle">Notez l’application sur le Play Store</string>
+    <string name="rate_title">Pouvons-nous vous poser une question ?</string>
+    <string name="rate_message">Comment trouvez-vous notre application ?</string>
+    <string name="rate_hint">La meilleure note possible :&gt;</string>
+    <string name="rate_star_1">1 étoile</string>
+    <string name="rate_star_2">2 étoiles</string>
+    <string name="rate_star_3">3 étoiles</string>
+    <string name="rate_star_4">4 étoiles</string>
+    <string name="rate_star_5">5 étoiles</string>
+    <string name="rate_give_feedback">Donner mon avis</string>
+    <string name="rate_on_play_store">Noter sur le Play Store</string>
+    <string name="rate_close">Fermer</string>
+    <string name="rate_no_store">Impossible d’ouvrir le Play Store</string>
+    <string name="feedback_title">Partagez votre avis</string>
+    <string name="feedback_hint">Donnez-nous plus de détails afin que nous puissions trouver et résoudre votre problème plus vite (au moins 6 caractères)</string>
+    <string name="feedback_submit">Envoyer</string>
+    <string name="feedback_pick_category">Veuillez sélectionner au moins une option</string>
+    <string name="feedback_too_short">Veuillez saisir au moins 6 caractères</string>
+    <string name="feedback_email_subject">Avis sur %1$s</string>
+    <string name="feedback_email_body">Application : %1$s (version %2$s)\nNote : %3$d / 5\nCatégories : %4$s\n\nAvis :\n%5$s\n\n---\nAppareil : %6$s\nAndroid : %7$s</string>
+    <string name="feedback_no_email_app">Aucune application de messagerie trouvée</string>
+    <string name="feedback_header">Avis</string>
+    <string name="exit_dialog_title">Quitter l’application</string>
+    <string name="exit_dialog_message">Voulez-vous vraiment quitter l’application ?</string>
+    <string name="exit_dialog_btn_cancel">Annuler</string>
+    <string name="exit_dialog_btn_exit">Quitter</string>
+    <string name="btn_preload_ads">Précharger les pubs</string>
+    <string name="toast_native_preloaded">Publicité native préchargée</string>
+    <string name="toast_native_preload_failed">Échec du préchargement de la publicité native : %1$s</string>
+    <string name="toast_native_preload_disabled">Le préchargement des publicités natives est désactivé</string>
+    <string name="toast_banner_preloaded">Bannière préchargée : %1$s</string>
+    <string name="toast_banner_preload_failed">Échec du préchargement de la bannière : %1$s</string>
+    <string name="toast_banner_preload_disabled">Le préchargement des bannières est désactivé</string>
+    <string-array name="feedback_categories">
+        <item>Plantages</item>
+        <item>Mauvaise qualité</item>
+        <item>Trop de pubs</item>
+        <item>Suggestion</item>
+        <item>Application lente</item>
+        <item>Bugs</item>
+        <item>Ajouter une fonction</item>
+        <item>Autres</item>
+    </string-array>
+</resources>

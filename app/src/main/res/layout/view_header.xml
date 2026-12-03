@@ -19,6 +19,7 @@
         app:tint="?attr/colorOnSurface" />
 
     <TextView
+        android:includeFontPadding="false"
         android:id="@+id/tvHeaderTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

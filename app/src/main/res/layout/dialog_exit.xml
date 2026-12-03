@@ -16,6 +16,7 @@
         android:background="@drawable/bg_drag_handle" />
 
     <TextView
+        android:includeFontPadding="false"
         android:id="@+id/tvExitDialogTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -26,6 +27,7 @@
         android:fontFamily="@font/poppins_medium"/>
 
     <TextView
+        android:includeFontPadding="false"
         android:id="@+id/tvExitDialogMessage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -63,6 +65,7 @@
             android:gravity="center">
 
             <TextView
+                android:includeFontPadding="false"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins_medium"
@@ -84,6 +87,7 @@
             android:gravity="center">
 
             <TextView
+                android:includeFontPadding="false"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"

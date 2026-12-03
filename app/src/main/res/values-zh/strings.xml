@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_tagline">更智能的广告，更简单的集成</string>
+    <string name="splash_loading">加载中…</string>
+    <string name="btn_native_ads">原生广告</string>
+    <string name="btn_banner_ads">横幅广告</string>
+    <string name="btn_interstitial_ads">插页式广告</string>
+    <string name="btn_event">事件</string>
+    <string name="btn_box">盒子</string>
+    <string name="msg_button_clicked">已点击%1$s</string>
+    <string name="btn_simple_banner">简单横幅</string>
+    <string name="btn_adaptive_banner">自适应横幅</string>
+    <string name="btn_inline_banner">内嵌横幅</string>
+    <string name="btn_medium_rectangle">中等矩形广告</string>
+    <string name="btn_collapsible_banner">可折叠横幅</string>
+    <string name="btn_big_native">大型原生广告</string>
+    <string name="btn_small_native_130">小型原生广告 (130)</string>
+    <string name="btn_small_native_60">小型原生广告 (60)</string>
+    <string name="btn_show_inter">显示广告</string>
+    <string name="nextgen_select_language">选择语言</string>
+    <string name="nextgen_language_continue">继续</string>
+    <string name="back_icon_desc">返回</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_theme">主题</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_rate">给我们评分</string>
+    <string name="settings_rate_subtitle">在 Play 商店为应用评分</string>
+    <string name="rate_title">可以问您一个问题吗？</string>
+    <string name="rate_message">您使用我们应用的体验如何？</string>
+    <string name="rate_hint">期待您的最高评价 :&gt;</string>
+    <string name="rate_star_1">1 星</string>
+    <string name="rate_star_2">2 星</string>
+    <string name="rate_star_3">3 星</string>
+    <string name="rate_star_4">4 星</string>
+    <string name="rate_star_5">5 星</string>
+    <string name="rate_give_feedback">提供反馈</string>
+    <string name="rate_on_play_store">前往 Play 商店评分</string>
+    <string name="rate_close">关闭</string>
+    <string name="rate_no_store">无法打开 Play 商店</string>
+    <string name="feedback_title">分享您的反馈</string>
+    <string name="feedback_hint">请提供更多详细信息，以便我们更快地定位并解决您的问题（至少 6 个字符）</string>
+    <string name="feedback_submit">提交</string>
+    <string name="feedback_pick_category">请至少选择一项</string>
+    <string name="feedback_too_short">请至少输入 6 个字符</string>
+    <string name="feedback_email_subject">%1$s 反馈</string>
+    <string name="feedback_email_body">应用：%1$s（版本 %2$s）\n评分：%3$d / 5\n类别：%4$s\n\n反馈：\n%5$s\n\n---\n设备：%6$s\nAndroid：%7$s</string>
+    <string name="feedback_no_email_app">未找到邮件应用</string>
+    <string name="feedback_header">反馈</string>
+    <string name="exit_dialog_title">退出应用</string>
+    <string name="exit_dialog_message">确定要退出应用吗？</string>
+    <string name="exit_dialog_btn_cancel">取消</string>
+    <string name="exit_dialog_btn_exit">退出</string>
+    <string name="btn_preload_ads">预加载广告</string>
+    <string name="toast_native_preloaded">原生广告预加载完成</string>
+    <string name="toast_native_preload_failed">原生广告预加载失败：%1$s</string>
+    <string name="toast_native_preload_disabled">原生广告预加载已停用</string>
+    <string name="toast_banner_preloaded">横幅广告预加载完成：%1$s</string>
+    <string name="toast_banner_preload_failed">横幅广告预加载失败：%1$s</string>
+    <string name="toast_banner_preload_disabled">横幅广告预加载已停用</string>
+    <string-array name="feedback_categories">
+        <item>崩溃</item>
+        <item>质量差</item>
+        <item>广告太多</item>
+        <item>建议</item>
+        <item>应用缓慢</item>
+        <item>程序错误</item>
+        <item>增加功能</item>
+        <item>其他</item>
+    </string-array>
+</resources>
