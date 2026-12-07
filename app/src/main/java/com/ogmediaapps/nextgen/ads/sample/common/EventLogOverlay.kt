@@ -1,5 +1,6 @@
 package com.ogmediaapps.nextgen.ads.sample.common
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
 import android.content.Context
@@ -24,11 +25,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.math.abs
+import androidx.core.graphics.toColorInt
 
-/**
- * A floating panel on every screen that lists the latest events, live.
- * Drag it anywhere. Tap the small pill to open it. Debug builds only.
- */
 class EventLogOverlay private constructor() : Application.ActivityLifecycleCallbacks {
 
     private var current: Activity? = null
@@ -76,6 +74,7 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
         root.addView(panel)
     }
 
+    @SuppressLint("SetTextI18n")
     private fun collapsedPill(activity: Activity, root: FrameLayout): View {
         val count = EventLogStore.snapshot().size
         val pill = TextView(activity).apply {
@@ -84,7 +83,7 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             typeface = Typeface.DEFAULT_BOLD
             setPadding(dp(12), dp(6), dp(12), dp(6))
-            background = rounded(Color.parseColor("#E6212121"), dp(16).toFloat())
+            background = rounded("#E6212121".toColorInt(), dp(16).toFloat())
             layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.END)
                 .apply { marginEnd = dp(8); topMargin = dp(96) }
         }
@@ -92,6 +91,7 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
         return pill
     }
 
+    @SuppressLint("SetTextI18n", "ClickableViewAccessibility")
     private fun expandedPanel(activity: Activity, root: FrameLayout): View {
         val events = EventLogStore.snapshot()
 
@@ -117,7 +117,7 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
             text = format(events)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
             typeface = Typeface.MONOSPACE
-            setTextColor(Color.parseColor("#E0E0E0"))
+            setTextColor("#E0E0E0".toColorInt())
             setTextIsSelectable(true)
             setPadding(dp(12), dp(4), dp(12), dp(12))
         }
@@ -132,7 +132,7 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
 
         val panel = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
-            background = rounded(Color.parseColor("#F2121212"), dp(12).toFloat())
+            background = rounded("#F2121212".toColorInt(), dp(12).toFloat())
             layoutParams = FrameLayout.LayoutParams(panelWidth, ViewGroup.LayoutParams.WRAP_CONTENT)
                 .apply { setMargins(dp(8), dp(96), dp(8), 0) }
             addView(header)
@@ -143,7 +143,7 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
         val resizeHandle = TextView(activity).apply {
             text = "◢"
             gravity = Gravity.END
-            setTextColor(Color.parseColor("#80CBC4"))
+            setTextColor("#80CBC4".toColorInt())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             setPadding(dp(16), dp(2), dp(10), dp(6))
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
@@ -175,7 +175,7 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
 
     private fun View.action(label: String, onClick: () -> Unit) = TextView(context).apply {
         text = label
-        setTextColor(Color.parseColor("#80CBC4"))
+        setTextColor("#80CBC4".toColorInt())
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
         typeface = Typeface.DEFAULT_BOLD
         setPadding(dp(10), dp(6), dp(10), dp(6))
@@ -196,12 +196,13 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
                 event.name.endsWith("showed") || event.name.endsWith("clicked") -> "#B9F6CA"
                 else -> null
             }
-            if (color != null) out.setSpan(ForegroundColorSpan(Color.parseColor(color)), start, out.length, 0)
+            if (color != null) out.setSpan(ForegroundColorSpan(color.toColorInt()), start, out.length, 0)
         }
         return out
     }
 
     // Moves the whole panel with the finger. A short touch without movement counts as a tap.
+    @SuppressLint("ClickableViewAccessibility")
     private fun makeDraggable(handle: View, panel: View, onTap: (() -> Unit)?) {
         var downX = 0f
         var downY = 0f
