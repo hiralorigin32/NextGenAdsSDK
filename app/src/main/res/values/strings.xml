@@ -86,4 +86,11 @@
     <string name="toast_banner_preload_disabled">Banner ad preload is disabled</string>
 
     <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+
+    <string name="btn_native_style_1" translatable="false">Style 1</string>
+    <string name="btn_native_style_2" translatable="false">Style 2</string>
+    <string name="btn_native_style_3" translatable="false">Style 3</string>
+    <string name="btn_native_style_4" translatable="false">Style 4</string>
+    <string name="btn_native_style_5" translatable="false">Style 5</string>
+    <string name="btn_native_style_6" translatable="false">Style 6</string>
 </resources>

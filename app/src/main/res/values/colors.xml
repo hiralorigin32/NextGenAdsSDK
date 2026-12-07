@@ -24,8 +24,8 @@
     <color name="nextgen_ad_textColor">#000000</color>
     <color name="nextgen_ad_cta_background_color">#FF2F5BEA</color>
     <color name="nextgen_ad_cta_textColor">#FFFFFFFF</color>
-    <color name="nextgen_ad_badge_background_color">#FFF5A623</color>
-    <color name="nextgen_ad_badge_text_color">#FFFFFFFF</color>
+    <color name="nextgen_ad_badge_background_color">#D5D5D5</color>
+    <color name="nextgen_ad_badge_text_color">#575757</color>
 
-
+    <color name="nextgen_ad_divider_color">#EDEDED</color>
 </resources>

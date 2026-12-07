@@ -12,6 +12,72 @@
         layout="@layout/view_header" />
 
     <LinearLayout
+        android:id="@+id/styleButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/spacing_medium"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnStyle1"
+                style="@style/Widget.NextGenAds.StyleButton"
+                android:text="@string/btn_native_style_1" />
+
+            <Button
+                android:id="@+id/btnStyle2"
+                style="@style/Widget.NextGenAds.StyleButton"
+                android:text="@string/btn_native_style_2" />
+
+            <Button
+                android:id="@+id/btnStyle3"
+                style="@style/Widget.NextGenAds.StyleButton"
+                android:text="@string/btn_native_style_3" />
+
+            <Button
+                android:id="@+id/btnStyle4"
+                style="@style/Widget.NextGenAds.StyleButton"
+                android:text="@string/btn_native_style_4" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnStyle5"
+                style="@style/Widget.NextGenAds.StyleButton"
+                android:text="@string/btn_native_style_5" />
+
+            <Button
+                android:id="@+id/btnStyle6"
+                style="@style/Widget.NextGenAds.StyleButton"
+                android:text="@string/btn_native_style_6" />
+
+            <Button
+                style="@style/Widget.NextGenAds.StyleButton"
+                android:text="@string/btn_native_style_6"
+                android:visibility="invisible" />
+
+            <Button
+                style="@style/Widget.NextGenAds.StyleButton"
+                android:text="@string/btn_native_style_6"
+                android:visibility="invisible" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"

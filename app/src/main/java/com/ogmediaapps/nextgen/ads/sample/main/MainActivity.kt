@@ -11,7 +11,6 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.splash.InAppUpdateChecker
 import com.ogmediaapps.nextgen.ads.sample.nativeads.ExitDialog
 import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
@@ -47,7 +46,7 @@ class MainActivity : BaseActivity() {
         applySystemBarInsets()
         setupClickListeners()
 
-        GoogleInterAds.load(this, AdsConfig.INTER_AD_UNIT_ID, AdsConfig.isInterAdsEnabled) { loaded ->
+        GoogleInterAds.load(this, AdsConfig.INTER_ID, AdsConfig.isInterAdsEnabled,true) { loaded ->
             Log.e(TAG, "Interstitial ready: $loaded")
         }
 
@@ -108,10 +107,6 @@ class MainActivity : BaseActivity() {
         startActivity(Intent(this, screen))
     }
 
-    private fun showPlaceholder(feature: String) {
-        Log.e(TAG, "$feature clicked")
-        Toast.makeText(this, getString(R.string.msg_button_clicked, feature), Toast.LENGTH_SHORT).show()
-    }
 
     private fun applySystemBarInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->

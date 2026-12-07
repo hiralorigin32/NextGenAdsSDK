@@ -25,6 +25,7 @@ import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
 import com.ogmediaapps.nextgen.ads.R
+import com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout
 import com.ogmediaapps.nextgen.ads.moreapps.NextGenMoreAppsManager
 import com.ogmediaapps.nextgen.ads.moreapps.model.MoreAppsApp
 import com.ogmediaapps.nextgen.ads.moreapps.ui.MoreAppsCardBinder
@@ -39,6 +40,7 @@ internal class NativeAdLoader(
     private val showMoreApp: Boolean,
     private val onlyShowMoreApp: Boolean,
     private val callback: NextGenAdCallback? = null,
+    private val style: NativeStyle = NativeStyle.STYLE_5,
 ) : DefaultLifecycleObserver {
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -56,7 +58,9 @@ internal class NativeAdLoader(
         activity.lifecycle.addObserver(this)
 
         val root = LayoutInflater.from(activity).inflate(type.layoutRes, container, false)
-        val heightPx = (type.heightDp * activity.resources.displayMetrics.density).toInt()
+        if (type == NativeType.BIG) addStyledAdView(root as ViewGroup)
+        val dividerPx = (root as? AdTouchObserverLayout)?.showDivider() ?: 0
+        val heightPx = (type.heightDp * activity.resources.displayMetrics.density).toInt() + dividerPx
         container.addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, heightPx))
         container.visibility = View.VISIBLE
         slot = root
@@ -68,12 +72,25 @@ internal class NativeAdLoader(
         }
     }
 
+    private fun addStyledAdView(root: ViewGroup) {
+        val adView = LayoutInflater.from(activity).inflate(style.layoutRes, root, false)
+        adView.visibility = View.GONE
+        // Above the shimmer and below the More Apps card
+        root.addView(adView, 1)
+    }
+
     private var preloadWaiter: ((NativeAd?) -> Unit)? = null
+    private var usedPreloadedAd = false
 
     private fun loadGoogleAd() {
         val waiter: (NativeAd?) -> Unit = { ad ->
             preloadWaiter = null
-            if (ad != null) onGoogleAdLoaded(ad) else if (!isReleased) requestGoogleAd()
+            if (ad != null) {
+                usedPreloadedAd = true
+                onGoogleAdLoaded(ad)
+            } else if (!isReleased) {
+                requestGoogleAd()
+            }
         }
         preloadWaiter = waiter
         if (!NativeAdPreloader.take(adUnitId, waiter)) {
@@ -132,6 +149,8 @@ internal class NativeAdLoader(
         Log.e(TAG, "$type native loaded ($adUnitId)")
         reveal(adView)
         callback?.onAdLoaded()
+        // Only when this ad came from a preload (the user preloaded first): load a fresh one for the next visit
+        if (usedPreloadedAd) NextGenAds.preloadNative(adUnitId)
     }
 
     private fun bindNativeAd(adView: NativeAdView, ad: NativeAd) {

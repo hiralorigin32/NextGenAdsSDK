@@ -21,7 +21,7 @@ internal object MoreAppsCardBinder {
     enum class CardStyle(val layoutRes: Int, val heightDp: Int) {
         BANNER(R.layout.nextgen_more_apps_card_banner, 50),
 
-        SMALL_72(R.layout.nextgen_more_apps_card_small_72, 72),
+        SMALL_72(R.layout.nextgen_more_apps_card_small_60, 72),
 
         SMALL_120(R.layout.nextgen_more_apps_card_small_120, 120),
 

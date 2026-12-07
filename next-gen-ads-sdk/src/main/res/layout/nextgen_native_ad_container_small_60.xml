@@ -10,11 +10,11 @@
         android:layout_height="match_parent" />
 
     <include
-        layout="@layout/nextgen_native_ad_view_small_72"
+        layout="@layout/nextgen_native_ad_view_small_60"
         android:visibility="gone" />
 
     <include
-        layout="@layout/nextgen_more_apps_card_small_72"
+        layout="@layout/nextgen_more_apps_card_small_60"
         android:visibility="gone" />
 
 </com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout>

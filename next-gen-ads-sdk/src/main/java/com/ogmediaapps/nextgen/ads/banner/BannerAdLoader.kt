@@ -112,6 +112,8 @@ internal class BannerAdLoader(
         trackEvents(ad)
         view.registerBannerAd(ad, activity)
         onGoogleAdLoaded()
+        // The ad came from a preload (the user preloaded first): load a fresh one for the next visit
+        NextGenAds.preloadBanner(activity.applicationContext, adUnitId, type)
     }
 
     private fun requestGoogleAd(view: AdView, adSize: AdSize) {

@@ -43,35 +43,57 @@ class NativeActivity : BaseActivity() {
         preloadBigNative.setOnClickListener { preloadNative() }
     }
 
+    // Preloads every native type (BIG, SMALL_130, SMALL_60), each with its own ad unit ID.
     private fun preloadNative() {
         logScreenEvent("PreloadClick")
-        NextGenAds.preloadNative(
-            AdsConfig.NATIVE_AD_UNIT_ID,
-            AdsConfig.showNative && !AdsConfig.nativeOnlyShowMoreApp,
-            object : AdCallback("NativePreload") {
-                override fun onAdRequested() {
-                    super.onAdRequested()
-                    setPreloading(true)
-                }
-
-                override fun onAdLoaded() {
-                    super.onAdLoaded()
-                    setPreloading(false)
-                    showToast(getString(R.string.toast_native_preloaded))
-                }
-
-                override fun onAdFailedToLoad(code: String, message: String) {
-                    super.onAdFailedToLoad(code, message)
-                    setPreloading(false)
-                    showToast(getString(R.string.toast_native_preload_failed, message))
-                }
-
-                override fun onAdHidden() {
-                    super.onAdHidden()
-                    showToast(getString(R.string.toast_native_preload_disabled))
-                }
-            },
+        // Distinct IDs only: the SDK keeps one preloaded ad per ad unit ID
+        val pending = linkedSetOf(
+            AdsConfig.NATIVE_ID,
+            AdsConfig.SMALL_NATIVE_ID,
+            AdsConfig.SMALL_NATIVE_ID_60,
         )
+        var failedMessage: String? = null
+        var disabled = false
+        setPreloading(true)
+
+        // Called once per ad unit ID; shows the result when the last one finishes
+        fun finish(adUnitId: String) {
+            if (!pending.remove(adUnitId) || pending.isNotEmpty()) return
+            setPreloading(false)
+            showToast(
+                when {
+                    disabled -> getString(R.string.toast_native_preload_disabled)
+                    failedMessage != null -> getString(R.string.toast_native_preload_failed, failedMessage)
+                    else -> getString(R.string.toast_native_preloaded)
+                },
+            )
+        }
+
+        val enabled = AdsConfig.showNative && !AdsConfig.nativeOnlyShowMoreApp
+        pending.toList().forEach { adUnitId ->
+            NextGenAds.preloadNative(
+                adUnitId,
+                enabled,
+                object : AdCallback("NativePreload") {
+                    override fun onAdLoaded() {
+                        super.onAdLoaded()
+                        finish(adUnitId)
+                    }
+
+                    override fun onAdFailedToLoad(code: String, message: String) {
+                        super.onAdFailedToLoad(code, message)
+                        failedMessage = message
+                        finish(adUnitId)
+                    }
+
+                    override fun onAdHidden() {
+                        super.onAdHidden()
+                        disabled = true
+                        finish(adUnitId)
+                    }
+                },
+            )
+        }
     }
 
     private fun setPreloading(isPreloading: Boolean) = with(binding) {

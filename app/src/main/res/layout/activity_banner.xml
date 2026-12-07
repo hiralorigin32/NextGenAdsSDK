@@ -24,16 +24,18 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:layout_gravity="center"
+            android:gravity="center"
             android:padding="@dimen/spacing_large">
 
             <FrameLayout
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
 
                 <Button
                     android:id="@+id/preloadBanner"
                     style="@style/Widget.NextGenAds.MenuButton"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="@dimen/button_height"
                     android:text="@string/btn_preload_ads"
                     app:backgroundTint="@null" />
@@ -52,7 +54,7 @@
             <Button
                 android:id="@+id/btnSimpleBanner"
                 style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_simple_banner"
@@ -61,7 +63,7 @@
             <Button
                 android:id="@+id/btnAdaptiveBanner"
                 style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_adaptive_banner"
@@ -70,7 +72,7 @@
             <Button
                 android:id="@+id/btnInlineBanner"
                 style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_inline_banner"
@@ -79,7 +81,7 @@
             <Button
                 android:id="@+id/btnMediumRectangle"
                 style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_medium_rectangle"
@@ -88,7 +90,7 @@
             <Button
                 android:id="@+id/btnCollapsibleBanner"
                 style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_collapsible_banner"

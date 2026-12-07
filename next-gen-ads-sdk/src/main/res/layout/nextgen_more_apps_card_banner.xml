@@ -62,6 +62,7 @@
                 android:background="@drawable/nextgen_native_ad_badge_background"
                 android:includeFontPadding="false"
                 android:lines="1"
+                android:fontFamily="?attr/nextgenAdFontMedium"
                 android:paddingHorizontal="4dp"
                 android:paddingVertical="1dp"
                 android:text="@string/nextgen_native_ad_badge_text"

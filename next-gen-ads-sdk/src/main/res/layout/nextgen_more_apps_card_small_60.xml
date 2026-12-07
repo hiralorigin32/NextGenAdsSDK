@@ -64,6 +64,7 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:lines="1"
+                android:fontFamily="?attr/nextgenAdFontMedium"
                 android:paddingHorizontal="5dp"
                 android:paddingVertical="1.5dp"
                 android:text="@string/nextgen_native_ad_badge_text"

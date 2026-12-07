@@ -64,7 +64,7 @@ class ExitDialog(
         NextGenAds.showNative(
             activity,
             binding.dialogNativeAdContainer,
-            AdsConfig.EXIT_NATIVE_AD_UNIT_ID,
+            AdsConfig.EXIT_NATIVE_ID,
             NativeType.BIG,
             AdsConfig.showExitNative,
             AdsConfig.exitNativeShowMoreApp,

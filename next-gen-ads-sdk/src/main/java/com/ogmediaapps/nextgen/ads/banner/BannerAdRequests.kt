@@ -6,14 +6,13 @@ import com.google.android.libraries.ads.mobile.sdk.banner.AdSize
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRequest
 
 internal object BannerAdRequests {
-
     private const val INLINE_MAX_HEIGHT_DP = 250
 
     fun adSize(context: Context, type: BannerType): AdSize {
         val metrics = context.resources.displayMetrics
         val widthDp = (metrics.widthPixels / metrics.density).toInt()
         return when (type) {
-            BannerType.SIMPLE -> AdSize.BANNER
+            BannerType.SIMPLE -> AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, widthDp)
             BannerType.MEDIUM_RECTANGLE -> AdSize.MEDIUM_RECTANGLE
             BannerType.INLINE -> AdSize.getInlineAdaptiveBannerAdSize(widthDp, INLINE_MAX_HEIGHT_DP)
             BannerType.ADAPTIVE,
@@ -28,4 +27,5 @@ internal object BannerAdRequests {
         }
         return builder.build()
     }
+
 }

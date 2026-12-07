@@ -80,14 +80,15 @@ class SplashActivity : BaseActivity() {
             }.requestGDPRDialog(this)
 
             NextGenAds.preloadLaguageNative(
-                AdsConfig.LANGUAGE_BIG_NATIVE_AD,
-                AdsConfig.LANGUAGE_SMALL_NATIVE_AD,
+                AdsConfig.LANGUAGE_BIG_NATIVE_ID,
+                AdsConfig.LANGUAGE_SMALL_NATIVE_ID,
                 AdsConfig.isBigNativeLanguage(),
                 AdsConfig.showLanguageNative && !AdsConfig.languageNativeOnlyShowMoreApp,
                 AdCallback("LanguageNativePreload"),
             )
         }
 
+        if (savedInstanceState == null) AdsRemoteConfig.refresh()
         AdsRemoteConfig.whenReady { showForceUpdateIfNeeded() }
 
         if (savedInstanceState == null) {
@@ -98,8 +99,8 @@ class SplashActivity : BaseActivity() {
                     if (AdsConfig.showSplashAd) {
                         SplashAds.load(
                             SplashAdType.from(AdsConfig.splash_ad),
-                            AdsConfig.SPLASH_INTER_AD_UNIT_ID,
-                            AdsConfig.SPLASH_APP_OPEN_AD_UNIT_ID,
+                            AdsConfig.SPLASH_INTER_ID,
+                            AdsConfig.SPLASH_APP_OPEN_ID,
                             AdCallback("Splash"),
                         )
                     }

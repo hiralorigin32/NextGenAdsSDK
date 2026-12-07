@@ -10,6 +10,7 @@ import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
 import com.ogmediaapps.nextgen.ads.sample.common.AdCallback
+import com.ogmediaapps.nextgen.ads.sample.common.EventLogOverlay
 import com.ogmediaapps.nextgen.ads.sample.splash.SplashActivity
 import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
 import com.ogmediaapps.nextgen.ads.sample.common.config.AdsRemoteConfig
@@ -42,7 +43,7 @@ class MainApplication : Application() {
         AppOpenAds.callback = AdCallback("AppOpen")
 
         // App Open ad: shown when the user returns to the app. Not on the splash screen.
-        AppOpenAds.install(this, AdsConfig.APP_OPEN_AD_UNIT_ID, AdsConfig.isAppOpenEnabled)
+        AppOpenAds.install(this, AdsConfig.APP_OPEN_ID, AdsConfig.isAppOpenEnabled)
         AppOpenAds.excludeActivity(SplashActivity::class.java, SettingActivity::class.java)
 
 
@@ -54,6 +55,9 @@ class MainApplication : Application() {
             .setBubbleBorderColor(ContextCompat.getColor(this, R.color.ads_theme_outlineVariant_light))
             .setBubbleBorderWidthDp(1f)
             .install(this)
+
+        // Floating event list on every screen (debug builds only)
+        EventLogOverlay.install(this)
 
     }
 

@@ -7,11 +7,14 @@
     <color name="nextgen_ad_background_color">#F5F5F5</color>
     <color name="nextgen_ad_textColor">#000000</color>
 
-    <color name="nextgen_ad_badge_background_color">#FFF5A623</color>
+    <color name="nextgen_ad_badge_background_color">#CCCCCC</color>
     <color name="nextgen_ad_badge_text_color">#FFFFFFFF</color>
+    <color name="nextgen_ad_shimmer_badge_background_color">#4D9E9E9E</color>
+    <color name="nextgen_ad_shimmer_badge_text_color">#FF757575</color>
 
     <color name="nextgen_ad_cta_background_color">#FF2F5BEA</color>
     <color name="nextgen_ad_cta_textColor">#FFFFFFFF</color>
 
     <color name="nextgen_dialog_background_color">#FFFFFFFF</color>
+    <color name="nextgen_ad_divider_color">#EDEDED</color>
 </resources>

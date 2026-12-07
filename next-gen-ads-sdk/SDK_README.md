@@ -162,14 +162,17 @@ NextGenAds.showNative(
     showMoreApp = true,
     onlyShowMoreApp = false,
     callback = null,
+    style = NativeStyle.STYLE_1,
 )
 ```
 
 | `NativeType` | Height |
 |--------------|--------|
-| `BIG` | 300dp, with media view (default) |
-| `SMALL_130` | 130dp |
+| `BIG` | 320dp, with media view (default) |
+| `SMALL_130` | 120dp |
 | `SMALL_60` | 60dp |
+
+`BIG` has five layouts, `NativeStyle.STYLE_1` to `STYLE_5` (default `STYLE_5`), from `nextgen_native_ad_view_1.xml` to `nextgen_native_ad_view_5.xml`. The small types ignore `style`.
 
 ---
 
@@ -202,7 +205,8 @@ NextGenAds.preloadLaguageNative(bigAdUnitId, smallAdUnitId, showBig = true)
 ## 🎞 Interstitial ads
 
 ```kotlin
-GoogleInterAds.load(this, adUnitId, isEnabled = true) { loaded -> }
+// reloadOnDismiss (required): true loads the next ad when one closes, false does not
+GoogleInterAds.load(this, adUnitId, isEnabled = true, reloadOnDismiss = true) { loaded -> }
 
 GoogleInterAds.show(this, from = "button")
 
@@ -218,7 +222,7 @@ GoogleInterAds.show(this, from = "back") { finish() }
 | `from` | `""` | Label used in logs |
 | `showCallback` | `null` | Callback for this call |
 
-The next ad is loaded automatically after one closes or fails to show.
+`show()` only shows a ready ad. If none is ready, it does not start a load. With `reloadOnDismiss = true` the next ad is loaded after one closes or fails to show; with `false`, call `load()` again yourself.
 
 Helpers: `isLoaded()`, `isLoading()`, `isShowingAd`, `shownCount()`, `skippedCalls()`, `isCooldownActive()`, `reset()`, and `GoogleInterAds.callback` for app‑wide events.
 
@@ -396,6 +400,8 @@ Override these resources in your app to change the ad look.
 | `@color/nextgen_ad_cta_background_color`, `nextgen_ad_cta_textColor` | Button |
 | `@color/nextgen_ad_badge_background_color`, `nextgen_ad_badge_text_color` | "Ad" badge |
 | `@color/next_gen_ads_shimmer_base`, `next_gen_ads_shimmer_highlight` | Shimmer |
+| `@color/nextgen_ad_divider_color` | Line above native ads |
+| `@dimen/nextgen_ad_divider_height` | Height of that line (1dp, `0dp` removes it) |
 | `@color/nextgen_dialog_background_color` | Update dialog |
 | `@dimen/nextgen_ad_corner_radius`, `nextgen_ad_cta_corner_radius`, `nextgen_ad_badge_corner_radius` | Corners |
 | `@string/nextgen_native_ad_badge_text`, `nextgen_more_apps_cta`, `nextgen_update_now`, `update_msg` | Text |

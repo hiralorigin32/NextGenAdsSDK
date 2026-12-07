@@ -37,7 +37,7 @@ class BannerActivity : BaseActivity() {
     }
 
     private fun setupClickListeners() = with(binding) {
-        preloadBanner.setOnClickListener { preloadBanner(BannerType.ADAPTIVE) }
+        preloadBanner.setOnClickListener { preloadAllBanners() }
         btnSimpleBanner.setOnClickListener { openBanner(BannerType.SIMPLE) }
         btnAdaptiveBanner.setOnClickListener { openBanner(BannerType.ADAPTIVE) }
         btnInlineBanner.setOnClickListener { openBanner(BannerType.INLINE) }
@@ -45,37 +45,54 @@ class BannerActivity : BaseActivity() {
         btnCollapsibleBanner.setOnClickListener { openBanner(BannerType.COLLAPSIBLE) }
     }
 
-    private fun preloadBanner(type: BannerType) {
+    // Preloads every banner type; the SDK keeps one preloaded ad per ad unit ID + type.
+    private fun preloadAllBanners() {
         logScreenEvent("PreloadClick")
-        NextGenAds.preloadBanner(
-            this,
-            AdsConfig.bannerAdUnitId(type),
-            type,
-            AdsConfig.showBanner && !AdsConfig.bannerOnlyShowMoreApp,
-            object : AdCallback("BannerPreload") {
-                override fun onAdRequested() {
-                    super.onAdRequested()
-                    setPreloading(true)
-                }
+        val pending = BannerType.entries.toMutableSet()
+        var failedMessage: String? = null
+        var disabled = false
+        setPreloading(true)
 
-                override fun onAdLoaded() {
-                    super.onAdLoaded()
-                    setPreloading(false)
-                    showToast(getString(R.string.toast_banner_preloaded, type.name))
-                }
+        // Called once per type; shows the result when the last one finishes
+        fun finish(type: BannerType) {
+            if (!pending.remove(type) || pending.isNotEmpty()) return
+            setPreloading(false)
+            showToast(
+                when {
+                    disabled -> getString(R.string.toast_banner_preload_disabled)
+                    failedMessage != null -> getString(R.string.toast_banner_preload_failed, failedMessage)
+                    else -> getString(R.string.toast_banner_preloaded, "ALL")
+                },
+            )
+        }
 
-                override fun onAdFailedToLoad(code: String, message: String) {
-                    super.onAdFailedToLoad(code, message)
-                    setPreloading(false)
-                    showToast(getString(R.string.toast_banner_preload_failed, message))
-                }
+        val enabled = AdsConfig.showBanner && !AdsConfig.bannerOnlyShowMoreApp
+        BannerType.entries.forEach { type ->
+            NextGenAds.preloadBanner(
+                this,
+                AdsConfig.bannerAdUnitId(type),
+                type,
+                enabled,
+                object : AdCallback("BannerPreload") {
+                    override fun onAdLoaded() {
+                        super.onAdLoaded()
+                        finish(type)
+                    }
 
-                override fun onAdHidden() {
-                    super.onAdHidden()
-                    showToast(getString(R.string.toast_banner_preload_disabled))
-                }
-            },
-        )
+                    override fun onAdFailedToLoad(code: String, message: String) {
+                        super.onAdFailedToLoad(code, message)
+                        failedMessage = message
+                        finish(type)
+                    }
+
+                    override fun onAdHidden() {
+                        super.onAdHidden()
+                        disabled = true
+                        finish(type)
+                    }
+                },
+            )
+        }
     }
 
     private fun setPreloading(isPreloading: Boolean) = with(binding) {

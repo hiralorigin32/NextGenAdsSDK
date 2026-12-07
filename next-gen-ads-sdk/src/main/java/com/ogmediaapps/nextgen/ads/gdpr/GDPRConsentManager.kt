@@ -14,13 +14,10 @@ import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
 
 class GDPRConsentManager private constructor(context: Context) {
-
     companion object {
         @Volatile
         private var INSTANCE: GDPRConsentManager? = null
-
         private var consentForm: ConsentForm? = null
-
         private const val LOG_TAG = "NextGenAds"
 
         fun init(context: Context): GDPRConsentManager {
@@ -30,8 +27,7 @@ class GDPRConsentManager private constructor(context: Context) {
         }
 
         val instance: GDPRConsentManager
-            get() = INSTANCE
-                ?: throw IllegalStateException("GDPRConsentManager is not initialized. Call GDPRConsentManager.init(context) first.")
+            get() = INSTANCE ?: throw IllegalStateException("GDPRConsentManager is not initialized. Call GDPRConsentManager.init(context) first.")
     }
 
     private val consentInformation: ConsentInformation =

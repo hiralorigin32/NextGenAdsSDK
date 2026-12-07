@@ -212,7 +212,8 @@ For the language screen, `NextGenAds.preloadLaguageNative(bigAdUnitId, smallAdUn
 ### 6 · Interstitial
 
 ```kotlin
-GoogleInterAds.load(this, adUnitId, isEnabled = true)
+// reloadOnDismiss = false: do not load the next ad when one closes
+GoogleInterAds.load(this, adUnitId, isEnabled = true, reloadOnDismiss = true)
 
 GoogleInterAds.show(this, from = "button")
 
@@ -306,6 +307,7 @@ NextGenAds.logEvent("settings_opened")
 | `isInterAdsEnabled` | `true` | Interstitial |
 | `interMaxShow` | `10` | Interstitial limit |
 | `interGapBetweenInter` | `1` | Calls skipped between interstitials |
+| `interCountdownMs` | `3000` | Cooldown (ms) after an interstitial is closed |
 | `isAppOpenEnabled` | `true` | App Open ad |
 | `updateCheckEnabled` | `true` | In‑app update check |
 | `updateMinVersionCode` | `0` | Below this version the update is forced |

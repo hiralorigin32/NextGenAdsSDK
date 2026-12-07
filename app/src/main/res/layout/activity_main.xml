@@ -48,15 +48,17 @@
         android:orientation="vertical">
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:layout_gravity="center"
+            android:gravity="center"
             android:padding="@dimen/spacing_large">
 
             <Button
                 android:id="@+id/btnNativeAds"
                 style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/button_height"
                 android:text="@string/btn_native_ads"
                 app:backgroundTint="@null" />
@@ -64,7 +66,7 @@
             <Button
                 android:id="@+id/btnBannerAds"
                 style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_banner_ads"
@@ -73,7 +75,7 @@
             <Button
                 android:id="@+id/btnInterstitialAds"
                 style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_interstitial_ads"
@@ -83,10 +85,11 @@
             <Button
                 android:id="@+id/btnBox"
                 style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_box"
+                android:visibility="gone"
                 app:backgroundTint="@null" />
 
         </LinearLayout>

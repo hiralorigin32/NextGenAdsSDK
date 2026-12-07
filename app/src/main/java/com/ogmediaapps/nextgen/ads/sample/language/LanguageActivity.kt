@@ -2,6 +2,7 @@ package com.ogmediaapps.nextgen.ads.sample.language
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
@@ -32,6 +33,10 @@ class LanguageActivity : BaseActivity() {
         setContentView(binding.root)
         applySystemBarInsets()
 
+        GoogleInterAds.load(this, AdsConfig.LANGUAGE_INTER_ID, AdsConfig.isInterAdsEnabled,false) { loaded ->
+            Log.e("hp", "Interstitial ready: $loaded")
+        }
+
         selectedCode = savedInstanceState?.getString(STATE_SELECTED) ?: NextGenLanguage.selectedCode(this)
 
         adapter = LanguageAdapter(NextGenLanguage.LANGUAGES, selectedCode) {
@@ -50,17 +55,23 @@ class LanguageActivity : BaseActivity() {
 
         onBackPressedDispatcher.addCallback(this) {
             logScreenEvent("Back")
-            if (isFirstRun) {
-                openNextAndFinish()
-            } else {
-                GoogleInterAds.show(
-                    this@LanguageActivity,
-                    AdsConfig.interMaxShow,
-                    AdsConfig.interGapBetweenInter,
-                    from = "language back",
-                    showCallback = AdCallback("LanguageBackInter"),
-                ) { finish() }
+
+            GoogleInterAds.show(
+                this@LanguageActivity,
+                AdsConfig.interMaxShow,
+                AdsConfig.interGapBetweenInter,
+                AdsConfig.interCountdownMs,
+                from = "language back",
+                showCallback = AdCallback("LanguageBackInter"),
+                adUnitId = AdsConfig.LANGUAGE_INTER_ID,
+            ) {
+                if (isFirstRun) {
+                    openNextAndFinish()
+                } else {
+                    finish()
+                }
             }
+
         }
 
         if (isFirstRun) showNativeAd() else binding.nativeAdContainer.visibility = View.GONE
@@ -71,7 +82,7 @@ class LanguageActivity : BaseActivity() {
     private fun showNativeAd() {
         val isBig = AdsConfig.isBigNativeLanguage()
         val type = if (isBig) NativeType.BIG else NativeType.SMALL_130
-        val adUnitId = if (isBig) AdsConfig.LANGUAGE_BIG_NATIVE_AD else AdsConfig.LANGUAGE_SMALL_NATIVE_AD
+        val adUnitId = if (isBig) AdsConfig.LANGUAGE_BIG_NATIVE_ID else AdsConfig.LANGUAGE_SMALL_NATIVE_ID
         NextGenAds.showNative(
             this,
             binding.nativeAdContainer,

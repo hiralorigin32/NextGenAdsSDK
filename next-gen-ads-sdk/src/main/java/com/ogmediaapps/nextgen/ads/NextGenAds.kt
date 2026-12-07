@@ -17,6 +17,7 @@ import com.ogmediaapps.nextgen.ads.moreapps.MoreAppsConfig
 import com.ogmediaapps.nextgen.ads.moreapps.NextGenMoreAppsManager
 import com.ogmediaapps.nextgen.ads.nativeads.NativeAdLoader
 import com.ogmediaapps.nextgen.ads.nativeads.NativeAdPreloader
+import com.ogmediaapps.nextgen.ads.nativeads.NativeStyle
 import com.ogmediaapps.nextgen.ads.nativeads.NativeType
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -182,6 +183,7 @@ object NextGenAds {
         showMoreApp: Boolean = false,
         onlyShowMoreApp: Boolean = false,
         callback: NextGenAdCallback? = null,
+        style: NativeStyle = NativeStyle.STYLE_1,
     ) {
         if (!isEnabled) {
             Log.e(TAG, "Native disabled; not loading $type $adUnitId")
@@ -201,7 +203,7 @@ object NextGenAds {
             callback?.onAdHidden()
             return
         }
-        NativeAdLoader(activity, container, adUnitId, type, showMoreApp, onlyShowMoreApp, callback).load()
+        NativeAdLoader(activity, container, adUnitId, type, showMoreApp, onlyShowMoreApp, callback, style).load()
     }
 
     @JvmStatic

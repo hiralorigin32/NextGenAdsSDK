@@ -14,4 +14,5 @@
     <color name="nextgen_ad_background_color">#FF1A1F2B</color>
     <color name="nextgen_ad_textColor">#FFFFFF</color>
     <color name="nextgen_dialog_background_color">#FF1A1F2B</color>
+    <color name="nextgen_ad_divider_color">#FF0000</color>
 </resources>

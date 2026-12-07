@@ -65,6 +65,7 @@ internal object NativeAdAnalytics {
         try {
             val name = sanitizeEventName(eventName)
             logDebug(FIREBASE_EVENT_TAG, "event_name = $name")
+            EventLogStore.add(name, params)
             Firebase.analytics.logEvent(name, params)
             OGEventBoxLog.log(name, params)
         } catch (e: Exception) {

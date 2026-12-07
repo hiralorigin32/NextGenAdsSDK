@@ -13,7 +13,6 @@ import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
-import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
 import com.ogmediaapps.nextgen.ads.common.network.NetworkState
 
 object GoogleInterAds {
@@ -27,15 +26,24 @@ object GoogleInterAds {
     @JvmStatic
     var callback: NextGenAdCallback? = null
 
-    private var adUnitId: String? = null
-    private var isEnabled = true
+    // Every ad unit ID has its own ad and loading state, so several IDs never replace each other.
+    private class Slot {
+        var ad: InterstitialAd? = null
+        var loading = false
+        var isEnabled = true
+        var reloadOnDismiss = true
+    }
 
+    private val slots = HashMap<String, Slot>()
+
+    // The ID used by show() when no ad unit ID is given: the one passed to load() last.
+    private var lastAdUnitId: String? = null
+
+    // Shared by all ad unit IDs: max show, gap between inters and cooldown count every interstitial.
     private var maxShow = DEFAULT_MAX_SHOW
     private var gapBetweenInter = DEFAULT_GAP_BETWEEN_INTER
     private var countdownMs = DEFAULT_COUNTDOWN_MS
 
-    private var ad: InterstitialAd? = null
-    private var loading = false
     private var shownCount = 0
     private var skippedSinceLastShow = 0
     private var cooldownActive = false
@@ -46,11 +54,15 @@ object GoogleInterAds {
     var isShowingAd = false
         private set
 
-    @JvmStatic
-    fun isLoaded(): Boolean = ad != null
+    private fun slotFor(adUnitId: String?): Slot? = (adUnitId ?: lastAdUnitId)?.let { slots[it] }
 
     @JvmStatic
-    fun isLoading(): Boolean = loading
+    @JvmOverloads
+    fun isLoaded(adUnitId: String? = null): Boolean = slotFor(adUnitId)?.ad != null
+
+    @JvmStatic
+    @JvmOverloads
+    fun isLoading(adUnitId: String? = null): Boolean = slotFor(adUnitId)?.loading == true
 
     @JvmStatic
     fun shownCount(): Int = shownCount
@@ -67,25 +79,27 @@ object GoogleInterAds {
         activity: Activity,
         adUnitId: String,
         isEnabled: Boolean,
+        reloadOnDismiss: Boolean,
         onResult: ((loaded: Boolean) -> Unit)? = null,
     ) {
         activity.runOnUiThread {
-            this.adUnitId = adUnitId
-            this.isEnabled = isEnabled
-            loadInternal(activity, onResult)
+            val slot = slots.getOrPut(adUnitId) { Slot() }
+            slot.isEnabled = isEnabled
+            slot.reloadOnDismiss = reloadOnDismiss
+            lastAdUnitId = adUnitId
+            loadInternal(activity, adUnitId, slot, onResult)
         }
     }
 
-    private fun loadInternal(activity: Activity, onResult: ((Boolean) -> Unit)?) {
-        val unitId = adUnitId ?: return skipLoad("load() was never called", onResult, false)
+    private fun loadInternal(activity: Activity, unitId: String, slot: Slot, onResult: ((Boolean) -> Unit)?) {
         when {
-            !isEnabled -> return skipLoad("disabled", onResult, false)
-            !NetworkState.isOnline(activity) -> return skipLoad("no internet", onResult, false)
-            shownCount >= maxShow -> return skipLoad("max_show $maxShow reached", onResult, false)
-            loading -> return skipLoad("already loading", null, false)
-            ad != null -> return skipLoad("already loaded", onResult, true)
+            !slot.isEnabled -> return skipLoad(unitId, "disabled", onResult, false)
+            !NetworkState.isOnline(activity) -> return skipLoad(unitId, "no internet", onResult, false)
+            shownCount >= maxShow -> return skipLoad(unitId, "max_show $maxShow reached", onResult, false)
+            slot.loading -> return skipLoad(unitId, "already loading", null, false)
+            slot.ad != null -> return skipLoad(unitId, "already loaded", onResult, true)
         }
-        loading = true
+        slot.loading = true
         logDebug("Requesting Google interstitial, adUnitId=$unitId")
         val request = AdRequest.Builder(unitId).build()
         NativeAdAnalytics.logRequested(PLACEMENT, unitId)
@@ -95,8 +109,8 @@ object GoogleInterAds {
             InterstitialAd.load(request, object : AdLoadCallback<InterstitialAd> {
                 override fun onAdLoaded(ad: InterstitialAd) {
                     activity.runOnUiThread {
-                        loading = false
-                        this@GoogleInterAds.ad = ad
+                        slot.loading = false
+                        slot.ad = ad
                         logDebug("Google interstitial LOADED, adUnitId=$unitId")
                         NativeAdAnalytics.logLoaded(PLACEMENT, unitId)
                         callback?.onAdLoaded()
@@ -106,7 +120,7 @@ object GoogleInterAds {
 
                 override fun onAdFailedToLoad(adError: LoadAdError) {
                     activity.runOnUiThread {
-                        loading = false
+                        slot.loading = false
                         logDebug("Google interstitial FAILED, adUnitId=$unitId, code=${adError.code}, message=${adError.message}")
                         NativeAdAnalytics.logFailed(PLACEMENT, unitId, adError.code, adError.message)
                         callback?.onAdFailedToLoad(adError.code.toString(), adError.message)
@@ -117,11 +131,15 @@ object GoogleInterAds {
         }
     }
 
-    private fun skipLoad(reason: String, onResult: ((Boolean) -> Unit)?, loaded: Boolean) {
-        logDebug("Interstitial load skipped: $reason")
+    private fun skipLoad(unitId: String, reason: String, onResult: ((Boolean) -> Unit)?, loaded: Boolean) {
+        logDebug("Interstitial load skipped ($unitId): $reason")
         onResult?.invoke(loaded)
     }
 
+    /**
+     * Shows the interstitial that was loaded for [adUnitId]; without it, the one loaded last.
+     * Max show, gap and cooldown are shared by every ad unit ID.
+     */
     @JvmStatic
     @JvmOverloads
     fun show(
@@ -131,6 +149,7 @@ object GoogleInterAds {
         countdownMs: Long = DEFAULT_COUNTDOWN_MS,
         from: String = "",
         showCallback: NextGenAdCallback? = null,
+        adUnitId: String? = null,
         onDismissed: (() -> Unit)? = null,
     ) {
         activity.runOnUiThread {
@@ -144,8 +163,12 @@ object GoogleInterAds {
                 onDismissed?.invoke()
             }
 
+            val unitId = adUnitId ?: lastAdUnitId
+            val slot = unitId?.let { slots[it] }
+
             if (isShowingAd) return@runOnUiThread logDebug("Interstitial already showing, from=$from")
-            if (!isEnabled) return@runOnUiThread skip("disabled")
+            if (unitId == null || slot == null) return@runOnUiThread skip("load() was never called")
+            if (!slot.isEnabled) return@runOnUiThread skip("disabled")
             if (!NetworkState.isOnline(activity)) return@runOnUiThread skip("no internet")
             if (shownCount >= maxShow) return@runOnUiThread skip("max_show $maxShow reached")
 
@@ -157,15 +180,11 @@ object GoogleInterAds {
                 }
             }
 
-            val readyAd = ad ?: run {
-                skip("no ad ready")
-                loadInternal(activity, null)
-                return@runOnUiThread
-            }
+            val readyAd = slot.ad ?: return@runOnUiThread skip("no ad ready ($unitId)")
 
             skippedSinceLastShow = 0
-            logDebug("Showing interstitial, from=$from")
-            readyAd.adEventCallback = eventCallback(activity, showCallback, onDismissed)
+            logDebug("Showing interstitial, adUnitId=$unitId, from=$from")
+            readyAd.adEventCallback = eventCallback(activity, unitId, slot, showCallback, onDismissed)
             readyAd.show(activity)
         }
     }
@@ -175,8 +194,10 @@ object GoogleInterAds {
         cooldownTimer?.cancel()
         cooldownTimer = null
         cooldownActive = false
-        ad = null
-        loading = false
+        slots.values.forEach {
+            it.ad = null
+            it.loading = false
+        }
         shownCount = 0
         skippedSinceLastShow = 0
         logDebug("Interstitial state reset")
@@ -187,50 +208,55 @@ object GoogleInterAds {
         showCallback?.event()
     }
 
-    private fun eventCallback(activity: Activity, showCallback: NextGenAdCallback?, onDismissed: (() -> Unit)?) =
-        object : InterstitialAdEventCallback {
-            override fun onAdShowedFullScreenContent() {
-                activity.runOnUiThread {
-                    isShowingAd = true
-                    shownCount++
-                    logDebug("Interstitial SHOWED ($shownCount)")
-                    NativeAdAnalytics.logShowed(PLACEMENT)
-                    notify(showCallback) { onAdShowed() }
-                }
-            }
-
-            override fun onAdImpression() = logDebug("Interstitial IMPRESSION")
-
-            override fun onAdClicked() {
-                logDebug("Interstitial CLICKED")
-                NativeAdAnalytics.logClicked(PLACEMENT)
-                activity.runOnUiThread { notify(showCallback) { onAdClicked() } }
-            }
-
-            override fun onAdDismissedFullScreenContent() {
-                activity.runOnUiThread {
-                    ad = null
-                    isShowingAd = false
-                    logDebug("Interstitial DISMISSED")
-                    notify(showCallback) { onAdDismissed() }
-                    startCooldown(countdownMs)
-                    onDismissed?.invoke()
-                    loadInternal(activity, null)
-                }
-            }
-
-            override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) {
-                activity.runOnUiThread {
-                    ad = null
-                    isShowingAd = false
-                    logDebug("Interstitial FAILED TO SHOW: ${fullScreenContentError.message}")
-                    NativeAdAnalytics.logShowFailed(PLACEMENT, reason = fullScreenContentError.message)
-                    notify(showCallback) { onAdFailedToShow(fullScreenContentError.message) }
-                    onDismissed?.invoke()
-                    loadInternal(activity, null)
-                }
+    private fun eventCallback(
+        activity: Activity,
+        unitId: String,
+        slot: Slot,
+        showCallback: NextGenAdCallback?,
+        onDismissed: (() -> Unit)?,
+    ) = object : InterstitialAdEventCallback {
+        override fun onAdShowedFullScreenContent() {
+            activity.runOnUiThread {
+                isShowingAd = true
+                shownCount++
+                logDebug("Interstitial SHOWED ($shownCount), adUnitId=$unitId")
+                NativeAdAnalytics.logShowed(PLACEMENT)
+                notify(showCallback) { onAdShowed() }
             }
         }
+
+        override fun onAdImpression() = logDebug("Interstitial IMPRESSION")
+
+        override fun onAdClicked() {
+            logDebug("Interstitial CLICKED")
+            NativeAdAnalytics.logClicked(PLACEMENT)
+            activity.runOnUiThread { notify(showCallback) { onAdClicked() } }
+        }
+
+        override fun onAdDismissedFullScreenContent() {
+            activity.runOnUiThread {
+                slot.ad = null
+                isShowingAd = false
+                logDebug("Interstitial DISMISSED")
+                notify(showCallback) { onAdDismissed() }
+                startCooldown(countdownMs)
+                onDismissed?.invoke()
+                if (slot.reloadOnDismiss) loadInternal(activity, unitId, slot, null)
+            }
+        }
+
+        override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) {
+            activity.runOnUiThread {
+                slot.ad = null
+                isShowingAd = false
+                logDebug("Interstitial FAILED TO SHOW: ${fullScreenContentError.message}")
+                NativeAdAnalytics.logShowFailed(PLACEMENT, reason = fullScreenContentError.message)
+                notify(showCallback) { onAdFailedToShow(fullScreenContentError.message) }
+                onDismissed?.invoke()
+                if (slot.reloadOnDismiss) loadInternal(activity, unitId, slot, null)
+            }
+        }
+    }
 
     private fun startCooldown(countdownMs: Long) {
         cooldownTimer?.cancel()

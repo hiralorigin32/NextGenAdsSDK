@@ -4,7 +4,7 @@
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.NextGenAds.BottomSheetDialog</item>
 
         <!-- Ads font (SDK attributes) -->
-        <item name="nextgenAdFontMedium">@font/poppins_medium</item>
+        <item name="nextgenAdFontMedium">@font/poppins_semibold</item>
         <item name="nextgenAdFontRegular">@font/poppins_regular</item>
 
 
