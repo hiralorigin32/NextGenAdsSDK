@@ -15,6 +15,7 @@
         android:layout_centerVertical="true"
         android:adjustViewBounds="true"
         android:contentDescription="@null"
+        android:layout_marginStart="5dp"
         android:scaleType="centerCrop"
         app:shapeAppearanceOverlay="@style/ShapeAppearance.NextGenAds.MoreAppsImage" />
 
@@ -30,7 +31,6 @@
         android:minWidth="0dp"
         android:paddingHorizontal="12dp"
         android:textSize="13sp"
-        android:paddingTop="2dp"
         android:background="@drawable/nextgen_ad_cta_background"
         android:clickable="true"
         android:ellipsize="end"

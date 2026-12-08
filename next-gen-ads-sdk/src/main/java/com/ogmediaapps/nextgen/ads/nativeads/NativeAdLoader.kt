@@ -58,7 +58,7 @@ internal class NativeAdLoader(
         activity.lifecycle.addObserver(this)
 
         val root = LayoutInflater.from(activity).inflate(type.layoutRes, container, false)
-        if (type == NativeType.BIG) addStyledAdView(root as ViewGroup)
+        if (type == NativeType.BIG) addStyledViews(root as ViewGroup)
         val dividerPx = (root as? AdTouchObserverLayout)?.showDivider() ?: 0
         val heightPx = (type.heightDp * activity.resources.displayMetrics.density).toInt() + dividerPx
         container.addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, heightPx))
@@ -72,11 +72,14 @@ internal class NativeAdLoader(
         }
     }
 
-    private fun addStyledAdView(root: ViewGroup) {
-        val adView = LayoutInflater.from(activity).inflate(style.layoutRes, root, false)
-        adView.visibility = View.GONE
-        // Above the shimmer and below the More Apps card
-        root.addView(adView, 1)
+    private fun addStyledViews(root: ViewGroup) {
+        val inflater = LayoutInflater.from(activity)
+        // Both go above the shimmer, with the More Apps card on top
+        listOf(style.layoutRes, style.moreAppsLayoutRes).forEachIndexed { index, layoutRes ->
+            val view = inflater.inflate(layoutRes, root, false)
+            view.visibility = View.GONE
+            root.addView(view, index + 1)
+        }
     }
 
     private var preloadWaiter: ((NativeAd?) -> Unit)? = null

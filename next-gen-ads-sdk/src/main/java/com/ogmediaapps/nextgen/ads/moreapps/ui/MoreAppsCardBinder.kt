@@ -25,7 +25,7 @@ internal object MoreAppsCardBinder {
 
         SMALL_120(R.layout.nextgen_more_apps_card_small_120, 120),
 
-        MEDIUM(R.layout.nextgen_more_apps_card, 250),
+        MEDIUM(R.layout.nextgen_more_apps_card_1, 250),
         ;
 
         companion object {

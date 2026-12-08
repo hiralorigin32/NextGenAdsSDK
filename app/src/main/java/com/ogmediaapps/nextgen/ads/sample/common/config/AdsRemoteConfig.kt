@@ -86,6 +86,35 @@ object AdsRemoteConfig {
         AdsConfig.forceUpdate = getBoolean("forceUpdate", AdsConfig.forceUpdate)
         AdsConfig.appUpdateURL = getString("appUpdateURL", AdsConfig.appUpdateURL)
 
+        AdsConfig.bannerShowMoreApp = getBoolean("bannerShowMoreApp", AdsConfig.bannerShowMoreApp)
+        AdsConfig.bannerOnlyShowMoreApp = getBoolean("bannerOnlyShowMoreApp", AdsConfig.bannerOnlyShowMoreApp)
+        AdsConfig.nativeShowMoreApp = getBoolean("nativeShowMoreApp", AdsConfig.nativeShowMoreApp)
+        AdsConfig.nativeOnlyShowMoreApp = getBoolean("nativeOnlyShowMoreApp", AdsConfig.nativeOnlyShowMoreApp)
+        AdsConfig.languageNativeShowMoreApp = getBoolean("languageNativeShowMoreApp", AdsConfig.languageNativeShowMoreApp)
+        AdsConfig.languageNativeOnlyShowMoreApp = getBoolean("languageNativeOnlyShowMoreApp", AdsConfig.languageNativeOnlyShowMoreApp)
+        AdsConfig.exitNativeShowMoreApp = getBoolean("exitNativeShowMoreApp", AdsConfig.exitNativeShowMoreApp)
+        AdsConfig.exitNativeOnlyShowMoreApp = getBoolean("exitNativeOnlyShowMoreApp", AdsConfig.exitNativeOnlyShowMoreApp)
+
+        AdsConfig.ADAPTIVE_BANNER_ID = getString("ADAPTIVE_BANNER_ID", AdsConfig.ADAPTIVE_BANNER_ID)
+        AdsConfig.SIMPLE_BANNER_ID = getString("SIMPLE_BANNER_ID", AdsConfig.SIMPLE_BANNER_ID)
+        AdsConfig.INLINE_BANNER_ID = getString("INLINE_BANNER_ID", AdsConfig.INLINE_BANNER_ID)
+        AdsConfig.MEDIUM_RECTANGLE_BANNER_ID = getString("MEDIUM_RECTANGLE_BANNER_ID", AdsConfig.MEDIUM_RECTANGLE_BANNER_ID)
+        AdsConfig.COLLAPSIBLE_BANNER_ID = getString("COLLAPSIBLE_BANNER_ID", AdsConfig.COLLAPSIBLE_BANNER_ID)
+        AdsConfig.NATIVE_ID = getString("NATIVE_ID", AdsConfig.NATIVE_ID)
+        AdsConfig.SMALL_NATIVE_ID = getString("NATIVE_ID", AdsConfig.SMALL_NATIVE_ID)
+        AdsConfig.SMALL_NATIVE_ID_60 = getString("SMALL_NATIVE_ID_60", AdsConfig.SMALL_NATIVE_ID_60)
+        AdsConfig.LANGUAGE_BIG_NATIVE_ID = getString("LANGUAGE_BIG_NATIVE_ID", AdsConfig.LANGUAGE_BIG_NATIVE_ID)
+        AdsConfig.LANGUAGE_SMALL_NATIVE_ID = getString("LANGUAGE_SMALL_NATIVE_ID", AdsConfig.LANGUAGE_SMALL_NATIVE_ID)
+        AdsConfig.EXIT_NATIVE_ID = getString("EXIT_NATIVE_ID", AdsConfig.EXIT_NATIVE_ID)
+        AdsConfig.INTER_ID = getString("INTER_ID", AdsConfig.INTER_ID)
+        AdsConfig.LANGUAGE_INTER_ID = getString("LANGUAGE_INTER_ID", AdsConfig.LANGUAGE_INTER_ID)
+        AdsConfig.APP_OPEN_ID = getString("APP_OPEN_ID", AdsConfig.APP_OPEN_ID)
+        AdsConfig.SPLASH_INTER_ID = getString("SPLASH_INTER_ID", AdsConfig.SPLASH_INTER_ID)
+        AdsConfig.SPLASH_APP_OPEN_ID = getString("SPLASH_APP_OPEN_ID", AdsConfig.SPLASH_APP_OPEN_ID)
+
+        AdsConfig.moreAppUrl = getString("moreAppUrl", AdsConfig.moreAppUrl)
+        AdsConfig.moreAccountName = getString("moreAccountName", AdsConfig.moreAccountName)
+
         AppOpenAds.isEnabled = AdsConfig.isAppOpenEnabled
 
         Log.e(TAG,"showBanner=${AdsConfig.showBanner}")
