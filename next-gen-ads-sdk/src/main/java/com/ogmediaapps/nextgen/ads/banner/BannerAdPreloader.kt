@@ -83,6 +83,17 @@ internal object BannerAdPreloader {
         return true
     }
 
+    /** Destroys the preloaded ad kept for [adUnitId] + [type], if any. A request still in flight is left alone. */
+    fun clear(adUnitId: String, type: BannerType) {
+        mainHandler.post {
+            val key = key(adUnitId, type)
+            val entry = entries[key] ?: return@post
+            entry.ad?.destroy()
+            entry.ad = null
+            Log.e(TAG, "Cleared preloaded banner ad ($key)")
+        }
+    }
+
     fun cancel(adUnitId: String, type: BannerType, onResult: (BannerAd?) -> Unit) {
         entries[key(adUnitId, type)]?.waiters?.remove(onResult)
     }

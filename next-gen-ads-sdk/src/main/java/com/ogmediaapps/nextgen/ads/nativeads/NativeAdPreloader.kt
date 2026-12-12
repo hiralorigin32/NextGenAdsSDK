@@ -15,7 +15,6 @@ import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader as GoogleNativeAdLoader
 
 internal object NativeAdPreloader {
-
     private const val AD_EXPIRY_MS = 60 * 60 * 1000L
     private const val PLACEMENT = "native_preload"
 
@@ -76,6 +75,14 @@ internal object NativeAdPreloader {
         Log.e(TAG, "Waiting for the native preload ($adUnitId)")
         entry.waiters.addLast(onResult)
         return true
+    }
+
+    /** Destroys the preloaded ad kept for [adUnitId], if any. A request still in flight is left alone. */
+    fun clear(adUnitId: String) = mainHandler.post {
+        val entry = entries[adUnitId] ?: return@post
+        entry.ad?.destroy()
+        entry.ad = null
+        Log.e(TAG, "Cleared preloaded native ad ($adUnitId)")
     }
 
     fun cancel(adUnitId: String, onResult: (NativeAd?) -> Unit) {

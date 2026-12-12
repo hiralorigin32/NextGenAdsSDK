@@ -53,8 +53,11 @@
     <string name="exit_dialog_message">क्या आप वाकई ऐप से बाहर निकलना चाहते हैं?</string>
     <string name="exit_dialog_btn_cancel">रद्द करें</string>
     <string name="exit_dialog_btn_exit">बाहर निकलें</string>
-    <string name="btn_preload_ads">विज्ञापन प्रीलोड करें</string>
-    <string name="toast_native_preloaded">नेटिव विज्ञापन प्रीलोड हो गया</string>
+    <string name="btn_preload">प्रीलोड</string>
+    <string name="btn_clear">साफ़ करें</string>
+    <string name="toast_preload_cleared">प्रीलोड साफ़ किया गया</string>
+    <string name="btn_show">दिखाएँ</string>
+    <string name="toast_native_preloaded">नेटिव विज्ञापन प्रीलोड हो गया: %1$s</string>
     <string name="toast_native_preload_failed">नेटिव विज्ञापन प्रीलोड विफल: %1$s</string>
     <string name="toast_native_preload_disabled">नेटिव विज्ञापन प्रीलोड बंद है</string>
     <string name="toast_banner_preloaded">बैनर विज्ञापन प्रीलोड हो गया: %1$s</string>

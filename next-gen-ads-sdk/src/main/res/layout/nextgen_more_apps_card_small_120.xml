@@ -53,16 +53,16 @@
                         android:id="@+id/nextgen_more_apps_badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="top"
+                        android:layout_gravity="center_vertical"
                         android:background="@drawable/nextgen_native_ad_badge_background"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:lines="1"
+                        android:paddingVertical="1dp"
                         android:paddingHorizontal="5dp"
-                        android:paddingVertical="1.5dp"
                         android:text="@string/nextgen_native_ad_badge_text"
                         android:textAllCaps="true"
-                        android:fontFamily="?attr/nextgenAdFontMedium"
+                        android:fontFamily="?attr/nextgenAdFontRegular"
                         android:textColor="@color/nextgen_ad_badge_text_color"
                         android:textSize="11sp" />
 
@@ -81,6 +81,7 @@
                         android:textColor="@color/nextgen_ad_textColor"
                         android:textSize="15sp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
 
                 <TextView

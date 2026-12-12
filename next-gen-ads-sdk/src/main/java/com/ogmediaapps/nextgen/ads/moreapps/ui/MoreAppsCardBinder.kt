@@ -13,7 +13,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
+import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.R
+import com.ogmediaapps.nextgen.ads.common.utils.CtaStyler
 import com.ogmediaapps.nextgen.ads.moreapps.model.MoreAppsApp
 
 internal object MoreAppsCardBinder {
@@ -52,6 +54,7 @@ internal object MoreAppsCardBinder {
 
         title.text = app.title
         cta.text = app.ctaText
+        CtaStyler.apply(cta, NextGenAds.ctaShape)
         bindAppIcon(icon, app)
 
         description?.apply {

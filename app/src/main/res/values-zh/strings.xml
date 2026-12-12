@@ -53,8 +53,11 @@
     <string name="exit_dialog_message">确定要退出应用吗？</string>
     <string name="exit_dialog_btn_cancel">取消</string>
     <string name="exit_dialog_btn_exit">退出</string>
-    <string name="btn_preload_ads">预加载广告</string>
-    <string name="toast_native_preloaded">原生广告预加载完成</string>
+    <string name="btn_preload">预加载</string>
+    <string name="btn_clear">清除</string>
+    <string name="toast_preload_cleared">已清除预加载</string>
+    <string name="btn_show">展示</string>
+    <string name="toast_native_preloaded">原生广告预加载完成: %1$s</string>
     <string name="toast_native_preload_failed">原生广告预加载失败：%1$s</string>
     <string name="toast_native_preload_disabled">原生广告预加载已停用</string>
     <string name="toast_banner_preloaded">横幅广告预加载完成：%1$s</string>

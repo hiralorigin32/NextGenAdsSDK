@@ -1,6 +1,8 @@
 package com.ogmediaapps.nextgen.ads.sample.common.config
 
 import android.util.Log
+import com.ogmediaapps.nextgen.ads.CtaShape
+import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.ConfigUpdate
@@ -69,6 +71,7 @@ object AdsRemoteConfig {
     }
 
     private fun applyToAdsConfig() {
+
         AdsConfig.showBanner = getBoolean("showBanner", AdsConfig.showBanner)
         AdsConfig.showNative = getBoolean("showNative", AdsConfig.showNative)
         AdsConfig.showLanguageNative = getBoolean("showLanguageNative", AdsConfig.showLanguageNative)
@@ -101,7 +104,7 @@ object AdsRemoteConfig {
         AdsConfig.MEDIUM_RECTANGLE_BANNER_ID = getString("MEDIUM_RECTANGLE_BANNER_ID", AdsConfig.MEDIUM_RECTANGLE_BANNER_ID)
         AdsConfig.COLLAPSIBLE_BANNER_ID = getString("COLLAPSIBLE_BANNER_ID", AdsConfig.COLLAPSIBLE_BANNER_ID)
         AdsConfig.NATIVE_ID = getString("NATIVE_ID", AdsConfig.NATIVE_ID)
-        AdsConfig.SMALL_NATIVE_ID = getString("NATIVE_ID", AdsConfig.SMALL_NATIVE_ID)
+        AdsConfig.SMALL_NATIVE_ID = getString("SMALL_NATIVE_ID", AdsConfig.SMALL_NATIVE_ID)
         AdsConfig.SMALL_NATIVE_ID_60 = getString("SMALL_NATIVE_ID_60", AdsConfig.SMALL_NATIVE_ID_60)
         AdsConfig.LANGUAGE_BIG_NATIVE_ID = getString("LANGUAGE_BIG_NATIVE_ID", AdsConfig.LANGUAGE_BIG_NATIVE_ID)
         AdsConfig.LANGUAGE_SMALL_NATIVE_ID = getString("LANGUAGE_SMALL_NATIVE_ID", AdsConfig.LANGUAGE_SMALL_NATIVE_ID)
@@ -115,7 +118,12 @@ object AdsRemoteConfig {
         AdsConfig.moreAppUrl = getString("moreAppUrl", AdsConfig.moreAppUrl)
         AdsConfig.moreAccountName = getString("moreAccountName", AdsConfig.moreAccountName)
 
+        AdsConfig.ctaShape = getString("ctaShape", AdsConfig.ctaShape)
+
         AppOpenAds.isEnabled = AdsConfig.isAppOpenEnabled
+        // install() ran in MainApplication before this fetch finished, with the default ID
+        AppOpenAds.updateAdUnitId(AdsConfig.APP_OPEN_ID)
+        NextGenAds.ctaShape = CtaShape.from(AdsConfig.ctaShape)
 
         Log.e(TAG,"showBanner=${AdsConfig.showBanner}")
         Log.e(TAG,"showNative=${AdsConfig.showNative}")
@@ -133,6 +141,8 @@ object AdsRemoteConfig {
         Log.e(TAG,"updateMinVersionCode=${AdsConfig.updateMinVersionCode}")
         Log.e(TAG,"forceUpdate=${AdsConfig.forceUpdate}")
         Log.e(TAG,"appUpdateURL=${AdsConfig.appUpdateURL}")
+        Log.e(TAG,"APP_OPEN_ID=${AdsConfig.APP_OPEN_ID}")
+        Log.e(TAG,"ctaShape=${AdsConfig.ctaShape} -> ${NextGenAds.ctaShape}")
 
     }
 

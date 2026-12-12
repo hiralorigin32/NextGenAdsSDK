@@ -43,7 +43,9 @@ class MainApplication : Application() {
         AppOpenAds.callback = AdCallback("AppOpen")
 
         // App Open ad: shown when the user returns to the app. Not on the splash screen.
-        AppOpenAds.install(this, AdsConfig.APP_OPEN_ID, AdsConfig.isAppOpenEnabled)
+        // Waits for Remote Config: AdsRemoteConfig calls updateAdUnitId() with the fetched ID,
+        // or with the default ID when the fetch fails, and only then the first ad loads.
+        AppOpenAds.install(this, AdsConfig.APP_OPEN_ID, AdsConfig.isAppOpenEnabled, waitForAdUnitId = true)
         AppOpenAds.excludeActivity(SplashActivity::class.java, SettingActivity::class.java)
 
 

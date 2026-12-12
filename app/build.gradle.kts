@@ -48,6 +48,7 @@ kotlin {
 dependencies {
     implementation(project(":next-gen-ads-sdk"))
     implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)

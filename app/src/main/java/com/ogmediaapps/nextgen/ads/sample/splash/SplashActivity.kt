@@ -8,18 +8,14 @@ import android.content.pm.ApplicationInfo
 import com.ogmediaapps.nextgen.ads.gdpr.GDPRConsentManager
 import android.graphics.Color
 import android.os.Bundle
-import android.os.SystemClock
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
-import com.ogmediaapps.nextgen.ads.sample.common.AdCallback
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.ogmediaapps.nextgen.ads.NextGenAds
-import com.ogmediaapps.nextgen.ads.splash.SplashAdType
 import com.ogmediaapps.nextgen.ads.splash.SplashAds
 import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
-import com.ogmediaapps.nextgen.ads.sample.common.config.AdsRemoteConfig
 import com.ogmediaapps.nextgen.ads.sample.databinding.ActivitySplashBinding
 import com.ogmediaapps.nextgen.ads.sample.language.NextGenLanguage
 import com.ogmediaapps.nextgen.ads.sample.main.MainActivity
@@ -27,18 +23,18 @@ import com.ogmediaapps.nextgen.ads.sample.main.MainActivity
 class SplashActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySplashBinding
-    private var accumulatedElapsedMs = 0L
-    private var visibleSinceMs = 0L
-    private var isTicking = false
-    private var hasNavigated = false
+    private val viewModel: SplashViewModel by viewModels { SplashViewModel.Factory }
     private var updateDialog: Dialog? = null
+
+    // The splash always shows the default (English) text, whatever language is picked or set on the device
+    override val fixedLanguageCode: String get() = "en"
 
     private val progressTicker = object : Runnable {
         override fun run() {
-            if (!isTicking) return
-            val elapsedMs = currentElapsedMs()
+            if (!viewModel.isTicking) return
+            val elapsedMs = viewModel.currentElapsedMs()
             updateProgress(elapsedMs)
-            if (elapsedMs >= SPLASH_DURATION) {
+            if (viewModel.isTimeUp(elapsedMs)) {
                 navigateToMain()
             } else {
                 binding.progressSplash.postOnAnimation(this)
@@ -54,6 +50,7 @@ class SplashActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         logScreenEvent("Create")
         onBackPressedDispatcher.addCallback(this) {
             logScreenEvent("Back")
@@ -61,54 +58,52 @@ class SplashActivity : BaseActivity() {
             onBackPressedDispatcher.onBackPressed()
             isEnabled = true
         }
+
+        // Transparent bars; icons dark on the light theme, light on the dark theme
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
         )
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
         applySystemBarInsets()
 
-        accumulatedElapsedMs = savedInstanceState?.getLong(KEY_ELAPSED_MS) ?: 0L
         binding.progressSplash.max = PROGRESS_MAX
-        updateProgress(accumulatedElapsedMs)
+        updateProgress(viewModel.currentElapsedMs())
 
-        if (savedInstanceState == null && !NextGenLanguage.isSelected(this)) {
+        //  GDPR Consent initialize
+        if (savedInstanceState == null && viewModel.needsLanguage()) {
             GDPRConsentManager.init(this).apply {
                 setTestDeviceIds(AdsConfig.TEST_DEVICE_IDS)
                 resetConsentOnRequest = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
             }.requestGDPRDialog(this)
 
-            NextGenAds.preloadLaguageNative(
-                AdsConfig.LANGUAGE_BIG_NATIVE_ID,
-                AdsConfig.LANGUAGE_SMALL_NATIVE_ID,
-                AdsConfig.isBigNativeLanguage(),
-                AdsConfig.showLanguageNative && !AdsConfig.languageNativeOnlyShowMoreApp,
-                AdCallback("LanguageNativePreload"),
-            )
+        //  Preload language native ads
+            viewModel.preloadLanguageNative()
         }
 
-        if (savedInstanceState == null) AdsRemoteConfig.refresh()
-        AdsRemoteConfig.whenReady { showForceUpdateIfNeeded() }
+        if (savedInstanceState == null) viewModel.refreshConfig()
 
+        //  Force Update dialog
+        viewModel.whenConfigReady { showForceUpdateIfNeeded() }
+
+        //  splash ads
         if (savedInstanceState == null) {
             var started = false
             val startLoad = {
                 if (!started && !isFinishing && !isDestroyed) {
                     started = true
-                    if (AdsConfig.showSplashAd) {
-                        SplashAds.load(
-                            SplashAdType.from(AdsConfig.splash_ad),
-                            AdsConfig.SPLASH_INTER_ID,
-                            AdsConfig.SPLASH_APP_OPEN_ID,
-                            AdCallback("Splash"),
-                        )
-                    }
+                    viewModel.loadSplashAd()
                 }
             }
-            AdsRemoteConfig.whenReady { startLoad() }
+            viewModel.whenConfigReady { startLoad() }
             binding.root.postDelayed({ startLoad() }, REMOTE_CONFIG_WAIT_MS)
         }
+
+        // Recreated (e.g. theme change) after the flow had already moved on, maybe with the splash
+        // ad on screen: hand this new Activity to SplashAds instead of starting over.
+        if (savedInstanceState != null && viewModel.hasNavigated) continueToNextScreen()
     }
 
     override fun onStart() {
@@ -121,11 +116,6 @@ class SplashActivity : BaseActivity() {
         super.onStop()
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putLong(KEY_ELAPSED_MS, currentElapsedMs())
-    }
-
     override fun onDestroy() {
         updateDialog?.dismiss()
         updateDialog = null
@@ -134,54 +124,51 @@ class SplashActivity : BaseActivity() {
     }
 
     private fun startTicking() {
-        if (isTicking || hasNavigated) return
-        visibleSinceMs = SystemClock.elapsedRealtime()
-        isTicking = true
+        if (viewModel.hasNavigated) return
+        if (!viewModel.startTicking()) return
         binding.progressSplash.postOnAnimation(progressTicker)
     }
 
     private fun stopTicking() {
-        if (!isTicking) return
-        accumulatedElapsedMs = currentElapsedMs()
-        isTicking = false
+        if (!viewModel.isTicking) return
+        viewModel.stopTicking()
         binding.progressSplash.removeCallbacks(progressTicker)
     }
 
-    private fun currentElapsedMs(): Long {
-        val runningMs = if (isTicking) SystemClock.elapsedRealtime() - visibleSinceMs else 0L
-        return (accumulatedElapsedMs + runningMs).coerceAtMost(SPLASH_DURATION)
-    }
-
     private fun updateProgress(elapsedMs: Long) {
-        val fraction = elapsedMs.toFloat() / SPLASH_DURATION
-        binding.progressSplash.progress = (fraction * PROGRESS_MAX).toInt().coerceIn(0, PROGRESS_MAX)
+        binding.progressSplash.progress = viewModel.progressOf(elapsedMs, PROGRESS_MAX)
     }
 
     private fun navigateToMain() {
-        if (hasNavigated) return
-        hasNavigated = true
+        if (viewModel.hasNavigated) return
+        viewModel.hasNavigated = true
         stopTicking()
-        AdsRemoteConfig.whenReady {
-            if (isFinishing || isDestroyed) return@whenReady
-            if (updateDialog != null) return@whenReady
-            if (AdsConfig.showSplashAd) SplashAds.show(this) { openNextScreen() } else openNextScreen()
+        continueToNextScreen()
+    }
+
+    // Shows the splash ad (or reattaches to the one on screen), then opens the next screen
+    private fun continueToNextScreen() {
+        viewModel.whenConfigReady {
+            if (isFinishing || isDestroyed) return@whenConfigReady
+            if (updateDialog != null) return@whenConfigReady
+            if (viewModel.showSplashAd) SplashAds.show(this) { openNextScreen() } else openNextScreen()
         }
     }
 
     private fun showForceUpdateIfNeeded() {
-        if (isFinishing || isDestroyed || !AdsConfig.forceUpdate || updateDialog != null) return
+        if (isFinishing || isDestroyed || !viewModel.forceUpdate || updateDialog != null) return
         updateDialog = SplashForceUpdateDialog.show(
             this,
-            AdsConfig.appUpdateURL,
+            viewModel.appUpdateUrl,
         )
     }
 
     private fun openNextScreen() {
         if (isFinishing || isDestroyed) return
-        val next = if (NextGenLanguage.isSelected(this)) {
-            Intent(this, MainActivity::class.java)
-        } else {
+        val next = if (viewModel.needsLanguage()) {
             NextGenLanguage.createIntent(this, MainActivity::class.java)
+        } else {
+            Intent(this, MainActivity::class.java)
         }
         startActivity(next)
         finish()
@@ -196,11 +183,7 @@ class SplashActivity : BaseActivity() {
     }
 
     private companion object {
-        const val SPLASH_DURATION = 3000L
-
         const val PROGRESS_MAX = 1000
-
-        const val KEY_ELAPSED_MS = "splash_elapsed_ms"
 
         const val REMOTE_CONFIG_WAIT_MS = 2000L
     }

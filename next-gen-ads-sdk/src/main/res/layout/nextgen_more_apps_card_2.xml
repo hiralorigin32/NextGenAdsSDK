@@ -73,6 +73,7 @@
                         android:includeFontPadding="false"
                         android:lines="1"
                         android:paddingHorizontal="5dp"
+                        android:fontFamily="?attr/nextgenAdFontRegular"
                         android:paddingVertical="1dp"
                         android:text="@string/nextgen_native_ad_badge_text"
                         android:textAllCaps="true"

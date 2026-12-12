@@ -12,90 +12,242 @@
         android:id="@+id/header"
         layout="@layout/view_header" />
 
-
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical">
+        android:clipToPadding="false"
+        android:fillViewport="true">
 
+        <!-- One card per ad type: title + Preload / Show actions -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:padding="@dimen/spacing_large">
+            android:paddingHorizontal="@dimen/spacing_large"
+            android:paddingTop="@dimen/spacing_medium"
+            android:paddingBottom="@dimen/spacing_large">
 
-            <FrameLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_ad_type_card"
+                android:orientation="vertical"
+                android:padding="14dp">
 
-                <Button
-                    android:id="@+id/preloadBanner"
-                    style="@style/Widget.NextGenAds.MenuButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/button_height"
-                    android:text="@string/btn_preload_ads"
-                    app:backgroundTint="@null" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:includeFontPadding="false"
+                    android:text="@string/btn_simple_banner"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
 
-                <!-- elevation keeps the spinner drawn above the button -->
-                <ProgressBar
-                    android:id="@+id/preloadProgress"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_gravity="center"
-                    android:elevation="8dp"
-                    android:indeterminateTint="@color/white"
-                    android:visibility="gone" />
-            </FrameLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/btnSimpleBanner"
-                style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
+                    <include
+                        android:id="@+id/preloadSimpleBanner"
+                        layout="@layout/view_preload_button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnSimpleBanner"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_menu_button"
+                        android:text="@string/btn_show"
+                        android:textColor="@color/text_primary"
+                        app:backgroundTint="@null" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_medium"
-                android:text="@string/btn_simple_banner"
-                app:backgroundTint="@null" />
+                android:background="@drawable/bg_ad_type_card"
+                android:orientation="vertical"
+                android:padding="14dp">
 
-            <Button
-                android:id="@+id/btnAdaptiveBanner"
-                style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginTop="@dimen/spacing_medium"
-                android:text="@string/btn_adaptive_banner"
-                app:backgroundTint="@null" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:includeFontPadding="false"
+                    android:text="@string/btn_adaptive_banner"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
 
-            <Button
-                android:id="@+id/btnInlineBanner"
-                style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginTop="@dimen/spacing_medium"
-                android:text="@string/btn_inline_banner"
-                app:backgroundTint="@null" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/btnMediumRectangle"
-                style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginTop="@dimen/spacing_medium"
-                android:text="@string/btn_medium_rectangle"
-                app:backgroundTint="@null" />
+                    <include
+                        android:id="@+id/preloadAdaptiveBanner"
+                        layout="@layout/view_preload_button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1" />
 
-            <Button
-                android:id="@+id/btnCollapsibleBanner"
-                style="@style/Widget.NextGenAds.MenuButton"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
+                    <Button
+                        android:id="@+id/btnAdaptiveBanner"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_menu_button"
+                        android:text="@string/btn_show"
+                        android:textColor="@color/text_primary"
+                        app:backgroundTint="@null" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_medium"
-                android:text="@string/btn_collapsible_banner"
-                app:backgroundTint="@null" />
+                android:background="@drawable/bg_ad_type_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:includeFontPadding="false"
+                    android:text="@string/btn_inline_banner"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/preloadInlineBanner"
+                        layout="@layout/view_preload_button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnInlineBanner"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_menu_button"
+                        android:text="@string/btn_show"
+                        android:textColor="@color/text_primary"
+                        app:backgroundTint="@null" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_medium"
+                android:background="@drawable/bg_ad_type_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:includeFontPadding="false"
+                    android:text="@string/btn_medium_rectangle"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/preloadMediumRectangle"
+                        layout="@layout/view_preload_button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnMediumRectangle"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_menu_button"
+                        android:text="@string/btn_show"
+                        android:textColor="@color/text_primary"
+                        app:backgroundTint="@null" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_medium"
+                android:background="@drawable/bg_ad_type_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:includeFontPadding="false"
+                    android:text="@string/btn_collapsible_banner"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/preloadCollapsibleBanner"
+                        layout="@layout/view_preload_button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnCollapsibleBanner"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_menu_button"
+                        android:text="@string/btn_show"
+                        android:textColor="@color/text_primary"
+                        app:backgroundTint="@null" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
+    </ScrollView>
+
+    <include
+        android:id="@+id/bannerContainer"
+        layout="@layout/nextgen_banner_ad_slot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
 </LinearLayout>

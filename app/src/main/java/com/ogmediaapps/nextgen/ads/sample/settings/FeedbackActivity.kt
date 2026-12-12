@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.chip.Chip
@@ -22,6 +23,7 @@ import com.ogmediaapps.nextgen.ads.sample.databinding.ActivityFeedbackBinding
 class FeedbackActivity : BaseActivity() {
 
     private lateinit var binding: ActivityFeedbackBinding
+    private val viewModel: FeedbackViewModel by viewModels { FeedbackViewModel.Factory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,17 +64,15 @@ class FeedbackActivity : BaseActivity() {
     private fun submit() {
         logScreenEvent("SubmitClick")
         val categories = binding.chipGroupFeedback.checkedChipIds.map { id -> findViewById<Chip>(id).text.toString() }
-        val text = binding.etFeedback.text.toString().trim()
-        when {
-            categories.isEmpty() -> Toast.makeText(this, R.string.feedback_pick_category, Toast.LENGTH_SHORT).show()
-            text.length < MIN_TEXT_LENGTH -> Toast.makeText(this, R.string.feedback_too_short, Toast.LENGTH_SHORT).show()
-            else -> {
+        when (val result = viewModel.validate(categories, binding.etFeedback.text.toString())) {
+            is FeedbackViewModel.Validation.Invalid -> Toast.makeText(this, result.message, Toast.LENGTH_SHORT).show()
+            is FeedbackViewModel.Validation.Valid -> {
                 logScreenEvent("Submitted", Bundle().apply {
                     putInt("rating", rating)
-                    putString("categories", categories.joinToString(",").take(100))
-                    putInt("text_length", text.length)
+                    putString("categories", result.categories.joinToString(",").take(100))
+                    putInt("text_length", result.message.length)
                 })
-                if (sendEmail(categories, text)) {
+                if (sendEmail(result.categories, result.message)) {
 
                     // not show open ads
                     AppOpenAds.skipAppOpen()
@@ -83,7 +83,7 @@ class FeedbackActivity : BaseActivity() {
         }
     }
 
-    private val rating get() = intent.getIntExtra(EXTRA_RATING, 0)
+    private val rating get() = viewModel.rating
 
     private fun sendEmail(categories: List<String>, message: String): Boolean {
         val appName = getString(R.string.app_name)
@@ -114,8 +114,7 @@ class FeedbackActivity : BaseActivity() {
     }
 
     companion object {
-        private const val EXTRA_RATING = "extra_rating"
-        private const val MIN_TEXT_LENGTH = 6
+        internal const val EXTRA_RATING = "extra_rating"
         private const val GMAIL_PACKAGE = "com.google.android.gm"
 
         fun start(context: Context, rating: Int) {

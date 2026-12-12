@@ -2,12 +2,17 @@ package com.ogmediaapps.nextgen.ads.appopen
 
 import android.app.Activity
 import android.app.Application
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
+import androidx.core.content.ContextCompat
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAdEventCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
@@ -29,6 +34,9 @@ object AppOpenAds {
     private const val AD_EXPIRY_MS = 4 * 60 * 60 * 1000L
     private const val AD_CLICK_WINDOW_MS = 10_000L
 
+    // A screen-off this soon after the app stopped means the device was locked from inside the app
+    private const val SCREEN_OFF_WINDOW_MS = 2_000L
+
     private val mainHandler = Handler(Looper.getMainLooper())
     private val excluded = CopyOnWriteArraySet<Class<out Activity>>()
     private val suppressCount = AtomicInteger(0)
@@ -37,8 +45,12 @@ object AppOpenAds {
     private var appContext: Context? = null
     private var adUnitId: String? = null
 
+    // False until updateAdUnitId() when install(waitForAdUnitId = true): no load before then
+    private var isAdUnitIdReady = true
+
     private var startedCount = 0
     private var leftApp = false
+    private var leftAppAtMs = 0L
     private var skipNextShow = false
 
     @Volatile
@@ -93,11 +105,17 @@ object AppOpenAds {
     @JvmStatic
     fun isLoaded(): Boolean = ad != null && !isExpired()
 
+    /**
+     * @param waitForAdUnitId true when the final ID comes later (e.g. from Remote Config): nothing is
+     * loaded until [updateAdUnitId] is called, so no request is made with [adUnitId] if it gets replaced.
+     * Call [updateAdUnitId] also when that fetch fails, with the default ID, so ads still load.
+     */
     @JvmStatic
     @JvmOverloads
-    fun install(application: Application, adUnitId: String, isEnabled: Boolean = true) {
+    fun install(application: Application, adUnitId: String, isEnabled: Boolean = true, waitForAdUnitId: Boolean = false) {
         this.adUnitId = adUnitId
         this.isEnabled = isEnabled
+        if (!installed) isAdUnitIdReady = !waitForAdUnitId
         if (installed) return
         installed = true
         appContext = application
@@ -109,7 +127,12 @@ object AppOpenAds {
             override fun onActivityStopped(activity: Activity) {
                 startedCount = (startedCount - 1).coerceAtLeast(0)
                 if (startedCount == 0 && !activity.isChangingConfigurations && !showing) {
+                    if (isScreenOff()) {
+                        // Device locked / screen timed out while in the app: unlocking is not a return to the app
+                        return logDebug("Screen turned off (device locked): App Open won't show on unlock")
+                    }
                     leftApp = true
+                    leftAppAtMs = SystemClock.elapsedRealtime()
                     if (SystemClock.elapsedRealtime() - lastAdClickMs <= AD_CLICK_WINDOW_MS) {
                         skipNextShow = true
                         logDebug("App left because of an ad click: next return won't show App Open")
@@ -138,7 +161,46 @@ object AppOpenAds {
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
             override fun onActivityDestroyed(activity: Activity) = Unit
         })
+        // Some devices stop the activity just before the screen is reported off: undo that "left the app"
+        ContextCompat.registerReceiver(
+            application,
+            object : BroadcastReceiver() {
+                override fun onReceive(context: Context, intent: Intent) {
+                    val sinceLeftMs = SystemClock.elapsedRealtime() - leftAppAtMs
+                    if (leftApp && startedCount == 0 && sinceLeftMs <= SCREEN_OFF_WINDOW_MS) {
+                        leftApp = false
+                        logDebug("Screen turned off right after the app stopped (device locked): App Open won't show on unlock")
+                    }
+                }
+            },
+            IntentFilter(Intent.ACTION_SCREEN_OFF),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
         mainHandler.post { load() }
+    }
+
+    private fun isScreenOff(): Boolean =
+        appContext?.getSystemService(PowerManager::class.java)?.isInteractive == false
+
+    /**
+     * Sets the final App Open ad unit ID after [install], e.g. once Remote Config has been fetched
+     * (or has failed, with the default ID). Starts loading if [install] was told to wait.
+     * An ad already loaded (or still loading) for an older ID is dropped and never shown.
+     */
+    @JvmStatic
+    fun updateAdUnitId(adUnitId: String) {
+        mainHandler.post {
+            val wasWaiting = !isAdUnitIdReady
+            isAdUnitIdReady = true
+            if (this.adUnitId != adUnitId) {
+                logDebug("App Open adUnitId changed: ${this.adUnitId} -> $adUnitId")
+                this.adUnitId = adUnitId
+                ad = null
+            } else if (!wasWaiting) {
+                return@post
+            }
+            if (installed) load()
+        }
     }
 
     private fun isOnline() = appContext?.let(NetworkState::isOnline) ?: true
@@ -149,6 +211,7 @@ object AppOpenAds {
 
     private fun load() {
         if (!isEnabled) return logDebug("App Open load skipped: disabled")
+        if (!isAdUnitIdReady) return logDebug("App Open load skipped: waiting for the ad unit ID (Remote Config)")
         if (loading || showing) return
         if (ad != null && !isExpired()) return
         if (!isOnline()) return logDebug("App Open load skipped: no internet")
@@ -165,6 +228,11 @@ object AppOpenAds {
                 override fun onAdLoaded(ad: AppOpenAd) {
                     mainHandler.post {
                         loading = false
+                        if (unitId != adUnitId) {
+                            // The ID changed while this was loading: drop it and load with the new one
+                            logDebug("Google App Open ad LOADED for old adUnitId=$unitId; dropped")
+                            return@post load()
+                        }
                         this@AppOpenAds.ad = ad
                         loadedAtMs = SystemClock.elapsedRealtime()
                         logDebug("Google App Open ad LOADED, adUnitId=$unitId")
@@ -179,6 +247,8 @@ object AppOpenAds {
                         logDebug("Google App Open ad FAILED, adUnitId=$unitId, code=${adError.code}, message=${adError.message}")
                         NativeAdAnalytics.logFailed(PLACEMENT, unitId, adError.code, adError.message)
                         callback?.onAdFailedToLoad(adError.code.toString(), adError.message)
+                        // The ID changed while this was loading: try again with the new one
+                        if (unitId != adUnitId) load()
                     }
                 }
             })

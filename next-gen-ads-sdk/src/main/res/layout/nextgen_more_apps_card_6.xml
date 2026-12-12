@@ -62,6 +62,7 @@
                         android:lines="1"
                         android:paddingHorizontal="5dp"
                         android:paddingVertical="1dp"
+                        android:fontFamily="?attr/nextgenAdFontRegular"
                         android:text="@string/nextgen_native_ad_badge_text"
                         android:textAllCaps="true"
                         android:textColor="@color/nextgen_ad_badge_text_color"

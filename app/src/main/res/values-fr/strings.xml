@@ -53,8 +53,11 @@
     <string name="exit_dialog_message">Voulez-vous vraiment quitter l’application ?</string>
     <string name="exit_dialog_btn_cancel">Annuler</string>
     <string name="exit_dialog_btn_exit">Quitter</string>
-    <string name="btn_preload_ads">Précharger les pubs</string>
-    <string name="toast_native_preloaded">Publicité native préchargée</string>
+    <string name="btn_preload">Précharger</string>
+    <string name="btn_clear">Effacer</string>
+    <string name="toast_preload_cleared">Préchargement effacé</string>
+    <string name="btn_show">Afficher</string>
+    <string name="toast_native_preloaded">Publicité native préchargée: %1$s</string>
     <string name="toast_native_preload_failed">Échec du préchargement de la publicité native : %1$s</string>
     <string name="toast_native_preload_disabled">Le préchargement des publicités natives est désactivé</string>
     <string name="toast_banner_preloaded">Bannière préchargée : %1$s</string>

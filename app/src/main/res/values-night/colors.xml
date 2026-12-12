@@ -3,6 +3,12 @@
     <color name="screen_background">#FF0F121A</color>
     <color name="card_background">#FF1A1F2B</color>
     <color name="card_stroke">#FF2A3142</color>
+    <color name="ad_type_card_background">#FF1A1F2B</color>
+
+    <!-- Splash screen -->
+    <color name="splash_background">#FF0F121A</color>
+    <color name="splash_title">#FFF1F3F8</color>
+    <color name="splash_tagline">#FF9CA3AF</color>
     <color name="text_primary">#FFF1F3F8</color>
     <color name="text_secondary">#FF9CA3AF</color>
 

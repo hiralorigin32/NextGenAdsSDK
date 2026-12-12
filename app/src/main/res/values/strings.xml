@@ -77,8 +77,11 @@
     <string name="exit_dialog_btn_cancel">Cancel</string>
     <string name="exit_dialog_btn_exit">Exit</string>
 
-    <string name="btn_preload_ads">Preload Ads</string>
-    <string name="toast_native_preloaded">Native ad preloaded</string>
+    <string name="btn_preload">Preload</string>
+    <string name="btn_clear">Clear</string>
+    <string name="toast_preload_cleared">Preload cleared</string>
+    <string name="btn_show">Show</string>
+    <string name="toast_native_preloaded">Native ad preloaded: %1$s</string>
     <string name="toast_native_preload_failed">Native ad preload failed: %1$s</string>
     <string name="toast_native_preload_disabled">Native ad preload is disabled</string>
     <string name="toast_banner_preloaded">Banner ad preloaded: %1$s</string>

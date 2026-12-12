@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -17,10 +18,13 @@ import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.ogmediaapps.eventbox.OGEventBoxLog
+import com.ogmediaapps.nextgen.ads.NextGenAds
+import com.ogmediaapps.nextgen.ads.banner.BannerType
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
 import com.ogmediaapps.nextgen.ads.sample.R
 import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
 import com.ogmediaapps.nextgen.ads.sample.banner.BannerActivity
+import com.ogmediaapps.nextgen.ads.sample.common.AdCallback
 import com.ogmediaapps.nextgen.ads.sample.inter.InterActivity
 import com.ogmediaapps.nextgen.ads.sample.nativeads.NativeActivity
 import com.ogmediaapps.nextgen.ads.sample.databinding.ActivityMainBinding
@@ -45,6 +49,15 @@ class MainActivity : BaseActivity() {
 
         applySystemBarInsets()
         setupClickListeners()
+
+        NextGenAds.showBanner(this,
+            binding.bannerContainer as ViewGroup,
+            AdsConfig.SIMPLE_BANNER_ID,
+            BannerType.SIMPLE,
+            AdsConfig.showBanner,
+            AdsConfig.bannerShowMoreApp,
+            AdsConfig.bannerOnlyShowMoreApp,
+            AdCallback("ShowBanner"))
 
         GoogleInterAds.load(this, AdsConfig.INTER_ID, AdsConfig.isInterAdsEnabled,true) { loaded ->
             Log.e(TAG, "Interstitial ready: $loaded")

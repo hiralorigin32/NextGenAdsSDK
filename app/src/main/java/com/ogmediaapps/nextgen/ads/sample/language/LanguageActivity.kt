@@ -6,6 +6,7 @@ import android.util.Log
 import android.view.View
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
 import com.ogmediaapps.nextgen.ads.sample.common.AdCallback
 import androidx.core.view.ViewCompat
@@ -21,9 +22,9 @@ import com.ogmediaapps.nextgen.ads.sample.databinding.ActivityLanguageBinding
 class LanguageActivity : BaseActivity() {
     private lateinit var binding: ActivityLanguageBinding
     private lateinit var adapter: LanguageAdapter
-    private var selectedCode = "en"
+    private val viewModel: LanguageViewModel by viewModels { LanguageViewModel.Factory }
 
-    private val isFirstRun get() = intent.hasExtra(EXTRA_NEXT_ACTIVITY)
+    private val isFirstRun get() = viewModel.isFirstRun
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,10 +38,8 @@ class LanguageActivity : BaseActivity() {
             Log.e("hp", "Interstitial ready: $loaded")
         }
 
-        selectedCode = savedInstanceState?.getString(STATE_SELECTED) ?: NextGenLanguage.selectedCode(this)
-
-        adapter = LanguageAdapter(NextGenLanguage.LANGUAGES, selectedCode) {
-            selectedCode = it.code
+        adapter = LanguageAdapter(viewModel.languages, viewModel.selectedCode) {
+            viewModel.select(it.code)
             logScreenEvent("ItemClick", Bundle().apply { putString("language", it.code) })
         }
         binding.languageList.layoutManager = LinearLayoutManager(this)
@@ -100,21 +99,16 @@ class LanguageActivity : BaseActivity() {
     }
 
     private fun confirm() {
-        logScreenEvent("NextClick", Bundle().apply { putString("language", selectedCode) })
-        NextGenLanguage.save(this, selectedCode)
+        logScreenEvent("NextClick", Bundle().apply { putString("language", viewModel.selectedCode) })
+        viewModel.saveSelection()
         openNextAndFinish()
     }
 
     private fun openNextAndFinish() {
-        intent.getStringExtra(EXTRA_NEXT_ACTIVITY)?.let { name ->
+        viewModel.nextActivity?.let { name ->
             runCatching { startActivity(Intent(this, Class.forName(name))) }
         }
         finish()
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putString(STATE_SELECTED, selectedCode)
     }
 
     private fun applySystemBarInsets() {
@@ -127,6 +121,5 @@ class LanguageActivity : BaseActivity() {
 
     internal companion object {
         const val EXTRA_NEXT_ACTIVITY = "nextgen_language_next_activity"
-        private const val STATE_SELECTED = "selected_language"
     }
 }

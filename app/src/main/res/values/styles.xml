@@ -42,6 +42,20 @@
         <item name="chipEndPadding">12dp</item>
     </style>
 
+    <!-- Preload / Show actions inside the ad-type cards (Banner & Native screens) -->
+    <style name="Widget.NextGenAds.CardActionButton" parent="Widget.NextGenAds.MenuButton">
+        <item name="android:layout_height">40dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingVertical">0dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="backgroundTint">@null</item>
+    </style>
+
     <style name="Widget.NextGenAds.StyleButton" parent="Widget.NextGenAds.MenuButton">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">44dp</item>

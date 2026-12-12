@@ -14,6 +14,7 @@ import com.ogmediaapps.nextgen.ads.sample.common.AdCallback
 import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
 import com.ogmediaapps.nextgen.ads.sample.R
 import com.ogmediaapps.nextgen.ads.sample.databinding.ActivityNativeBinding
+import com.ogmediaapps.nextgen.ads.sample.databinding.ViewPreloadButtonBinding
 
 class NativeActivity : BaseActivity() {
 
@@ -40,66 +41,55 @@ class NativeActivity : BaseActivity() {
         btnBigNative.setOnClickListener { openNative(NativeType.BIG) }
         btnSmallNative130.setOnClickListener { openNative(NativeType.SMALL_130) }
         btnSmallNative60.setOnClickListener { openNative(NativeType.SMALL_60) }
-        preloadBigNative.setOnClickListener { preloadNative() }
+
+        preloadButtonFor(NativeType.BIG).preloadButton.setOnClickListener { preloadNative(NativeType.BIG) }
+        preloadButtonFor(NativeType.SMALL_130).preloadButton.setOnClickListener { preloadNative(NativeType.SMALL_130) }
+        preloadButtonFor(NativeType.SMALL_60).preloadButton.setOnClickListener { preloadNative(NativeType.SMALL_60) }
     }
 
-    // Preloads every native type (BIG, SMALL_130, SMALL_60), each with its own ad unit ID.
-    private fun preloadNative() {
-        logScreenEvent("PreloadClick")
-        // Distinct IDs only: the SDK keeps one preloaded ad per ad unit ID
-        val pending = linkedSetOf(
-            AdsConfig.NATIVE_ID,
-            AdsConfig.SMALL_NATIVE_ID,
-            AdsConfig.SMALL_NATIVE_ID_60,
-        )
-        var failedMessage: String? = null
-        var disabled = false
-        setPreloading(true)
+    private fun preloadButtonFor(type: NativeType): ViewPreloadButtonBinding = when (type) {
+        NativeType.BIG -> binding.preloadBigNative
+        NativeType.SMALL_130 -> binding.preloadSmallNative130
+        NativeType.SMALL_60 -> binding.preloadSmallNative60
+    }
 
-        // Called once per ad unit ID; shows the result when the last one finishes
-        fun finish(adUnitId: String) {
-            if (!pending.remove(adUnitId) || pending.isNotEmpty()) return
-            setPreloading(false)
-            showToast(
-                when {
-                    disabled -> getString(R.string.toast_native_preload_disabled)
-                    failedMessage != null -> getString(R.string.toast_native_preload_failed, failedMessage)
-                    else -> getString(R.string.toast_native_preloaded)
-                },
-            )
+    // Preloads a single native type with its own ad unit ID; the SDK keeps one preloaded ad per ad unit ID.
+    private fun preloadNative(type: NativeType) {
+        logScreenEvent("Preload" + type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
+        setPreloading(type, true)
+
+        fun finish(message: String) {
+            setPreloading(type, false)
+            showToast(message)
         }
 
         val enabled = AdsConfig.showNative && !AdsConfig.nativeOnlyShowMoreApp
-        pending.toList().forEach { adUnitId ->
-            NextGenAds.preloadNative(
-                adUnitId,
-                enabled,
-                object : AdCallback("NativePreload") {
-                    override fun onAdLoaded() {
-                        super.onAdLoaded()
-                        finish(adUnitId)
-                    }
+        NextGenAds.preloadNative(
+            AdsConfig.nativeAdUnitId(type),
+            enabled,
+            object : AdCallback("NativePreload") {
+                override fun onAdLoaded() {
+                    super.onAdLoaded()
+                    finish(getString(R.string.toast_native_preloaded, type.name))
+                }
 
-                    override fun onAdFailedToLoad(code: String, message: String) {
-                        super.onAdFailedToLoad(code, message)
-                        failedMessage = message
-                        finish(adUnitId)
-                    }
+                override fun onAdFailedToLoad(code: String, message: String) {
+                    super.onAdFailedToLoad(code, message)
+                    finish(getString(R.string.toast_native_preload_failed, "${type.name}: $message"))
+                }
 
-                    override fun onAdHidden() {
-                        super.onAdHidden()
-                        disabled = true
-                        finish(adUnitId)
-                    }
-                },
-            )
-        }
+                override fun onAdHidden() {
+                    super.onAdHidden()
+                    finish(getString(R.string.toast_native_preload_disabled))
+                }
+            },
+        )
     }
 
-    private fun setPreloading(isPreloading: Boolean) = with(binding) {
+    private fun setPreloading(type: NativeType, isPreloading: Boolean) = with(preloadButtonFor(type)) {
         preloadProgress.isVisible = isPreloading
-        preloadBigNative.isEnabled = !isPreloading
-        preloadBigNative.text = if (isPreloading) "" else getString(R.string.btn_preload_ads)
+        preloadButton.isEnabled = !isPreloading
+        preloadButton.text = if (isPreloading) "" else getString(R.string.btn_preload)
     }
 
     private fun showToast(message: String) {

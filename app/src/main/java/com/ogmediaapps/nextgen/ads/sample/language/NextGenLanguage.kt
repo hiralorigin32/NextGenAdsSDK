@@ -47,6 +47,11 @@ object NextGenLanguage {
 
     fun wrap(context: Context): Context {
         val code = savedCode(context) ?: return context
+        return wrap(context, code)
+    }
+
+    /** Wraps [context] in the language [code], whatever the user picked or the device uses. */
+    fun wrap(context: Context, code: String): Context {
         val locale = Locale.forLanguageTag(code)
         val config = Configuration(context.resources.configuration)
         config.setLocale(locale)

@@ -23,6 +23,7 @@ import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallba
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdRequest
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
 import com.ogmediaapps.nextgen.ads.NextGenAds
+import com.ogmediaapps.nextgen.ads.common.utils.CtaStyler
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
 import com.ogmediaapps.nextgen.ads.R
 import com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout
@@ -154,6 +155,8 @@ internal class NativeAdLoader(
         callback?.onAdLoaded()
         // Only when this ad came from a preload (the user preloaded first): load a fresh one for the next visit
         if (usedPreloadedAd) NextGenAds.preloadNative(adUnitId)
+
+        NativeAdPreloader
     }
 
     private fun bindNativeAd(adView: NativeAdView, ad: NativeAd) {
@@ -174,6 +177,7 @@ internal class NativeAdLoader(
         adView.advertiserView = advertiser
 
         cta.setTextOrHide(ad.callToAction)
+        CtaStyler.apply(cta, NextGenAds.ctaShape)
         adView.callToActionView = cta
 
         val iconDrawable = ad.icon?.drawable

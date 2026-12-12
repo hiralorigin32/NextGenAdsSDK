@@ -53,8 +53,11 @@
     <string name="exit_dialog_message">Möchtest du die App wirklich beenden?</string>
     <string name="exit_dialog_btn_cancel">Abbrechen</string>
     <string name="exit_dialog_btn_exit">Beenden</string>
-    <string name="btn_preload_ads">Anzeigen vorladen</string>
-    <string name="toast_native_preloaded">Native Anzeige vorgeladen</string>
+    <string name="btn_preload">Vorladen</string>
+    <string name="btn_clear">Löschen</string>
+    <string name="toast_preload_cleared">Vorladung gelöscht</string>
+    <string name="btn_show">Anzeigen</string>
+    <string name="toast_native_preloaded">Native Anzeige vorgeladen: %1$s</string>
     <string name="toast_native_preload_failed">Vorladen der nativen Anzeige fehlgeschlagen: %1$s</string>
     <string name="toast_native_preload_disabled">Vorladen nativer Anzeigen ist deaktiviert</string>
     <string name="toast_banner_preloaded">Banner vorgeladen: %1$s</string>

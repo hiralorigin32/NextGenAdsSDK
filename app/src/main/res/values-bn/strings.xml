@@ -53,8 +53,11 @@
     <string name="exit_dialog_message">আপনি কি নিশ্চিত যে অ্যাপ থেকে বের হতে চান?</string>
     <string name="exit_dialog_btn_cancel">বাতিল</string>
     <string name="exit_dialog_btn_exit">বের হন</string>
-    <string name="btn_preload_ads">বিজ্ঞাপন প্রিলোড করুন</string>
-    <string name="toast_native_preloaded">নেটিভ বিজ্ঞাপন প্রিলোড হয়েছে</string>
+    <string name="btn_preload">প্রিলোড</string>
+    <string name="btn_clear">মুছুন</string>
+    <string name="toast_preload_cleared">প্রিলোড মুছে ফেলা হয়েছে</string>
+    <string name="btn_show">দেখান</string>
+    <string name="toast_native_preloaded">নেটিভ বিজ্ঞাপন প্রিলোড হয়েছে: %1$s</string>
     <string name="toast_native_preload_failed">নেটিভ বিজ্ঞাপন প্রিলোড ব্যর্থ: %1$s</string>
     <string name="toast_native_preload_disabled">নেটিভ বিজ্ঞাপন প্রিলোড বন্ধ আছে</string>
     <string name="toast_banner_preloaded">ব্যানার বিজ্ঞাপন প্রিলোড হয়েছে: %1$s</string>

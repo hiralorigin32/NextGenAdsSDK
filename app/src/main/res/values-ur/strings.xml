@@ -53,8 +53,11 @@
     <string name="exit_dialog_message">کیا آپ واقعی ایپ سے باہر نکلنا چاہتے ہیں؟</string>
     <string name="exit_dialog_btn_cancel">منسوخ کریں</string>
     <string name="exit_dialog_btn_exit">باہر نکلیں</string>
-    <string name="btn_preload_ads">اشتہارات پہلے سے لوڈ کریں</string>
-    <string name="toast_native_preloaded">نیٹو اشتہار پہلے سے لوڈ ہو گیا</string>
+    <string name="btn_preload">پری لوڈ</string>
+    <string name="btn_clear">صاف کریں</string>
+    <string name="toast_preload_cleared">پری لوڈ صاف کر دیا گیا</string>
+    <string name="btn_show">دکھائیں</string>
+    <string name="toast_native_preloaded">نیٹو اشتہار پہلے سے لوڈ ہو گیا: %1$s</string>
     <string name="toast_native_preload_failed">نیٹو اشتہار پہلے سے لوڈ نہیں ہو سکا: %1$s</string>
     <string name="toast_native_preload_disabled">نیٹو اشتہار کی پری لوڈنگ بند ہے</string>
     <string name="toast_banner_preloaded">بینر اشتہار پہلے سے لوڈ ہو گیا: %1$s</string>

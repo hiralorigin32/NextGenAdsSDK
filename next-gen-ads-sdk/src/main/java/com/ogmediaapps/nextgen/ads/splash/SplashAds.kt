@@ -28,7 +28,7 @@ object SplashAds {
 
     internal enum class Format { INTER, OPEN }
 
-    private enum class State { IDLE, LOADING, LOADED, FAILED }
+    private enum class State { IDLE, LOADING, LOADED, SHOWING, FAILED }
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -65,6 +65,11 @@ object SplashAds {
         loadStep()
     }
 
+    /**
+     * Shows the splash ad, then calls [onDone]. Safe to call again from a recreated splash Activity
+     * (theme / configuration change): the new Activity and [onDone] replace the old ones, and an ad
+     * already on screen keeps showing; [onDone] runs when it is closed.
+     */
     @JvmStatic
     fun show(activity: Activity, onDone: () -> Unit) = mainHandler.post {
         showActivity = WeakReference(activity)
@@ -72,6 +77,7 @@ object SplashAds {
         when (state) {
             State.LOADED -> showLoaded()
             State.LOADING -> Log.e(TAG, "Splash ad: waiting for the load")
+            State.SHOWING -> Log.e(TAG, "Splash ad: already showing; continuing when it is closed")
             State.IDLE, State.FAILED -> finish("nothing to show")
         }
     }
@@ -158,6 +164,7 @@ object SplashAds {
             return finish("app is in the background")
         }
         loadedAd = null
+        state = State.SHOWING
         val format = steps[stepIndex]
         Log.e(TAG, "Splash ad: showing $format")
         when (ad) {

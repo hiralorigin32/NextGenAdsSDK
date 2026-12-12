@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
@@ -34,6 +35,12 @@ class ShowNativeActivity : BaseActivity() {
 
         val type = nativeTypeFromIntent()
         setupHeader(binding.header, type.labelRes())
+
+        setupHeaderClear(binding.header) {
+            logScreenEvent("ClearClick")
+            NextGenAds.clearPreloadedNative(AdsConfig.nativeAdUnitId(type))
+            Toast.makeText(this, R.string.toast_preload_cleared, Toast.LENGTH_SHORT).show()
+        }
 
         setupStyleButtons(type)
 
@@ -70,19 +77,13 @@ class ShowNativeActivity : BaseActivity() {
 
     private fun showNative(type: NativeType, style: NativeStyle) {
 
-        NextGenAds.showNative(this, binding.nativeContainer as ViewGroup, bannerAdUnitId(type), type,
+        NextGenAds.showNative(this, binding.nativeContainer as ViewGroup, AdsConfig.nativeAdUnitId(type), type,
             AdsConfig.showNative,
             AdsConfig.nativeShowMoreApp,
             AdsConfig.nativeOnlyShowMoreApp,
             AdCallback("ShowNative"),
             style,
         )
-    }
-
-    fun bannerAdUnitId(type: NativeType): String = when (type) {
-        NativeType.BIG -> AdsConfig.NATIVE_ID
-        NativeType.SMALL_130 -> AdsConfig.SMALL_NATIVE_ID
-        NativeType.SMALL_60 -> AdsConfig.SMALL_NATIVE_ID_60
     }
 
 

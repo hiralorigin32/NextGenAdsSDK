@@ -53,8 +53,11 @@
     <string name="exit_dialog_message">Вы действительно хотите выйти из приложения?</string>
     <string name="exit_dialog_btn_cancel">Отмена</string>
     <string name="exit_dialog_btn_exit">Выйти</string>
-    <string name="btn_preload_ads">Предзагрузить рекламу</string>
-    <string name="toast_native_preloaded">Нативная реклама предзагружена</string>
+    <string name="btn_preload">Предзагрузить</string>
+    <string name="btn_clear">Очистить</string>
+    <string name="toast_preload_cleared">Предзагрузка очищена</string>
+    <string name="btn_show">Показать</string>
+    <string name="toast_native_preloaded">Нативная реклама предзагружена: %1$s</string>
     <string name="toast_native_preload_failed">Не удалось предзагрузить нативную рекламу: %1$s</string>
     <string name="toast_native_preload_disabled">Предзагрузка нативной рекламы отключена</string>
     <string name="toast_banner_preloaded">Баннер предзагружен: %1$s</string>

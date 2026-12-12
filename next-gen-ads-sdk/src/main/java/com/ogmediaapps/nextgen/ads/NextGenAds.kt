@@ -49,6 +49,14 @@ object NextGenAds {
             }
         }
 
+    /**
+     * CTA button shape for native ads and More Apps cards shown from now on.
+     * The press animation follows the same shape. Set it from Remote Config with [CtaShape.from].
+     */
+    @Volatile
+    @JvmStatic
+    var ctaShape: CtaShape = CtaShape.ROUND
+
     @JvmStatic
     @JvmOverloads
     fun initialize(
@@ -140,6 +148,17 @@ object NextGenAds {
             return
         }
         BannerAdPreloader.preload(context, adUnitId, type, callback)
+    }
+
+    /** Discards the banner preloaded for [adUnitId] + [type], so the next show loads a fresh one. */
+    @JvmStatic
+    fun clearPreloadedBanner(adUnitId: String, type: BannerType = BannerType.ADAPTIVE) =
+        BannerAdPreloader.clear(adUnitId, type)
+
+    /** Discards the native ad preloaded for [adUnitId], so the next show loads a fresh one. */
+    @JvmStatic
+    fun clearPreloadedNative(adUnitId: String) {
+        NativeAdPreloader.clear(adUnitId)
     }
 
     @JvmStatic

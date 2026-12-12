@@ -197,6 +197,7 @@ NextGenAds.preloadLaguageNative(bigAdUnitId, smallAdUnitId, showBig = true)
 | Banner key | Ad unit ID **and** `BannerType` |
 | Still loading | The show call waits for the preload |
 | Preload fails | A waiting show call sends a normal request |
+| Clear | `NextGenAds.clearPreloadedNative(adUnitId)` and `NextGenAds.clearPreloadedBanner(adUnitId, type)` destroy the preloaded ad. A request still loading is not cancelled |
 | Repeated call | While a load is running, no second request is made and the new callback gets no events. If an ad is already ready, `onAdLoaded` is called at once |
 | Disabled | `isEnabled = false` calls `onAdHidden` |
 

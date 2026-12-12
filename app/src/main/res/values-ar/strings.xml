@@ -53,8 +53,11 @@
     <string name="exit_dialog_message">هل أنت متأكد أنك تريد الخروج من التطبيق؟</string>
     <string name="exit_dialog_btn_cancel">إلغاء</string>
     <string name="exit_dialog_btn_exit">خروج</string>
-    <string name="btn_preload_ads">تحميل الإعلانات مسبقًا</string>
-    <string name="toast_native_preloaded">تم التحميل المسبق للإعلان المدمج</string>
+    <string name="btn_preload">تحميل مسبق</string>
+    <string name="btn_clear">مسح</string>
+    <string name="toast_preload_cleared">تم مسح التحميل المسبق</string>
+    <string name="btn_show">عرض</string>
+    <string name="toast_native_preloaded">تم التحميل المسبق للإعلان المدمج: %1$s</string>
     <string name="toast_native_preload_failed">فشل التحميل المسبق للإعلان المدمج: %1$s</string>
     <string name="toast_native_preload_disabled">التحميل المسبق للإعلانات المدمجة معطّل</string>
     <string name="toast_banner_preloaded">تم التحميل المسبق لإعلان البانر: %1$s</string>

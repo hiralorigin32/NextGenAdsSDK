@@ -53,8 +53,11 @@
     <string name="exit_dialog_message">アプリを終了してもよろしいですか？</string>
     <string name="exit_dialog_btn_cancel">キャンセル</string>
     <string name="exit_dialog_btn_exit">終了</string>
-    <string name="btn_preload_ads">広告を事前読み込み</string>
-    <string name="toast_native_preloaded">ネイティブ広告を事前読み込みしました</string>
+    <string name="btn_preload">事前読み込み</string>
+    <string name="btn_clear">クリア</string>
+    <string name="toast_preload_cleared">事前読み込みをクリアしました</string>
+    <string name="btn_show">表示</string>
+    <string name="toast_native_preloaded">ネイティブ広告を事前読み込みしました: %1$s</string>
     <string name="toast_native_preload_failed">ネイティブ広告の事前読み込みに失敗：%1$s</string>
     <string name="toast_native_preload_disabled">ネイティブ広告の事前読み込みは無効です</string>
     <string name="toast_banner_preloaded">バナー広告を事前読み込みしました：%1$s</string>

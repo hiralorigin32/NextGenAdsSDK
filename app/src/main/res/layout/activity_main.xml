@@ -95,4 +95,10 @@
         </LinearLayout>
     </LinearLayout>
 
+    <include
+        android:id="@+id/bannerContainer"
+        layout="@layout/nextgen_banner_ad_slot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
 </LinearLayout>

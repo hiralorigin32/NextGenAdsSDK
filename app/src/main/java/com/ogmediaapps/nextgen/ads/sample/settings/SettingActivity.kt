@@ -3,6 +3,7 @@ package com.ogmediaapps.nextgen.ads.sample.settings
 import androidx.activity.addCallback
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
@@ -14,6 +15,7 @@ import com.ogmediaapps.nextgen.ads.sample.language.NextGenLanguage
 class SettingActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySettingBinding
+    private val viewModel: SettingViewModel by viewModels { SettingViewModel.Factory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,15 +46,14 @@ class SettingActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        val code = NextGenLanguage.selectedCode(this)
-        val language = NextGenLanguage.LANGUAGES.firstOrNull { it.code == code } ?: return
+        val language = viewModel.currentLanguage() ?: return
         binding.tvCurrentLanguage.text = language.nativeName
         binding.tvCurrentFlag.text = language.flag
     }
 
     private fun setupThemeOptions() {
         binding.themeGroup.check(
-            when (ThemePreferences.mode(this)) {
+            when (viewModel.currentTheme()) {
                 ThemeMode.SYSTEM -> R.id.rbThemeSystem
                 ThemeMode.LIGHT -> R.id.rbThemeLight
                 ThemeMode.DARK -> R.id.rbThemeDark
@@ -64,9 +65,9 @@ class SettingActivity : BaseActivity() {
                 R.id.rbThemeDark -> ThemeMode.DARK
                 else -> ThemeMode.SYSTEM
             }
-            if (mode == ThemePreferences.mode(this)) return@setOnCheckedChangeListener
+            if (viewModel.isCurrentTheme(mode)) return@setOnCheckedChangeListener
             logScreenEvent("Theme" + mode.name.lowercase().replaceFirstChar(Char::uppercase) + "Click")
-            ThemePreferences.save(this, mode)
+            viewModel.saveTheme(mode)
         }
     }
 

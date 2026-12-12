@@ -7,6 +7,9 @@
 
     <dimen name="nextgen_ad_corner_radius">12dp</dimen>
     <dimen name="nextgen_ad_cta_corner_radius">8dp</dimen>
+    <!-- CTA corners per CtaShape (NextGenAds.ctaShape) -->
+    <dimen name="nextgen_ad_cta_round_corner_radius">30dp</dimen>
+    <dimen name="nextgen_ad_cta_square_corner_radius">4dp</dimen>
     <dimen name="nextgen_ad_badge_corner_radius">4dp</dimen>
     <dimen name="nextgen_ad_divider_height">1dp</dimen>
 </resources>

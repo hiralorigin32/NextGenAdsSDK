@@ -3,6 +3,7 @@ package com.ogmediaapps.nextgen.ads.sample.common.config
 import com.ogmediaapps.nextgen.ads.banner.BannerType
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
 import com.ogmediaapps.nextgen.ads.moreapps.MoreAppsConfig
+import com.ogmediaapps.nextgen.ads.nativeads.NativeType
 
 object AdsConfig {
     var ADAPTIVE_BANNER_ID = "ca-app-pub-3940256099942544/9214589741"
@@ -48,6 +49,9 @@ object AdsConfig {
     var showBigNativeLanguage = "yes"
     var splash_ad = "inter_then_open"
 
+    // CTA button shape on native ads / More Apps cards: "round" or "square"
+    var ctaShape = "round"
+
     val TEST_DEVICE_IDS = listOf<String>(
         // 345672899188766466637737
     )
@@ -58,6 +62,12 @@ object AdsConfig {
         BannerType.ADAPTIVE -> ADAPTIVE_BANNER_ID
         BannerType.INLINE -> INLINE_BANNER_ID
         BannerType.COLLAPSIBLE -> COLLAPSIBLE_BANNER_ID
+    }
+
+    fun nativeAdUnitId(type: NativeType): String = when (type) {
+        NativeType.BIG -> NATIVE_ID
+        NativeType.SMALL_130 -> SMALL_NATIVE_ID
+        NativeType.SMALL_60 -> SMALL_NATIVE_ID_60
     }
 
     fun isBigNativeLanguage(): Boolean = showBigNativeLanguage.trim().equals("yes", ignoreCase = true)
