@@ -332,7 +332,7 @@ A preload request that is still loading is not cancelled. When it finishes, its 
 
 Interstitial is a two step flow: `load()` first, `show()` later.
 
-### `GoogleInterAds.load(activity, adUnitId, isEnabled, reloadOnDismiss, onResult)`
+### `GoogleInterAds.load(activity, adUnitId, isEnabled, reloadOnDismiss, maxShow, gapBetweenInter, countdownMs, onResult)`
 
 ```kotlin
 GoogleInterAds.load(
@@ -340,6 +340,9 @@ GoogleInterAds.load(
     adUnitId = INTER_ID,
     isEnabled = true,
     reloadOnDismiss = true,
+    maxShow = 10,
+    gapBetweenInter = 1,
+    countdownMs = 3000L,
 ) { loaded ->
     Log.d("Inter", "loaded = $loaded")
 }
@@ -351,6 +354,9 @@ GoogleInterAds.load(
 | `adUnitId` | `String` | Interstitial ad unit ID. Each ID has its own ad and loading state |
 | `isEnabled` | `Boolean` | `false` skips loading and shows nothing for this ID |
 | `reloadOnDismiss` | `Boolean` | `true` loads the next ad after one closes or fails to show. `false` means you call `load()` again |
+| `maxShow` | `Int` (10) | Maximum interstitials per app process |
+| `gapBetweenInter` | `Int` (1) | Number of `show` calls skipped between two ads |
+| `countdownMs` | `Long` (3000) | Cooldown after an ad is closed. `0` turns it off |
 | `onResult` | `((Boolean) -> Unit)?` | `true` if an ad is ready, `false` otherwise |
 
 `load()` does nothing and reports through `onResult` when the ad is disabled, offline, `maxShow` is reached, a load is already running, or an ad is already loaded.
@@ -367,27 +373,19 @@ GoogleInterAds.show(this, from = "back") { finish() }
 // Full control
 GoogleInterAds.show(
     activity = this,
-    maxShow = 10,
-    gapBetweenInter = 1,
-    countdownMs = 3000L,
     from = "level_end",
     showCallback = MyAdCallback("Inter"),
-    adUnitId = INTER_ID,
     onDismissed = { openNextScreen() },
 )
 ```
 
 | Parameter | Default | Meaning |
 |-----------|---------|---------|
-| `maxShow` | 10 | Maximum interstitials per app process |
-| `gapBetweenInter` | 1 | Number of `show` calls skipped between two ads |
-| `countdownMs` | 3000 | Cooldown after an ad is closed. `0` turns it off |
 | `from` | `""` | Label in the logs |
 | `showCallback` | `null` | Events for this call, in addition to `GoogleInterAds.callback` |
-| `adUnitId` | `null` | The ID to show. Without it, the ID passed to `load()` last |
 | `onDismissed` | `null` | Runs when the ad closes, fails to show, or is skipped |
 
-`show()` only shows an ad that is ready. It never starts a load. It is skipped (and `onAdHidden` and `onDismissed` are called) when:
+`show()` shows the ad of the ad unit ID passed to `load()` last. It only shows an ad that is ready and never starts a load. It is skipped (and `onAdHidden` and `onDismissed` are called) when:
 
 - `load()` was never called, or the ID is disabled
 - the device is offline

@@ -84,6 +84,7 @@ object AdsRemoteConfig {
         AdsConfig.interGapBetweenInter = getInt("interGapBetweenInter", AdsConfig.interGapBetweenInter)
         AdsConfig.interCountdownMs = getLong("interCountdownMs", AdsConfig.interCountdownMs)
         AdsConfig.isAppOpenEnabled = getBoolean("isAppOpenEnabled", AdsConfig.isAppOpenEnabled)
+        AdsConfig.reloadPreloadAfterShow = getBoolean("reloadPreloadAfterShow", AdsConfig.reloadPreloadAfterShow)
         AdsConfig.updateCheckEnabled = getBoolean("updateCheckEnabled", AdsConfig.updateCheckEnabled)
         AdsConfig.updateMinVersionCode = getInt("updateMinVersionCode", AdsConfig.updateMinVersionCode)
         AdsConfig.forceUpdate = getBoolean("forceUpdate", AdsConfig.forceUpdate)
@@ -124,6 +125,7 @@ object AdsRemoteConfig {
         // install() ran in MainApplication before this fetch finished, with the default ID
         AppOpenAds.updateAdUnitId(AdsConfig.APP_OPEN_ID)
         NextGenAds.ctaShape = CtaShape.from(AdsConfig.ctaShape)
+        NextGenAds.reloadPreloadAfterShow = AdsConfig.reloadPreloadAfterShow
 
         Log.e(TAG,"showBanner=${AdsConfig.showBanner}")
         Log.e(TAG,"showNative=${AdsConfig.showNative}")
@@ -137,6 +139,7 @@ object AdsRemoteConfig {
         Log.e(TAG,"interGapBetweenInter=${AdsConfig.interGapBetweenInter}")
         Log.e(TAG,"interCountdownMs=${AdsConfig.interCountdownMs}")
         Log.e(TAG,"isAppOpenEnabled=${AdsConfig.isAppOpenEnabled}")
+        Log.e(TAG,"reloadPreloadAfterShow=${AdsConfig.reloadPreloadAfterShow}")
         Log.e(TAG,"updateCheckEnabled=${AdsConfig.updateCheckEnabled}")
         Log.e(TAG,"updateMinVersionCode=${AdsConfig.updateMinVersionCode}")
         Log.e(TAG,"forceUpdate=${AdsConfig.forceUpdate}")

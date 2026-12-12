@@ -30,9 +30,9 @@ internal object BannerAdPreloader {
     private val mainHandler = Handler(Looper.getMainLooper())
     private val entries = HashMap<String, Entry>()
 
-    fun preload(context: Context, adUnitId: String, type: BannerType, callback: NextGenAdCallback? = null) {
+    fun preload(context: Context, adUnitId: String, preloadKey: String, type: BannerType, callback: NextGenAdCallback? = null) {
         val request = BannerAdRequests.build(adUnitId, type, BannerAdRequests.adSize(context, type))
-        mainHandler.post { load(key(adUnitId, type), adUnitId, request, callback) }
+        mainHandler.post { load(key(preloadKey, type), adUnitId, request, callback) }
     }
 
     private fun load(key: String, adUnitId: String, request: BannerAdRequest, callback: NextGenAdCallback?) {
@@ -67,12 +67,12 @@ internal object BannerAdPreloader {
         }
     }
 
-    fun take(adUnitId: String, type: BannerType, onResult: (BannerAd?) -> Unit): Boolean {
-        val key = key(adUnitId, type)
+    fun take(preloadKey: String, type: BannerType, onResult: (BannerAd?) -> Unit): Boolean {
+        val key = key(preloadKey, type)
         val entry = entries[key] ?: return false
         dropIfExpired(entry)
         entry.ad?.let { ad ->
-            entry.ad = null
+            if (NextGenAds.reloadPreloadAfterShow) entry.ad = null
             Log.e(TAG, "Using preloaded banner ad ($key)")
             onResult(ad)
             return true
@@ -83,10 +83,10 @@ internal object BannerAdPreloader {
         return true
     }
 
-    /** Destroys the preloaded ad kept for [adUnitId] + [type], if any. A request still in flight is left alone. */
-    fun clear(adUnitId: String, type: BannerType) {
+    /** Destroys the preloaded ad kept for [preloadKey] + [type], if any. A request still in flight is left alone. */
+    fun clear(preloadKey: String, type: BannerType) {
         mainHandler.post {
-            val key = key(adUnitId, type)
+            val key = key(preloadKey, type)
             val entry = entries[key] ?: return@post
             entry.ad?.destroy()
             entry.ad = null
@@ -94,12 +94,12 @@ internal object BannerAdPreloader {
         }
     }
 
-    fun cancel(adUnitId: String, type: BannerType, onResult: (BannerAd?) -> Unit) {
-        entries[key(adUnitId, type)]?.waiters?.remove(onResult)
+    fun cancel(preloadKey: String, type: BannerType, onResult: (BannerAd?) -> Unit) {
+        entries[key(preloadKey, type)]?.waiters?.remove(onResult)
     }
 
     // The ad size depends on the type, so a preload only serves the type it was made for.
-    private fun key(adUnitId: String, type: BannerType) = "$adUnitId/$type"
+    private fun key(preloadKey: String, type: BannerType) = "$preloadKey/$type"
 
     private fun onLoaded(key: String, entry: Entry, ad: BannerAd) {
         entry.loading = false
@@ -107,6 +107,7 @@ internal object BannerAdPreloader {
         failRemainingWaiters(entry)
         if (waiter != null) {
             Log.e(TAG, "Banner preload delivered ($key)")
+            if (!NextGenAds.reloadPreloadAfterShow) { entry.ad = ad; entry.loadedAtMs = SystemClock.elapsedRealtime() }
             waiter(ad)
         } else {
             Log.e(TAG, "Banner preload loaded ($key)")

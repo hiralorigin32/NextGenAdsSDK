@@ -57,6 +57,15 @@ object NextGenAds {
     @JvmStatic
     var ctaShape: CtaShape = CtaShape.ROUND
 
+    /**
+     * What happens after a preloaded native / banner ad has been shown.
+     * true (default): a fresh ad is preloaded for the next visit.
+     * false: the preloaded ad is used once and nothing is preloaded again; the next show loads normally.
+     */
+    @Volatile
+    @JvmStatic
+    var reloadPreloadAfterShow: Boolean = false
+
     @JvmStatic
     @JvmOverloads
     fun initialize(
@@ -102,6 +111,7 @@ object NextGenAds {
         showMoreApp: Boolean = false,
         onlyShowMoreApp: Boolean = false,
         callback: NextGenAdCallback? = null,
+        preloadKey: String? = null,
     ) {
         if (!isEnabled) {
             Log.e(TAG, "Banner disabled; not loading $type $adUnitId")
@@ -121,7 +131,7 @@ object NextGenAds {
             callback?.onAdHidden()
             return
         }
-        BannerAdLoader(activity, container, adUnitId, type, showMoreApp, onlyShowMoreApp, callback).load()
+        BannerAdLoader(activity, container, adUnitId, type, preloadKey ?: adUnitId, showMoreApp, onlyShowMoreApp, callback).load()
     }
 
     @JvmStatic
@@ -132,6 +142,7 @@ object NextGenAds {
         type: BannerType = BannerType.ADAPTIVE,
         isEnabled: Boolean = true,
         callback: NextGenAdCallback? = null,
+        preloadKey: String? = null,
     ) {
         if (!isEnabled) {
             Log.e(TAG, "Banner preload disabled ($adUnitId)")
@@ -147,23 +158,25 @@ object NextGenAds {
             callback?.onAdFailedToLoad("no_internet", "No internet connection")
             return
         }
-        BannerAdPreloader.preload(context, adUnitId, type, callback)
+        BannerAdPreloader.preload(context, adUnitId, preloadKey ?: adUnitId, type, callback)
     }
 
-    /** Discards the banner preloaded for [adUnitId] + [type], so the next show loads a fresh one. */
+    /** Discards the banner preloaded for [preloadKey] (default: the ad unit ID) + [type], so the next show loads a fresh one. */
     @JvmStatic
-    fun clearPreloadedBanner(adUnitId: String, type: BannerType = BannerType.ADAPTIVE) =
-        BannerAdPreloader.clear(adUnitId, type)
+    @JvmOverloads
+    fun clearPreloadedBanner(adUnitId: String, type: BannerType = BannerType.ADAPTIVE, preloadKey: String? = null) =
+        BannerAdPreloader.clear(preloadKey ?: adUnitId, type)
 
-    /** Discards the native ad preloaded for [adUnitId], so the next show loads a fresh one. */
+    /** Discards the native ad preloaded for [preloadKey] (default: the ad unit ID), so the next show loads a fresh one. */
     @JvmStatic
-    fun clearPreloadedNative(adUnitId: String) {
-        NativeAdPreloader.clear(adUnitId)
+    @JvmOverloads
+    fun clearPreloadedNative(adUnitId: String, preloadKey: String? = null) {
+        NativeAdPreloader.clear(preloadKey ?: adUnitId)
     }
 
     @JvmStatic
     @JvmOverloads
-    fun preloadNative(adUnitId: String, isEnabled: Boolean = true, callback: NextGenAdCallback? = null) {
+    fun preloadNative(adUnitId: String, isEnabled: Boolean = true, callback: NextGenAdCallback? = null, preloadKey: String? = null) {
         if (!isEnabled) {
             Log.e(TAG, "Native preload disabled ($adUnitId)")
             callback?.onAdHidden()
@@ -178,7 +191,7 @@ object NextGenAds {
             callback?.onAdFailedToLoad("no_internet", "No internet connection")
             return
         }
-        NativeAdPreloader.preload(adUnitId, callback)
+        NativeAdPreloader.preload(adUnitId, preloadKey ?: adUnitId, callback)
     }
 
     @JvmStatic
@@ -203,6 +216,7 @@ object NextGenAds {
         onlyShowMoreApp: Boolean = false,
         callback: NextGenAdCallback? = null,
         style: NativeStyle = NativeStyle.STYLE_1,
+        preloadKey: String? = null,
     ) {
         if (!isEnabled) {
             Log.e(TAG, "Native disabled; not loading $type $adUnitId")
@@ -222,7 +236,7 @@ object NextGenAds {
             callback?.onAdHidden()
             return
         }
-        NativeAdLoader(activity, container, adUnitId, type, showMoreApp, onlyShowMoreApp, callback, style).load()
+        NativeAdLoader(activity, container, adUnitId, type, preloadKey ?: adUnitId, showMoreApp, onlyShowMoreApp, callback, style).load()
     }
 
     @JvmStatic

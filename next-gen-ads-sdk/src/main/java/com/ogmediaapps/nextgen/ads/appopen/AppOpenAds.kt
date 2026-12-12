@@ -25,6 +25,8 @@ import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
 import com.ogmediaapps.nextgen.ads.common.network.NetworkState
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
+import java.util.Collections
+import java.util.WeakHashMap
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -48,7 +50,10 @@ object AppOpenAds {
     // False until updateAdUnitId() when install(waitForAdUnitId = true): no load before then
     private var isAdUnitIdReady = true
 
-    private var startedCount = 0
+    // Activities seen starting after install(). A stop of one we never saw start (the screen that was
+    // already open when install() ran, e.g. Splash) must not count as the app being left.
+    private val startedActivities: MutableSet<Activity> = Collections.newSetFromMap(WeakHashMap())
+    private val startedCount get() = startedActivities.size
     private var leftApp = false
     private var leftAppAtMs = 0L
     private var skipNextShow = false
@@ -121,11 +126,11 @@ object AppOpenAds {
         appContext = application
         application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {
-                startedCount++
+                startedActivities.add(activity)
             }
 
             override fun onActivityStopped(activity: Activity) {
-                startedCount = (startedCount - 1).coerceAtLeast(0)
+                if (!startedActivities.remove(activity)) return
                 if (startedCount == 0 && !activity.isChangingConfigurations && !showing) {
                     if (isScreenOff()) {
                         // Device locked / screen timed out while in the app: unlocking is not a return to the app
@@ -146,6 +151,7 @@ object AppOpenAds {
             }
 
             override fun onActivityResumed(activity: Activity) {
+                startedActivities.add(activity)
                 if (!leftApp || showing || isGoogleAdScreen(activity)) return
                 leftApp = false
                 if (skipNextShow) {

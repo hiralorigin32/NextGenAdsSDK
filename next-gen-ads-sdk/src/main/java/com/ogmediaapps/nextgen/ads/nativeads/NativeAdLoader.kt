@@ -38,6 +38,7 @@ internal class NativeAdLoader(
     private val container: ViewGroup,
     private val adUnitId: String,
     private val type: NativeType,
+    private val preloadKey: String,
     private val showMoreApp: Boolean,
     private val onlyShowMoreApp: Boolean,
     private val callback: NextGenAdCallback? = null,
@@ -85,6 +86,7 @@ internal class NativeAdLoader(
 
     private var preloadWaiter: ((NativeAd?) -> Unit)? = null
     private var usedPreloadedAd = false
+    private var keepAd = false
 
     private fun loadGoogleAd() {
         val waiter: (NativeAd?) -> Unit = { ad ->
@@ -97,7 +99,7 @@ internal class NativeAdLoader(
             }
         }
         preloadWaiter = waiter
-        if (!NativeAdPreloader.take(adUnitId, waiter)) {
+        if (!NativeAdPreloader.take(preloadKey, waiter)) {
             preloadWaiter = null
             requestGoogleAd()
         }
@@ -129,12 +131,14 @@ internal class NativeAdLoader(
     }
 
     private fun onGoogleAdLoaded(ad: NativeAd) {
+        // Reuse mode: the preloaded ad stays in the preloader until cleared, so this screen must not destroy it
+        keepAd = usedPreloadedAd && !NextGenAds.reloadPreloadAfterShow
         if (isReleased) {
-            ad.destroy()
+            if (!keepAd) ad.destroy()
             return
         }
         val adView = slot?.findViewById<NativeAdView>(R.id.nextgen_native_ad_view) ?: run {
-            ad.destroy()
+            if (!keepAd) ad.destroy()
             return
         }
         nativeAd = ad
@@ -154,9 +158,8 @@ internal class NativeAdLoader(
         reveal(adView)
         callback?.onAdLoaded()
         // Only when this ad came from a preload (the user preloaded first): load a fresh one for the next visit
-        if (usedPreloadedAd) NextGenAds.preloadNative(adUnitId)
+        if (usedPreloadedAd && NextGenAds.reloadPreloadAfterShow) NextGenAds.preloadNative(adUnitId, preloadKey = preloadKey)
 
-        NativeAdPreloader
     }
 
     private fun bindNativeAd(adView: NativeAdView, ad: NativeAd) {
@@ -244,15 +247,15 @@ internal class NativeAdLoader(
         isReleased = true
         activity.lifecycle.removeObserver(this)
         mainHandler.removeCallbacksAndMessages(null)
-        preloadWaiter?.let { NativeAdPreloader.cancel(adUnitId, it) }
+        preloadWaiter?.let { NativeAdPreloader.cancel(preloadKey, it) }
         preloadWaiter = null
         slot?.let { root ->
             root.findViewById<View>(R.id.nextgen_native_ad_shimmer)?.animate()?.cancel()
-            root.findViewById<NativeAdView>(R.id.nextgen_native_ad_view)?.destroy()
+            if (!keepAd) root.findViewById<NativeAdView>(R.id.nextgen_native_ad_view)?.destroy()
             container.removeView(root)
         }
         slot = null
-        nativeAd?.destroy()
+        if (keepAd) nativeAd?.adEventCallback = null else nativeAd?.destroy()
         nativeAd = null
         if (container.getTag(R.id.next_gen_ads_native_loader) === this) {
             container.setTag(R.id.next_gen_ads_native_loader, null)

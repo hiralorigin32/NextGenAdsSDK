@@ -19,6 +19,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.ogmediaapps.eventbox.OGEventBoxLog
 import com.ogmediaapps.nextgen.ads.NextGenAds
+import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
+import com.ogmediaapps.nextgen.ads.sample.splash.SplashActivity
 import com.ogmediaapps.nextgen.ads.banner.BannerType
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
 import com.ogmediaapps.nextgen.ads.sample.R
@@ -50,16 +52,18 @@ class MainActivity : BaseActivity() {
         applySystemBarInsets()
         setupClickListeners()
 
+//       Banner ad load
         NextGenAds.showBanner(this,
             binding.bannerContainer as ViewGroup,
-            AdsConfig.SIMPLE_BANNER_ID,
+            AdsConfig.MAIN_BANNER_ID,
             BannerType.SIMPLE,
             AdsConfig.showBanner,
             AdsConfig.bannerShowMoreApp,
             AdsConfig.bannerOnlyShowMoreApp,
             AdCallback("ShowBanner"))
 
-        GoogleInterAds.load(this, AdsConfig.INTER_ID, AdsConfig.isInterAdsEnabled,true) { loaded ->
+//       Inter ad load
+        GoogleInterAds.load(this, AdsConfig.INTER_ID, AdsConfig.isInterAdsEnabled, true, AdsConfig.interMaxShow, AdsConfig.interGapBetweenInter, AdsConfig.interCountdownMs) { loaded ->
             Log.e(TAG, "Interstitial ready: $loaded")
         }
 
@@ -72,8 +76,22 @@ class MainActivity : BaseActivity() {
             }
         })
 
+//       App Open ad
+        setupAppOpenAds()
+
+        //   ask notification permission
         askNotificationPermission()
+
+        //   update check
         checkForUpdate()
+    }
+
+    // App Open ad: shown when the user returns to the app. Not on the splash or settings screens.
+    // Installed here (after Splash / Remote Config), so the current ad unit ID is used right away.
+    private fun setupAppOpenAds() {
+        AppOpenAds.callback = AdCallback("AppOpen")
+        AppOpenAds.install(application, AdsConfig.APP_OPEN_ID, AdsConfig.isAppOpenEnabled)
+        AppOpenAds.excludeActivity(SplashActivity::class.java, SettingActivity::class.java)
     }
 
     private fun checkForUpdate() {

@@ -36,6 +36,7 @@ internal class BannerAdLoader(
     private val container: ViewGroup,
     private val adUnitId: String,
     private val type: BannerType,
+    private val preloadKey: String,
     private val showMoreApp: Boolean,
     private val onlyShowMoreApp: Boolean,
     private val callback: NextGenAdCallback? = null,
@@ -43,6 +44,7 @@ internal class BannerAdLoader(
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var adView: AdView? = null
+    private var keepAd = false
     private var slot: FrameLayout? = null
     private var shimmer: NativeAdShimmerView? = null
     private var isReleased = false
@@ -98,22 +100,23 @@ internal class BannerAdLoader(
             if (ad != null) showPreloadedAd(view, ad) else if (!isReleased) requestGoogleAd(view, adSize)
         }
         preloadWaiter = waiter
-        if (!BannerAdPreloader.take(adUnitId, type, waiter)) {
+        if (!BannerAdPreloader.take(preloadKey, type, waiter)) {
             preloadWaiter = null
             requestGoogleAd(view, adSize)
         }
     }
 
     private fun showPreloadedAd(view: AdView, ad: BannerAd) {
+        keepAd = !NextGenAds.reloadPreloadAfterShow
         if (isReleased) {
-            ad.destroy()
+            if (!keepAd) ad.destroy()
             return
         }
         trackEvents(ad)
         view.registerBannerAd(ad, activity)
         onGoogleAdLoaded()
         // The ad came from a preload (the user preloaded first): load a fresh one for the next visit
-        NextGenAds.preloadBanner(activity.applicationContext, adUnitId, type)
+        if (NextGenAds.reloadPreloadAfterShow) NextGenAds.preloadBanner(activity.applicationContext, adUnitId, type, preloadKey = preloadKey)
     }
 
     private fun requestGoogleAd(view: AdView, adSize: AdSize) {
@@ -231,13 +234,13 @@ internal class BannerAdLoader(
         isReleased = true
         activity.lifecycle.removeObserver(this)
         mainHandler.removeCallbacksAndMessages(null)
-        preloadWaiter?.let { BannerAdPreloader.cancel(adUnitId, type, it) }
+        preloadWaiter?.let { BannerAdPreloader.cancel(preloadKey, type, it) }
         preloadWaiter = null
         shimmer?.animate()?.cancel()
         shimmer = null
         slot?.let { container.removeView(it) }
         slot = null
-        adView?.destroy()
+        if (keepAd) adView?.let { it.parent.let { p -> (p as? ViewGroup)?.removeView(it) } } else adView?.destroy()
         adView = null
         if (container.getTag(R.id.next_gen_ads_banner_loader) === this) {
             container.setTag(R.id.next_gen_ads_banner_loader, null)

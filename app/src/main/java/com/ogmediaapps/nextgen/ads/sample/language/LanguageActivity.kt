@@ -34,7 +34,7 @@ class LanguageActivity : BaseActivity() {
         setContentView(binding.root)
         applySystemBarInsets()
 
-        GoogleInterAds.load(this, AdsConfig.LANGUAGE_INTER_ID, AdsConfig.isInterAdsEnabled,false) { loaded ->
+        GoogleInterAds.load(this, AdsConfig.LANGUAGE_INTER_ID, AdsConfig.isInterAdsEnabled, false, AdsConfig.interMaxShow, AdsConfig.interGapBetweenInter, AdsConfig.interCountdownMs) { loaded ->
             Log.e("hp", "Interstitial ready: $loaded")
         }
 
@@ -57,12 +57,8 @@ class LanguageActivity : BaseActivity() {
 
             GoogleInterAds.show(
                 this@LanguageActivity,
-                AdsConfig.interMaxShow,
-                AdsConfig.interGapBetweenInter,
-                AdsConfig.interCountdownMs,
                 from = "language back",
                 showCallback = AdCallback("LanguageBackInter"),
-                adUnitId = AdsConfig.LANGUAGE_INTER_ID,
             ) {
                 if (isFirstRun) {
                     openNextAndFinish()

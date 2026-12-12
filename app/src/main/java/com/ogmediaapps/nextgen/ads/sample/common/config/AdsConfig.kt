@@ -8,6 +8,8 @@ import com.ogmediaapps.nextgen.ads.nativeads.NativeType
 object AdsConfig {
     var ADAPTIVE_BANNER_ID = "ca-app-pub-3940256099942544/9214589741"
     var SIMPLE_BANNER_ID = "ca-app-pub-3940256099942544/6300978111"
+    var MAIN_BANNER_ID = "ca-app-pub-3940256099942544/6300978111"
+    var BANNER_ID = "ca-app-pub-3940256099942544/6300978111"
     var INLINE_BANNER_ID = "/21775744923/example/adaptive-banner"
     var MEDIUM_RECTANGLE_BANNER_ID = "/21775744923/example/fixed-size-banner"
     var COLLAPSIBLE_BANNER_ID = "ca-app-pub-3940256099942544/2014213617"
@@ -42,6 +44,8 @@ object AdsConfig {
     var interGapBetweenInter = GoogleInterAds.DEFAULT_GAP_BETWEEN_INTER
     var interCountdownMs = GoogleInterAds.DEFAULT_COUNTDOWN_MS
     var isAppOpenEnabled = true
+    // Remote Config: true = preload again after a preloaded ad is shown; false = preloaded ad is used once only
+    var reloadPreloadAfterShow = false
     var updateCheckEnabled = true
     var updateMinVersionCode = 0
     var forceUpdate = false
@@ -69,6 +73,11 @@ object AdsConfig {
         NativeType.SMALL_130 -> SMALL_NATIVE_ID
         NativeType.SMALL_60 -> SMALL_NATIVE_ID_60
     }
+
+    // Unique preload keys: a preload made for one screen is used only by that screen, even if other
+    // screens share the same ad unit ID.
+    fun bannerPreloadKey(type: BannerType): String = "show_banner_${type.name.lowercase()}"
+    fun nativePreloadKey(type: NativeType): String = "show_native_${type.name.lowercase()}"
 
     fun isBigNativeLanguage(): Boolean = showBigNativeLanguage.trim().equals("yes", ignoreCase = true)
 

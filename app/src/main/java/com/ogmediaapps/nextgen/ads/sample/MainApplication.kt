@@ -7,14 +7,11 @@ import androidx.core.content.ContextCompat
 import com.ogmediaapps.eventbox.OGEventBoxLog
 import com.ogmediaapps.eventbox.model.OGEventBoxAvailability
 import com.ogmediaapps.nextgen.ads.NextGenAds
-import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
 import com.ogmediaapps.nextgen.ads.sample.common.AdCallback
 import com.ogmediaapps.nextgen.ads.sample.common.EventLogOverlay
-import com.ogmediaapps.nextgen.ads.sample.splash.SplashActivity
 import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
 import com.ogmediaapps.nextgen.ads.sample.common.config.AdsRemoteConfig
-import com.ogmediaapps.nextgen.ads.sample.settings.SettingActivity
 import com.ogmediaapps.nextgen.ads.sample.settings.ThemePreferences
 
 class MainApplication : Application() {
@@ -40,14 +37,6 @@ class MainApplication : Application() {
 
         // App-wide ad callbacks (every load and show, from any screen).
         GoogleInterAds.callback = AdCallback("Interstitial")
-        AppOpenAds.callback = AdCallback("AppOpen")
-
-        // App Open ad: shown when the user returns to the app. Not on the splash screen.
-        // Waits for Remote Config: AdsRemoteConfig calls updateAdUnitId() with the fetched ID,
-        // or with the default ID when the fetch fails, and only then the first ad loads.
-        AppOpenAds.install(this, AdsConfig.APP_OPEN_ID, AdsConfig.isAppOpenEnabled, waitForAdUnitId = true)
-        AppOpenAds.excludeActivity(SplashActivity::class.java, SettingActivity::class.java)
-
 
         // Event Box bubble style: read when the box is installed, so set before NextGenAds.initialize().
         OGEventBoxLog.setAvailability(OGEventBoxAvailability.DEBUG_ONLY)

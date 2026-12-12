@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
 import com.ogmediaapps.nextgen.ads.sample.common.AdCallback
@@ -35,11 +34,6 @@ class ShowBannerActivity : BaseActivity() {
 
         val type = bannerTypeFromIntent()
         setupHeader(binding.header, type.labelRes())
-        setupHeaderClear(binding.header) {
-            logScreenEvent("ClearClick")
-            NextGenAds.clearPreloadedBanner(AdsConfig.bannerAdUnitId(type), type)
-            Toast.makeText(this, R.string.toast_preload_cleared, Toast.LENGTH_SHORT).show()
-        }
 
         NextGenAds.showBanner(this,
             binding.bannerContainer as ViewGroup,
@@ -48,7 +42,8 @@ class ShowBannerActivity : BaseActivity() {
             AdsConfig.showBanner,
             AdsConfig.bannerShowMoreApp,
             AdsConfig.bannerOnlyShowMoreApp,
-            AdCallback("ShowBanner"))
+            AdCallback("ShowBanner"),
+            AdsConfig.bannerPreloadKey(type))
     }
 
     private fun bannerTypeFromIntent(): BannerType {

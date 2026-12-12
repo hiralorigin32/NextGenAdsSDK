@@ -59,6 +59,17 @@
                         android:layout_weight="1" />
 
                     <Button
+                        android:id="@+id/btnClearBigNative"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
+
+                    <Button
                         android:id="@+id/btnBigNative"
                         style="@style/Widget.NextGenAds.CardActionButton"
                         android:layout_width="0dp"
@@ -103,6 +114,17 @@
                         android:layout_weight="1" />
 
                     <Button
+                        android:id="@+id/btnClearSmallNative130"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
+
+                    <Button
                         android:id="@+id/btnSmallNative130"
                         style="@style/Widget.NextGenAds.CardActionButton"
                         android:layout_width="0dp"
@@ -144,6 +166,17 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/spacing_medium"
                         android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnClearSmallNative60"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
 
                     <Button
                         android:id="@+id/btnSmallNative60"

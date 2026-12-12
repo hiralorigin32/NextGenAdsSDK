@@ -28,18 +28,14 @@ class InterActivity : BaseActivity() {
 
         binding.btnShowInter.setOnClickListener {
             logScreenEvent("ShowAdClick")
-            GoogleInterAds.show(this, AdsConfig.interMaxShow, AdsConfig.interGapBetweenInter, AdsConfig.interCountdownMs, showCallback = AdCallback("InterButton"), adUnitId = AdsConfig.INTER_ID)
+            GoogleInterAds.show(this, showCallback = AdCallback("InterButton"))
         }
 
         onBackPressedDispatcher.addCallback(this) {
             logScreenEvent("Back")
             GoogleInterAds.show(
                 this@InterActivity,
-                AdsConfig.interMaxShow,
-                AdsConfig.interGapBetweenInter,
-                AdsConfig.interCountdownMs,
                 showCallback = AdCallback("InterBack"),
-                adUnitId = AdsConfig.INTER_ID,
             ) { finish() }
         }
     }

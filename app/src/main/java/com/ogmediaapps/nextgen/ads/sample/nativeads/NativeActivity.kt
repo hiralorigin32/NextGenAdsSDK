@@ -33,6 +33,11 @@ class NativeActivity : BaseActivity() {
 
         applySystemBarInsets()
         setupHeader(binding.header, R.string.btn_native_ads)
+        setupHeaderClear(binding.header) {
+            logScreenEvent("ClearClick")
+            NativeType.entries.forEach { NextGenAds.clearPreloadedNative(AdsConfig.nativeAdUnitId(it), AdsConfig.nativePreloadKey(it)) }
+            Toast.makeText(this, R.string.toast_preload_cleared, Toast.LENGTH_SHORT).show()
+        }
         setupClickListeners()
 
     }
@@ -45,6 +50,10 @@ class NativeActivity : BaseActivity() {
         preloadButtonFor(NativeType.BIG).preloadButton.setOnClickListener { preloadNative(NativeType.BIG) }
         preloadButtonFor(NativeType.SMALL_130).preloadButton.setOnClickListener { preloadNative(NativeType.SMALL_130) }
         preloadButtonFor(NativeType.SMALL_60).preloadButton.setOnClickListener { preloadNative(NativeType.SMALL_60) }
+
+        btnClearBigNative.setOnClickListener { clearNative(NativeType.BIG) }
+        btnClearSmallNative130.setOnClickListener { clearNative(NativeType.SMALL_130) }
+        btnClearSmallNative60.setOnClickListener { clearNative(NativeType.SMALL_60) }
     }
 
     private fun preloadButtonFor(type: NativeType): ViewPreloadButtonBinding = when (type) {
@@ -83,6 +92,7 @@ class NativeActivity : BaseActivity() {
                     finish(getString(R.string.toast_native_preload_disabled))
                 }
             },
+            AdsConfig.nativePreloadKey(type),
         )
     }
 
@@ -90,6 +100,12 @@ class NativeActivity : BaseActivity() {
         preloadProgress.isVisible = isPreloading
         preloadButton.isEnabled = !isPreloading
         preloadButton.text = if (isPreloading) "" else getString(R.string.btn_preload)
+    }
+
+    private fun clearNative(type: NativeType) {
+        logScreenEvent("Clear" + type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
+        NextGenAds.clearPreloadedNative(AdsConfig.nativeAdUnitId(type), AdsConfig.nativePreloadKey(type))
+        showToast(getString(R.string.toast_preload_cleared))
     }
 
     private fun showToast(message: String) {

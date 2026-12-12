@@ -80,9 +80,16 @@ object GoogleInterAds {
         adUnitId: String,
         isEnabled: Boolean,
         reloadOnDismiss: Boolean,
+        maxShow: Int = DEFAULT_MAX_SHOW,
+        gapBetweenInter: Int = DEFAULT_GAP_BETWEEN_INTER,
+        countdownMs: Long = DEFAULT_COUNTDOWN_MS,
         onResult: ((loaded: Boolean) -> Unit)? = null,
     ) {
         activity.runOnUiThread {
+            // Shared by every ad unit ID (the last load() call wins)
+            this.maxShow = maxShow
+            this.gapBetweenInter = gapBetweenInter
+            this.countdownMs = countdownMs
             val slot = slots.getOrPut(adUnitId) { Slot() }
             slot.isEnabled = isEnabled
             slot.reloadOnDismiss = reloadOnDismiss
@@ -137,33 +144,25 @@ object GoogleInterAds {
     }
 
     /**
-     * Shows the interstitial that was loaded for [adUnitId]; without it, the one loaded last.
-     * Max show, gap and cooldown are shared by every ad unit ID.
+     * Shows the interstitial of the ad unit ID passed to [load] last.
+     * Max show, gap and cooldown are set in [load] and shared by every ad unit ID.
      */
     @JvmStatic
     @JvmOverloads
     fun show(
         activity: Activity,
-        maxShow: Int = DEFAULT_MAX_SHOW,
-        gapBetweenInter: Int = DEFAULT_GAP_BETWEEN_INTER,
-        countdownMs: Long = DEFAULT_COUNTDOWN_MS,
         from: String = "",
         showCallback: NextGenAdCallback? = null,
-        adUnitId: String? = null,
         onDismissed: (() -> Unit)? = null,
     ) {
         activity.runOnUiThread {
-            this.maxShow = maxShow
-            this.gapBetweenInter = gapBetweenInter
-            this.countdownMs = countdownMs
-
             fun skip(reason: String) {
                 logDebug("Interstitial not shown ($reason), from=$from")
                 notify(showCallback) { onAdHidden() }
                 onDismissed?.invoke()
             }
 
-            val unitId = adUnitId ?: lastAdUnitId
+            val unitId = lastAdUnitId
             val slot = unitId?.let { slots[it] }
 
             if (isShowingAd) return@runOnUiThread logDebug("Interstitial already showing, from=$from")

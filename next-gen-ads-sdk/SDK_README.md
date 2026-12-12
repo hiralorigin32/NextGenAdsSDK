@@ -207,7 +207,7 @@ NextGenAds.preloadLaguageNative(bigAdUnitId, smallAdUnitId, showBig = true)
 
 ```kotlin
 // reloadOnDismiss (required): true loads the next ad when one closes, false does not
-GoogleInterAds.load(this, adUnitId, isEnabled = true, reloadOnDismiss = true) { loaded -> }
+GoogleInterAds.load(this, adUnitId, isEnabled = true, reloadOnDismiss = true, maxShow = 10, gapBetweenInter = 1, countdownMs = 3000L) { loaded -> }
 
 GoogleInterAds.show(this, from = "button")
 
@@ -215,11 +215,14 @@ GoogleInterAds.show(this, from = "button")
 GoogleInterAds.show(this, from = "back") { finish() }
 ```
 
-| `show()` option | Default | Meaning |
+| `load()` option | Default | Meaning |
 |-----------------|---------|---------|
 | `maxShow` | 10 | Maximum interstitials per app process |
 | `gapBetweenInter` | 1 | Show calls skipped between two ads |
 | `countdownMs` | 3000 | Cooldown after an ad is closed |
+
+| `show()` option | Default | Meaning |
+|-----------------|---------|---------|
 | `from` | `""` | Label used in logs |
 | `showCallback` | `null` | Callback for this call |
 

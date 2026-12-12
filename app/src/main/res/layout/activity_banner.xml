@@ -59,6 +59,17 @@
                         android:layout_weight="1" />
 
                     <Button
+                        android:id="@+id/btnClearSimpleBanner"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
+
+                    <Button
                         android:id="@+id/btnSimpleBanner"
                         style="@style/Widget.NextGenAds.CardActionButton"
                         android:layout_width="0dp"
@@ -100,6 +111,17 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/spacing_medium"
                         android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnClearAdaptiveBanner"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
 
                     <Button
                         android:id="@+id/btnAdaptiveBanner"
@@ -145,6 +167,17 @@
                         android:layout_weight="1" />
 
                     <Button
+                        android:id="@+id/btnClearInlineBanner"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
+
+                    <Button
                         android:id="@+id/btnInlineBanner"
                         style="@style/Widget.NextGenAds.CardActionButton"
                         android:layout_width="0dp"
@@ -188,6 +221,17 @@
                         android:layout_weight="1" />
 
                     <Button
+                        android:id="@+id/btnClearMediumRectangle"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
+
+                    <Button
                         android:id="@+id/btnMediumRectangle"
                         style="@style/Widget.NextGenAds.CardActionButton"
                         android:layout_width="0dp"
@@ -229,6 +273,17 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/spacing_medium"
                         android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnClearCollapsibleBanner"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
 
                     <Button
                         android:id="@+id/btnCollapsibleBanner"

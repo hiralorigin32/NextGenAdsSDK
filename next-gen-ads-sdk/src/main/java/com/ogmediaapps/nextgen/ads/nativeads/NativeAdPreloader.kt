@@ -29,13 +29,13 @@ internal object NativeAdPreloader {
     private val mainHandler = Handler(Looper.getMainLooper())
     private val entries = HashMap<String, Entry>()
 
-    fun preload(adUnitId: String, callback: NextGenAdCallback? = null) = mainHandler.post {
-        val entry = entries.getOrPut(adUnitId) { Entry() }
+    fun preload(adUnitId: String, key: String, callback: NextGenAdCallback? = null) = mainHandler.post {
+        val entry = entries.getOrPut(key) { Entry() }
         dropIfExpired(entry)
         if (entry.ad != null) callback?.onAdLoaded()
         if (entry.ad != null || entry.loading) return@post
         entry.loading = true
-        Log.e(TAG, "Preloading native ad ($adUnitId)")
+        Log.e(TAG, "Preloading native ad ($key)")
         val request = NativeAdRequest.Builder(adUnitId, listOf(NativeAd.NativeAdType.NATIVE)).build()
         NativeAdAnalytics.logRequested(PLACEMENT, adUnitId)
         callback?.onAdRequested()
@@ -46,7 +46,7 @@ internal object NativeAdPreloader {
                     NativeAdAnalytics.logLoaded(PLACEMENT, adUnitId)
                     mainHandler.post {
                         callback?.onAdLoaded()
-                        onLoaded(adUnitId, entry, nativeAd)
+                        onLoaded(key, entry, nativeAd)
                     }
                 }
 
@@ -62,42 +62,43 @@ internal object NativeAdPreloader {
         }
     }
 
-    fun take(adUnitId: String, onResult: (NativeAd?) -> Unit): Boolean {
-        val entry = entries[adUnitId] ?: return false
+    fun take(key: String, onResult: (NativeAd?) -> Unit): Boolean {
+        val entry = entries[key] ?: return false
         dropIfExpired(entry)
         entry.ad?.let { ad ->
-            entry.ad = null
-            Log.e(TAG, "Using preloaded native ad ($adUnitId)")
+            if (NextGenAds.reloadPreloadAfterShow) entry.ad = null
+            Log.e(TAG, "Using preloaded native ad ($key)")
             onResult(ad)
             return true
         }
         if (!entry.loading) return false
-        Log.e(TAG, "Waiting for the native preload ($adUnitId)")
+        Log.e(TAG, "Waiting for the native preload ($key)")
         entry.waiters.addLast(onResult)
         return true
     }
 
     /** Destroys the preloaded ad kept for [adUnitId], if any. A request still in flight is left alone. */
-    fun clear(adUnitId: String) = mainHandler.post {
-        val entry = entries[adUnitId] ?: return@post
+    fun clear(key: String) = mainHandler.post {
+        val entry = entries[key] ?: return@post
         entry.ad?.destroy()
         entry.ad = null
-        Log.e(TAG, "Cleared preloaded native ad ($adUnitId)")
+        Log.e(TAG, "Cleared preloaded native ad ($key)")
     }
 
-    fun cancel(adUnitId: String, onResult: (NativeAd?) -> Unit) {
-        entries[adUnitId]?.waiters?.remove(onResult)
+    fun cancel(key: String, onResult: (NativeAd?) -> Unit) {
+        entries[key]?.waiters?.remove(onResult)
     }
 
-    private fun onLoaded(adUnitId: String, entry: Entry, ad: NativeAd) {
+    private fun onLoaded(key: String, entry: Entry, ad: NativeAd) {
         entry.loading = false
         val waiter = entry.waiters.removeFirstOrNull()
         failRemainingWaiters(entry)
         if (waiter != null) {
-            Log.e(TAG, "Native preload loaded; ($adUnitId)")
+            Log.e(TAG, "Native preload loaded; ($key)")
+            if (!NextGenAds.reloadPreloadAfterShow) { entry.ad = ad; entry.loadedAtMs = SystemClock.elapsedRealtime() }
             waiter(ad)
         } else {
-            Log.e(TAG, "Native preload loaded ($adUnitId)")
+            Log.e(TAG, "Native preload loaded ($key)")
             entry.ad = ad
             entry.loadedAtMs = SystemClock.elapsedRealtime()
         }
