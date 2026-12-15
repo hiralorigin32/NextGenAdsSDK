@@ -21,16 +21,15 @@ import com.ogmediaapps.nextgen.ads.sample.language.NextGenLanguage
 import com.ogmediaapps.nextgen.ads.sample.main.MainActivity
 
 class SplashActivity : BaseActivity() {
-
     private lateinit var binding: ActivitySplashBinding
     private val viewModel: SplashViewModel by viewModels { SplashViewModel.Factory }
     private var updateDialog: Dialog? = null
-
     // The splash always shows the default (English) text, whatever language is picked or set on the device
     override val fixedLanguageCode: String get() = "en"
 
     private val progressTicker = object : Runnable {
         override fun run() {
+
             if (!viewModel.isTicking) return
             val elapsedMs = viewModel.currentElapsedMs()
             updateProgress(elapsedMs)
@@ -39,6 +38,7 @@ class SplashActivity : BaseActivity() {
             } else {
                 binding.progressSplash.postOnAnimation(this)
             }
+
         }
     }
 
@@ -46,7 +46,6 @@ class SplashActivity : BaseActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) hideNavigationBar()
     }
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,6 +63,7 @@ class SplashActivity : BaseActivity() {
             statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
         )
+
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -104,6 +104,7 @@ class SplashActivity : BaseActivity() {
         // Recreated (e.g. theme change) after the flow had already moved on, maybe with the splash
         // ad on screen: hand this new Activity to SplashAds instead of starting over.
         if (savedInstanceState != null && viewModel.hasNavigated) continueToNextScreen()
+
     }
 
     override fun onStart() {
@@ -157,10 +158,7 @@ class SplashActivity : BaseActivity() {
 
     private fun showForceUpdateIfNeeded() {
         if (isFinishing || isDestroyed || !viewModel.forceUpdate || updateDialog != null) return
-        updateDialog = SplashForceUpdateDialog.show(
-            this,
-            viewModel.appUpdateUrl,
-        )
+        updateDialog = SplashForceUpdateDialog.show(this, viewModel.appUpdateUrl)
     }
 
     private fun openNextScreen() {
@@ -184,7 +182,7 @@ class SplashActivity : BaseActivity() {
 
     private companion object {
         const val PROGRESS_MAX = 1000
-
         const val REMOTE_CONFIG_WAIT_MS = 2000L
     }
+
 }

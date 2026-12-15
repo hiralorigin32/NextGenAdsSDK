@@ -7,6 +7,7 @@ import androidx.core.content.ContextCompat
 import com.ogmediaapps.eventbox.OGEventBoxLog
 import com.ogmediaapps.eventbox.model.OGEventBoxAvailability
 import com.ogmediaapps.nextgen.ads.NextGenAds
+import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
 import com.ogmediaapps.nextgen.ads.sample.common.AdCallback
 import com.ogmediaapps.nextgen.ads.sample.common.EventLogOverlay
@@ -25,8 +26,11 @@ class MainApplication : Application() {
         // RemoteConfig initialize
         AdsRemoteConfig.init()
 
+        // AdMob App ID set from code (Google's public TEST App ID; replace with the real one before release).
+        NextGenAdsManager.initialize(this)
+
         // SDK initialize
-        NextGenAds.initialize(this, getString(R.string.admob_app_id), AdsConfig.moreAppsConfig()) { isSuccess ->
+        NextGenAds.initialize(this, AdsConfig.moreAppsConfig()) { isSuccess ->
             // Main thread. Ads requested before this are queued and load once it is done.
             if (isSuccess) {
                 Log.e(TAG, "Mobile Ads SDK initialized")

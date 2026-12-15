@@ -33,11 +33,7 @@ class NativeActivity : BaseActivity() {
 
         applySystemBarInsets()
         setupHeader(binding.header, R.string.btn_native_ads)
-        setupHeaderClear(binding.header) {
-            logScreenEvent("ClearClick")
-            NativeType.entries.forEach { NextGenAds.clearPreloadedNative(AdsConfig.nativeAdUnitId(it), AdsConfig.nativePreloadKey(it)) }
-            Toast.makeText(this, R.string.toast_preload_cleared, Toast.LENGTH_SHORT).show()
-        }
+
         setupClickListeners()
 
     }
@@ -60,6 +56,7 @@ class NativeActivity : BaseActivity() {
         NativeType.BIG -> binding.preloadBigNative
         NativeType.SMALL_130 -> binding.preloadSmallNative130
         NativeType.SMALL_60 -> binding.preloadSmallNative60
+        NativeType.FULL_SCREEN -> error("Full screen native has no preload button")
     }
 
     // Preloads a single native type with its own ad unit ID; the SDK keeps one preloaded ad per ad unit ID.
@@ -92,7 +89,7 @@ class NativeActivity : BaseActivity() {
                     finish(getString(R.string.toast_native_preload_disabled))
                 }
             },
-            AdsConfig.nativePreloadKey(type),
+            "NativeAct_native",
         )
     }
 
@@ -104,7 +101,7 @@ class NativeActivity : BaseActivity() {
 
     private fun clearNative(type: NativeType) {
         logScreenEvent("Clear" + type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
-        NextGenAds.clearPreloadedNative(AdsConfig.nativeAdUnitId(type), AdsConfig.nativePreloadKey(type))
+        NextGenAds.clearPreloadedNative(AdsConfig.nativeAdUnitId(type), "NativeAct_native")
         showToast(getString(R.string.toast_preload_cleared))
     }
 

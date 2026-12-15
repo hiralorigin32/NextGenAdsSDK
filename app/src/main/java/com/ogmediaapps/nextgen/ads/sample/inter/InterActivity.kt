@@ -28,7 +28,7 @@ class InterActivity : BaseActivity() {
 
         binding.btnShowInter.setOnClickListener {
             logScreenEvent("ShowAdClick")
-            GoogleInterAds.show(this, showCallback = AdCallback("InterButton"))
+            GoogleInterAds.show(this, showCallback = AdCallback("InterButton"), preloadKey = "InterAct_inter")
         }
 
         onBackPressedDispatcher.addCallback(this) {
@@ -36,6 +36,7 @@ class InterActivity : BaseActivity() {
             GoogleInterAds.show(
                 this@InterActivity,
                 showCallback = AdCallback("InterBack"),
+                preloadKey = "InterAct_inter",
             ) { finish() }
         }
     }

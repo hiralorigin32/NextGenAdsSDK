@@ -8,6 +8,12 @@
     <string name="btn_native_ads">Native Ads</string>
     <string name="btn_banner_ads">Banner Ads</string>
     <string name="btn_interstitial_ads">Interstitial Ads</string>
+    <string name="btn_full_screen_native">Full Screen Native Ad</string>
+    <string name="btn_close_ad">Close</string>
+    <string name="dialog_link_title">Open link</string>
+    <string name="dialog_link_message">Do you want to open google.com in your browser?</string>
+    <string name="dialog_link_open">Open</string>
+    <string name="dialog_link_cancel">Cancel</string>
     <string name="btn_event">Event</string>
     <string name="btn_box">Box</string>
     <string name="msg_button_clicked">%1$s clicked</string>

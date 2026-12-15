@@ -1,25 +1,52 @@
-# NextGen Ads SDK: Developer Guide
+<div align="center">
 
-Package: `com.ogmediaapps.nextgen.ads`. This guide covers setup, every ad request method, and how to load, show and preload each ad type. For a short overview, see `SDK_README.md`.
+# 📢 NextGen Ads SDK: Developer Guide
 
-## Contents
+### Setup, every ad request method, and how to load, show and preload each ad type
 
-1. [How the SDK works](#1-how-the-sdk-works)
-2. [Setup](#2-setup)
-3. [Initialisation in the Application class](#3-initialisation-in-the-application-class)
-4. [Callbacks](#4-callbacks)
-5. [Banner ads](#5-banner-ads)
-6. [Native ads](#6-native-ads)
-7. [Preloading banner and native ads](#7-preloading-banner-and-native-ads)
-8. [Interstitial ads](#8-interstitial-ads)
-9. [Splash ads](#9-splash-ads)
-10. [App Open ads](#10-app-open-ads)
-11. [Method reference](#11-method-reference)
-12. [Common mistakes](#12-common-mistakes)
+<table>
+  <tr>
+    <th>📦 SDK</th>
+    <th>🤖 Platform</th>
+    <th>🧑‍💻 Language</th>
+    <th>🔒 Distribution</th>
+  </tr>
+  <tr>
+    <td align="center"><code>1.0.0-alpha-07</code></td>
+    <td align="center"><b>Android 8.0+</b> (API 26)</td>
+    <td align="center"><b>Kotlin</b></td>
+    <td align="center"><b>Internal</b></td>
+  </tr>
+</table>
+
+**🎯 Banner &nbsp;·&nbsp; 🎞 Interstitial &nbsp;·&nbsp; 🧩 Native &nbsp;·&nbsp; 🚪 App Open &nbsp;·&nbsp; 🌅 Splash &nbsp;·&nbsp; ⚡ Preload**
+
+Package: `com.ogmediaapps.nextgen.ads`. For a short overview, see `SDK_README.md`.
+
+</div>
 
 ---
 
-## 1. How the SDK works
+## 📑 Contents
+
+1. 🔄 [How the SDK works](#-1-how-the-sdk-works)
+2. ⚙️ [Setup](#️-2-setup)
+3. 🚀 [Initialisation in the Application class](#-3-initialisation-in-the-application-class)
+4. 📞 [Callbacks](#-4-callbacks)
+5. 🎯 [Banner ads](#-5-banner-ads)
+6. 🧩 [Native ads](#-6-native-ads)
+7. ⚡ [Preloading banner and native ads](#-7-preloading-banner-and-native-ads)
+8. 🎞 [Interstitial ads](#-8-interstitial-ads)
+9. 🌅 [Splash ads](#-9-splash-ads)
+10. 🚪 [App Open ads](#-10-app-open-ads)
+11. 🛡 [GDPR consent](#-11-gdpr-consent)
+12. 🔔 [In-app update](#-12-in-app-update)
+13. 📚 [Method reference](#-13-method-reference)
+14. 🛠 [Common mistakes](#-14-common-mistakes)
+
+---
+
+## 🔄 1. How the SDK works
 
 | Ad type | Entry point | Load and show |
 |---------|-------------|---------------|
@@ -39,7 +66,23 @@ Rules that apply to every ad call:
 
 ---
 
-## 2. Setup
+## ⚙️ 2. Setup
+
+The SDK is a JitPack dependency. The sample app uses a version catalog.
+
+`gradle/libs.versions.toml`
+
+```toml
+[versions]
+googleServices = "4.6.0"
+nextgenAds = "1.0.0-alpha-07"
+
+[libraries]
+nextgen-ads = { module = "com.github.hiralorigin32:NextGenAdsSDK", version.ref = "nextgenAds" }
+
+[plugins]
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+```
 
 `settings.gradle.kts`
 
@@ -48,20 +91,27 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven("https://jitpack.io")
+        maven { url = uri("https://jitpack.io") }
     }
 }
-include(":next-gen-ads-sdk")
+```
+
+Root `build.gradle.kts`
+
+```kotlin
+plugins {
+    alias(libs.plugins.google.services) apply false
+}
 ```
 
 `app/build.gradle.kts`
 
 ```kotlin
 plugins {
-    id("com.google.gms.google-services")
+    alias(libs.plugins.google.services)
 }
 dependencies {
-    implementation(project(":next-gen-ads-sdk"))
+    implementation(libs.nextgen.ads)
 }
 ```
 
@@ -75,15 +125,18 @@ dependencies {
 </application>
 ```
 
-Requirements: Android API 26+, `google-services.json` in the app module. The SDK manifest already declares `INTERNET` and `ACCESS_NETWORK_STATE`.
+Requirements: Android API 26+ (`minSdk = 26`), `google-services.json` in the app module. The sample app uses Kotlin 2.4, because the SDK is built with Kotlin 2.4 metadata. If your build uses an older Kotlin compiler, add `org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.0` to the root `buildscript` classpath. The SDK manifest already declares `INTERNET` and `ACCESS_NETWORK_STATE`.
 
 ---
 
-## 3. Initialisation in the Application class
+## 🚀 3. Initialisation in the Application class
 
 Call `NextGenAds.initialize()` once, in `Application.onCreate()`. Do this before any other SDK call.
 
 ```kotlin
+import com.ogmediaapps.nextgen.ads.NextGenAds
+import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
+
 class MainApplication : Application() {
 
     override fun onCreate() {
@@ -99,20 +152,17 @@ class MainApplication : Application() {
                 cacheExpiryHours = 24,
             ),
         ) { isSuccess ->
-            // Main thread
+            // Main thread. Ads requested before this are queued and load once it is done.
             Log.d("Ads", "Mobile Ads initialised: $isSuccess")
         }
 
-        // 2. App-wide callbacks (optional)
+        // 2. App-wide callback (optional): every interstitial load and show, from any screen
         GoogleInterAds.callback = MyAdCallback("Interstitial")
-        AppOpenAds.callback = MyAdCallback("AppOpen")
-
-        // 3. App Open ads (optional)
-        AppOpenAds.install(this, APP_OPEN_ID, isEnabled = true)
-        AppOpenAds.excludeActivity(SplashActivity::class.java)
     }
 }
 ```
+
+App Open ads are not installed here in the sample app. `MainActivity` installs them after the splash screen and Remote Config, so the current ad unit ID is used at once. See [App Open ads](#-10-app-open-ads). You can also call `AppOpenAds.install()` in `Application.onCreate()`.
 
 ### `NextGenAds.initialize(context, appId, moreAppsConfig, listener)`
 
@@ -131,7 +181,7 @@ Notes:
 
 ---
 
-## 4. Callbacks
+## 📞 4. Callbacks
 
 All ad calls accept a `NextGenAdCallback`. Every method has an empty default, so override only what you need.
 
@@ -166,7 +216,7 @@ Interstitial and App Open also have an app-wide `callback` property (`GoogleInte
 
 ---
 
-## 5. Banner ads
+## 🎯 5. Banner ads
 
 ### `NextGenAds.showBanner(...)`
 
@@ -208,7 +258,7 @@ If a banner was preloaded for the same ad unit ID and `BannerType`, `showBanner`
 
 ---
 
-## 6. Native ads
+## 🧩 6. Native ads
 
 ### `NextGenAds.showNative(...)`
 
@@ -258,7 +308,7 @@ A native preload is keyed by ad unit ID only, so any `NativeType` and `style` ca
 
 ---
 
-## 7. Preloading banner and native ads
+## ⚡ 7. Preloading banner and native ads
 
 Preloading loads an ad before its screen opens, so it appears at once. You do not change the `show` call: `showBanner` and `showNative` pick up the preloaded ad automatically.
 
@@ -300,7 +350,13 @@ The banner size depends on the type, so a preload only serves the same ad unit I
 A shortcut for a language screen. It preloads the big or the small unit, depending on `showBig`. The method name is spelled `preloadLaguageNative` in the SDK.
 
 ```kotlin
-NextGenAds.preloadLaguageNative(BIG_NATIVE_ID, SMALL_NATIVE_ID, showBig = true)
+NextGenAds.preloadLaguageNative(
+    bigAdUnitId = BIG_NATIVE_ID,
+    smallAdUnitId = SMALL_NATIVE_ID,
+    showBig = true,
+    isEnabled = true,
+    callback = MyAdCallback("LanguageNativePreload"),
+)
 ```
 
 ### `NextGenAds.clearPreloadedNative(adUnitId)` and `clearPreloadedBanner(adUnitId, type)`
@@ -328,7 +384,7 @@ A preload request that is still loading is not cancelled. When it finishes, its 
 
 ---
 
-## 8. Interstitial ads
+## 🎞 8. Interstitial ads
 
 Interstitial is a two step flow: `load()` first, `show()` later.
 
@@ -336,11 +392,11 @@ Interstitial is a two step flow: `load()` first, `show()` later.
 
 ```kotlin
 GoogleInterAds.load(
-    activity = this,
-    adUnitId = INTER_ID,
+    this,
+    INTER_ID,
     isEnabled = true,
     reloadOnDismiss = true,
-    maxShow = 10,
+    maxShow = 10,            // limits for every show() of this ad unit
     gapBetweenInter = 1,
     countdownMs = 3000L,
 ) { loaded ->
@@ -354,9 +410,9 @@ GoogleInterAds.load(
 | `adUnitId` | `String` | Interstitial ad unit ID. Each ID has its own ad and loading state |
 | `isEnabled` | `Boolean` | `false` skips loading and shows nothing for this ID |
 | `reloadOnDismiss` | `Boolean` | `true` loads the next ad after one closes or fails to show. `false` means you call `load()` again |
-| `maxShow` | `Int` (10) | Maximum interstitials per app process |
-| `gapBetweenInter` | `Int` (1) | Number of `show` calls skipped between two ads |
-| `countdownMs` | `Long` (3000) | Cooldown after an ad is closed. `0` turns it off |
+| `maxShow` | `Int` | Maximum interstitials per app process. Default 10 |
+| `gapBetweenInter` | `Int` | Number of `show` calls skipped between two ads. Default 1 |
+| `countdownMs` | `Long` | Cooldown after an ad is closed. Default 3000. `0` turns it off |
 | `onResult` | `((Boolean) -> Unit)?` | `true` if an ad is ready, `false` otherwise |
 
 `load()` does nothing and reports through `onResult` when the ad is disabled, offline, `maxShow` is reached, a load is already running, or an ad is already loaded.
@@ -370,14 +426,16 @@ GoogleInterAds.show(this, from = "button")
 // Continue after the ad closes. Runs at once if no ad is shown
 GoogleInterAds.show(this, from = "back") { finish() }
 
-// Full control
+// With a callback
 GoogleInterAds.show(
-    activity = this,
+    this,
     from = "level_end",
     showCallback = MyAdCallback("Inter"),
     onDismissed = { openNextScreen() },
 )
 ```
+
+`show()` has no `adUnitId` parameter. It shows the ad that `load()` prepared. The limits (`maxShow`, `gapBetweenInter`, `countdownMs`) are also set in `load()`. The sample app passes them there from Remote Config (`AdsConfig.interMaxShow` and so on), and calls `show()` without them.
 
 | Parameter | Default | Meaning |
 |-----------|---------|---------|
@@ -385,9 +443,9 @@ GoogleInterAds.show(
 | `showCallback` | `null` | Events for this call, in addition to `GoogleInterAds.callback` |
 | `onDismissed` | `null` | Runs when the ad closes, fails to show, or is skipped |
 
-`show()` shows the ad of the ad unit ID passed to `load()` last. It only shows an ad that is ready and never starts a load. It is skipped (and `onAdHidden` and `onDismissed` are called) when:
+`show()` only shows an ad that is ready. It never starts a load. It is skipped (and `onAdHidden` and `onDismissed` are called) when:
 
-- `load()` was never called, or the ID is disabled
+- `load()` was never called, or it was called with `isEnabled = false`
 - the device is offline
 - `maxShow` is reached
 - a cooldown is running, or the gap between ads has not passed
@@ -397,7 +455,7 @@ Helpers: `isLoaded(adUnitId)`, `isLoading(adUnitId)`, `isShowingAd`, `shownCount
 
 ---
 
-## 9. Splash ads
+## 🌅 9. Splash ads
 
 Start loading as soon as the splash screen opens. Show when your splash work (Remote Config, consent) is finished.
 
@@ -405,9 +463,9 @@ Start loading as soon as the splash screen opens. Show when your splash work (Re
 
 ```kotlin
 SplashAds.load(
-    type = SplashAdType.INTER_THEN_OPEN,
-    interAdUnitId = INTER_ID,
-    openAdUnitId = APP_OPEN_ID,
+    type = SplashAdType.from(remoteConfigSplashType),   // or SplashAdType.INTER_THEN_OPEN
+    interAdUnitId = SPLASH_INTER_ID,
+    openAdUnitId = SPLASH_APP_OPEN_ID,
     callback = MyAdCallback("Splash"),
 )
 ```
@@ -434,15 +492,22 @@ SplashAds.show(this) {
 
 ---
 
-## 10. App Open ads
+## 🚪 10. App Open ads
 
 App Open ads are shown when the user returns to the app. After `install()` there is nothing else to call.
 
 ### `AppOpenAds.install(application, adUnitId, isEnabled, waitForAdUnitId)`
 
+The sample app installs it in `MainActivity`, after the splash screen:
+
 ```kotlin
-AppOpenAds.install(application, APP_OPEN_ID, isEnabled = true)
-AppOpenAds.excludeActivity(SplashActivity::class.java)
+import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
+
+private fun setupAppOpenAds() {
+    AppOpenAds.callback = MyAdCallback("AppOpen")                       // app-wide events
+    AppOpenAds.install(application, APP_OPEN_ID, isEnabled = true)
+    AppOpenAds.excludeActivity(SplashActivity::class.java, SettingActivity::class.java)  // one or more
+}
 ```
 
 If the ad unit ID comes from Remote Config, wait for it so no request uses a wrong ID:
@@ -465,8 +530,8 @@ AppOpenAds.updateAdUnitId(fetchedIdOrDefault)
 
 ```kotlin
 // Dialog that must not be covered by an App Open ad
-AppOpenAds.suppress()
 dialog.setOnDismissListener { AppOpenAds.unsuppress() }
+AppOpenAds.suppress()
 dialog.show()
 
 // The app sends the user to another app (share, email, browser)
@@ -478,7 +543,51 @@ App Open is not shown when: the activity is excluded, it is suppressed, there is
 
 ---
 
-## 11. Method reference
+## 🛡 11. GDPR consent
+
+Request the consent info early (the sample app does it on the splash screen), then show the form on the next screen if one is ready.
+
+```kotlin
+// Splash: request consent info
+GDPRConsentManager.init(this).apply {
+    setTestDeviceIds(TEST_DEVICE_IDS)                     // optional, for debug
+    resetConsentOnRequest = BuildConfig.DEBUG             // optional, asks again on every launch
+}.requestGDPRDialog(this)
+
+// Next screen: show the form if one is ready
+GDPRConsentManager.init(this).showConsentForm(this)
+```
+
+Import: `com.ogmediaapps.nextgen.ads.gdpr.GDPRConsentManager`. Only turn on `resetConsentOnRequest` for debug builds.
+
+---
+
+## 🔔 12. In-app update
+
+```kotlin
+// MainActivity: check for an update
+InAppUpdateChecker.check(
+    this,
+    InAppUpdateChecker.InAppUpdateCheck(enabled = true, minVersionCode = 0),
+    onDone = { forcedDeclined -> /* true if a forced update was declined */ },
+)
+
+// Splash: blocking dialog when the update is forced
+val dialog = SplashForceUpdateDialog.show(this, storeUrl)
+dialog?.dismiss()   // in onDestroy
+```
+
+| Item | Meaning |
+|------|---------|
+| `enabled` | `false` skips the check |
+| `minVersionCode` | Below this version code the update is forced |
+| `onDone(forcedDeclined)` | Called when the check ends |
+
+Imports: `com.ogmediaapps.nextgen.ads.splash.InAppUpdateChecker`, `com.ogmediaapps.nextgen.ads.splash.SplashForceUpdateDialog`.
+
+---
+
+## 📚 13. Method reference
 
 | Call | Purpose |
 |------|---------|
@@ -495,10 +604,13 @@ App Open is not shown when: the activity is excluded, it is suppressed, there is
 | `GoogleInterAds.load(...)` / `show(...)` | Interstitial load and show |
 | `SplashAds.load(...)` / `show(...)` | Splash ad load and show |
 | `AppOpenAds.install(...)` | Turn on App Open ads |
+| `GDPRConsentManager.init(context).requestGDPRDialog(activity)` / `showConsentForm(activity)` | Request consent info, then show the form |
+| `InAppUpdateChecker.check(activity, InAppUpdateCheck, onDone)` | Check for an app update |
+| `SplashForceUpdateDialog.show(activity, storeUrl)` | Blocking force update dialog |
 
 ---
 
-## 12. Common mistakes
+## 🛠 14. Common mistakes
 
 | Problem | Cause and fix |
 |---------|---------------|

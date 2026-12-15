@@ -19,6 +19,7 @@ object AdsConfig {
     var LANGUAGE_BIG_NATIVE_ID = "ca-app-pub-3940256099942544/1044960115"
     var LANGUAGE_SMALL_NATIVE_ID = "ca-app-pub-3940256099942544/2247696110"
     var EXIT_NATIVE_ID = "ca-app-pub-3940256099942544/2247696110"
+    var FULL_SCREEN_NATIVE_ID = "ca-app-pub-3940256099942544/1044960115"
     var INTER_ID = "ca-app-pub-3940256099942544/1033173712"
     var LANGUAGE_INTER_ID = "/21775744923/example/interstitial"
     var APP_OPEN_ID = "ca-app-pub-3940256099942544/9257395921"
@@ -38,6 +39,9 @@ object AdsConfig {
     var showNative = true
     var showLanguageNative = true
     var showExitNative = true
+    var showFullScreenNative = true
+    // Seconds after the full screen native ad appears before its close button is shown
+    var fullScreenNativeCloseDelaySec = 5
     var isInterAdsEnabled = true
     var showSplashAd = true
     var interMaxShow = GoogleInterAds.DEFAULT_MAX_SHOW
@@ -72,12 +76,8 @@ object AdsConfig {
         NativeType.BIG -> NATIVE_ID
         NativeType.SMALL_130 -> SMALL_NATIVE_ID
         NativeType.SMALL_60 -> SMALL_NATIVE_ID_60
+        NativeType.FULL_SCREEN -> FULL_SCREEN_NATIVE_ID
     }
-
-    // Unique preload keys: a preload made for one screen is used only by that screen, even if other
-    // screens share the same ad unit ID.
-    fun bannerPreloadKey(type: BannerType): String = "show_banner_${type.name.lowercase()}"
-    fun nativePreloadKey(type: NativeType): String = "show_native_${type.name.lowercase()}"
 
     fun isBigNativeLanguage(): Boolean = showBigNativeLanguage.trim().equals("yes", ignoreCase = true)
 

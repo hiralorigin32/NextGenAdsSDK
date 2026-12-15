@@ -29,11 +29,7 @@ class BannerActivity : BaseActivity() {
 
         applySystemBarInsets()
         setupHeader(binding.header, R.string.btn_banner_ads)
-        setupHeaderClear(binding.header) {
-            logScreenEvent("ClearClick")
-            BannerType.entries.forEach { NextGenAds.clearPreloadedBanner(AdsConfig.bannerAdUnitId(it), it, AdsConfig.bannerPreloadKey(it)) }
-            Toast.makeText(this, R.string.toast_preload_cleared, Toast.LENGTH_SHORT).show()
-        }
+
         setupClickListeners()
 
         NextGenAds.showBanner(this,
@@ -43,10 +39,29 @@ class BannerActivity : BaseActivity() {
             AdsConfig.showBanner,
             AdsConfig.bannerShowMoreApp,
             AdsConfig.bannerOnlyShowMoreApp,
-            AdCallback("ShowBanner"))
+//            AdCallback("ShowBanner")
+            object : AdCallback("BannerPreload") {
+                override fun onAdLoaded() {
+                    super.onAdLoaded()
+                    Toast.makeText(this@BannerActivity, "banner ads loaded", Toast.LENGTH_SHORT).show()
 
+                }
+
+                override fun onAdFailedToLoad(code: String, message: String) {
+                    super.onAdFailedToLoad(code, message)
+                    Toast.makeText(this@BannerActivity, "banner ads failed to load", Toast.LENGTH_SHORT).show()
+                }
+
+                override fun onAdShowed() {
+                    super.onAdShowed()
+                    Toast.makeText(this@BannerActivity, "banner ads showed", Toast.LENGTH_SHORT).show()
+                }
+
+            }
+        )
 
         logScreenEvent("Create")
+
         onBackPressedDispatcher.addCallback(this) {
             logScreenEvent("Back")
             finish()
@@ -54,6 +69,7 @@ class BannerActivity : BaseActivity() {
     }
 
     private fun setupClickListeners() = with(binding) {
+
         btnSimpleBanner.setOnClickListener { openBanner(BannerType.SIMPLE) }
         btnAdaptiveBanner.setOnClickListener { openBanner(BannerType.ADAPTIVE) }
         btnInlineBanner.setOnClickListener { openBanner(BannerType.INLINE) }
@@ -71,6 +87,7 @@ class BannerActivity : BaseActivity() {
         btnClearInlineBanner.setOnClickListener { clearBanner(BannerType.INLINE) }
         btnClearMediumRectangle.setOnClickListener { clearBanner(BannerType.MEDIUM_RECTANGLE) }
         btnClearCollapsibleBanner.setOnClickListener { clearBanner(BannerType.COLLAPSIBLE) }
+
     }
 
     private fun preloadButtonFor(type: BannerType): ViewPreloadButtonBinding = when (type) {
@@ -113,7 +130,7 @@ class BannerActivity : BaseActivity() {
                     finish(getString(R.string.toast_banner_preload_disabled))
                 }
             },
-            AdsConfig.bannerPreloadKey(type),
+            "BannerAct_banner",
         )
     }
 
@@ -125,7 +142,7 @@ class BannerActivity : BaseActivity() {
 
     private fun clearBanner(type: BannerType) {
         logScreenEvent("Clear" + type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
-        NextGenAds.clearPreloadedBanner(AdsConfig.bannerAdUnitId(type), type, AdsConfig.bannerPreloadKey(type))
+        NextGenAds.clearPreloadedBanner(AdsConfig.bannerAdUnitId(type), type, "BannerAct_banner")
         showToast(getString(R.string.toast_preload_cleared))
     }
 

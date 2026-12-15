@@ -34,7 +34,7 @@ class LanguageActivity : BaseActivity() {
         setContentView(binding.root)
         applySystemBarInsets()
 
-        GoogleInterAds.load(this, AdsConfig.LANGUAGE_INTER_ID, AdsConfig.isInterAdsEnabled, false, AdsConfig.interMaxShow, AdsConfig.interGapBetweenInter, AdsConfig.interCountdownMs) { loaded ->
+        GoogleInterAds.load(this, AdsConfig.LANGUAGE_INTER_ID, AdsConfig.isInterAdsEnabled, false, AdsConfig.interMaxShow, AdsConfig.interGapBetweenInter, AdsConfig.interCountdownMs, "LanguageAct_inter") { loaded ->
             Log.e("hp", "Interstitial ready: $loaded")
         }
 
@@ -42,6 +42,7 @@ class LanguageActivity : BaseActivity() {
             viewModel.select(it.code)
             logScreenEvent("ItemClick", Bundle().apply { putString("language", it.code) })
         }
+
         binding.languageList.layoutManager = LinearLayoutManager(this)
         binding.languageList.adapter = adapter
 
@@ -59,6 +60,7 @@ class LanguageActivity : BaseActivity() {
                 this@LanguageActivity,
                 from = "language back",
                 showCallback = AdCallback("LanguageBackInter"),
+                preloadKey = "LanguageAct_inter", // The same key that is used for load must be used in show.
             ) {
                 if (isFirstRun) {
                     openNextAndFinish()

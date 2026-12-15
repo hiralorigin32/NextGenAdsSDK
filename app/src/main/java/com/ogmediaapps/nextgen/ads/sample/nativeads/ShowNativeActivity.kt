@@ -76,7 +76,7 @@ class ShowNativeActivity : BaseActivity() {
             AdsConfig.nativeOnlyShowMoreApp,
             AdCallback("ShowNative"),
             style,
-            AdsConfig.nativePreloadKey(type),
+            "NativeAct_native", // The same key that is used for preload must be used in show.
         )
     }
 
@@ -90,6 +90,7 @@ class ShowNativeActivity : BaseActivity() {
         NativeType.BIG -> R.string.btn_big_native
         NativeType.SMALL_130 -> R.string.btn_small_native_130
         NativeType.SMALL_60 -> R.string.btn_small_native_60
+        NativeType.FULL_SCREEN -> R.string.btn_full_screen_native
     }
 
     private fun applySystemBarInsets() {

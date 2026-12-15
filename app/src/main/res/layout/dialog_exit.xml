@@ -23,7 +23,7 @@
         android:paddingHorizontal="20dp"
         android:text="@string/exit_dialog_title"
         android:textColor="?attr/colorOnSurface"
-        android:textSize="20dp"
+        android:textSize="20sp"
         android:fontFamily="@font/poppins_medium"/>
 
     <TextView
@@ -34,7 +34,7 @@
         android:layout_marginBottom="16dp"
         android:paddingHorizontal="20dp"
         android:text="@string/exit_dialog_message"
-        android:textSize="14dp"
+        android:textSize="14sp"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:fontFamily="@font/poppins_regular" />
 
@@ -69,10 +69,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins_medium"
-                android:layout_marginTop="1dp"
                 android:text="@string/exit_dialog_btn_cancel"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp" />
+
         </LinearLayout>
 
         <LinearLayout
@@ -90,11 +90,11 @@
                 android:includeFontPadding="false"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
                 android:fontFamily="@font/poppins_medium"
                 android:text="@string/exit_dialog_btn_exit"
                 android:textColor="?attr/colorOnPrimary"
                 android:textSize="14sp" />
+
         </LinearLayout>
     </LinearLayout>
 

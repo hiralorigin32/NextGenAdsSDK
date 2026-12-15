@@ -8,7 +8,6 @@ import android.util.Log
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
-import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.ogmediaapps.nextgen.ads.banner.BannerAdLoader
 import com.ogmediaapps.nextgen.ads.banner.BannerAdPreloader
 import com.ogmediaapps.nextgen.ads.banner.BannerType
@@ -21,6 +20,7 @@ import com.ogmediaapps.nextgen.ads.nativeads.NativeStyle
 import com.ogmediaapps.nextgen.ads.nativeads.NativeType
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import kotlinx.coroutines.runBlocking
 
 
 object NextGenAds {
@@ -38,6 +38,13 @@ object NextGenAds {
     private var appContext: Context? = null
 
     internal fun isOnline(): Boolean = appContext?.let(NetworkState::isOnline) ?: true
+
+    /** False while the Mobile Ads SDK is not initialized; starts the initialization so a later ad request can load. */
+    internal fun ensureSdkInitialized(): Boolean {
+        if (NextGenAdsManager.isInitialized()) return true
+        appContext?.let(NextGenAdsManager::initialize)
+        return false
+    }
 
     @Volatile
     @JvmStatic
@@ -70,7 +77,6 @@ object NextGenAds {
     @JvmOverloads
     fun initialize(
         context: Context,
-        appId: String,
         moreAppsConfig: MoreAppsConfig? = null,
         listener: NextGenAdsInitListener? = null,
     ) {
@@ -86,13 +92,9 @@ object NextGenAds {
             return
         }
 
+        // Holds the worker thread, so ads requested in the meantime load once the SDK is ready
         adsExecutor.execute {
-            val isSuccess = try {
-                MobileAds.initialize(context, InitializationConfig.Builder(appId).build())
-                true
-            } catch (e: Exception) {
-                false
-            }
+            val isSuccess = runBlocking { NextGenAdsManager.awaitReady() }
             if (listener != null) notifyInitialized(listener, isSuccess)
         }
     }
@@ -119,6 +121,14 @@ object NextGenAds {
             callback?.onAdHidden()
             return
         }
+
+        if (!NextGenAdsManager.isInitialized()){
+            NextGenAdsManager.initialize(activity)
+            BannerAdLoader.hide(container)
+            callback?.onAdHidden()
+            return
+        }
+
         if (!isInitializeCalled) {
             Log.e(TAG, "NextGenAds.initialize() must be called before showBanner()")
             BannerAdLoader.hide(container)
@@ -146,6 +156,11 @@ object NextGenAds {
     ) {
         if (!isEnabled) {
             Log.e(TAG, "Banner preload disabled ($adUnitId)")
+            callback?.onAdHidden()
+            return
+        }
+        if (!NextGenAdsManager.isInitialized()) {
+            NextGenAdsManager.initialize(context)
             callback?.onAdHidden()
             return
         }
@@ -179,6 +194,10 @@ object NextGenAds {
     fun preloadNative(adUnitId: String, isEnabled: Boolean = true, callback: NextGenAdCallback? = null, preloadKey: String? = null) {
         if (!isEnabled) {
             Log.e(TAG, "Native preload disabled ($adUnitId)")
+            callback?.onAdHidden()
+            return
+        }
+        if (!ensureSdkInitialized()) {
             callback?.onAdHidden()
             return
         }
@@ -218,12 +237,22 @@ object NextGenAds {
         style: NativeStyle = NativeStyle.STYLE_1,
         preloadKey: String? = null,
     ) {
+
+
         if (!isEnabled) {
             Log.e(TAG, "Native disabled; not loading $type $adUnitId")
             NativeAdLoader.hide(container)
             callback?.onAdHidden()
             return
         }
+
+        if (!NextGenAdsManager.isInitialized()){
+            NextGenAdsManager.initialize(activity)
+            NativeAdLoader.hide(container)
+            callback?.onAdHidden()
+            return
+        }
+
         if (!isInitializeCalled) {
             Log.e(TAG, "NextGenAds.initialize() must be called before showNative()")
             NativeAdLoader.hide(container)
@@ -236,6 +265,7 @@ object NextGenAds {
             callback?.onAdHidden()
             return
         }
+
         NativeAdLoader(activity, container, adUnitId, type, preloadKey ?: adUnitId, showMoreApp, onlyShowMoreApp, callback, style).load()
     }
 

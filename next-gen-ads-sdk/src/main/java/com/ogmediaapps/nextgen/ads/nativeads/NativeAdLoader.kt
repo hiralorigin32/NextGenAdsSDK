@@ -13,6 +13,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.ads.mobile.sdk.common.AdChoicesPlacement
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
@@ -61,8 +62,12 @@ internal class NativeAdLoader(
 
         val root = LayoutInflater.from(activity).inflate(type.layoutRes, container, false)
         if (type == NativeType.BIG) addStyledViews(root as ViewGroup)
-        val dividerPx = (root as? AdTouchObserverLayout)?.showDivider() ?: 0
-        val heightPx = (type.heightDp * activity.resources.displayMetrics.density).toInt() + dividerPx
+        val heightPx = if (type == NativeType.FULL_SCREEN) {
+            ViewGroup.LayoutParams.MATCH_PARENT
+        } else {
+            val dividerPx = (root as? AdTouchObserverLayout)?.showDivider() ?: 0
+            (type.heightDp * activity.resources.displayMetrics.density).toInt() + dividerPx
+        }
         container.addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, heightPx))
         container.visibility = View.VISIBLE
         slot = root
@@ -106,7 +111,10 @@ internal class NativeAdLoader(
     }
 
     private fun requestGoogleAd() {
-        val request = NativeAdRequest.Builder(adUnitId, listOf(NativeAd.NativeAdType.NATIVE)).build()
+        val request = NativeAdRequest.Builder(adUnitId, listOf(NativeAd.NativeAdType.NATIVE))
+            // The full screen ad's close button sits at the top right, where AdChoices is by default
+            .apply { if (type == NativeType.FULL_SCREEN) setAdChoicesPlacement(AdChoicesPlacement.TOP_LEFT) }
+            .build()
         NativeAdAnalytics.logRequested(placement, adUnitId)
         callback?.onAdRequested()
 
@@ -165,9 +173,8 @@ internal class NativeAdLoader(
     private fun bindNativeAd(adView: NativeAdView, ad: NativeAd) {
         val headline = adView.findViewById<TextView>(R.id.nextgen_native_ad_headline)
         val body = adView.findViewById<TextView>(R.id.nextgen_native_ad_body)
-        val advertiser = adView.findViewById<TextView>(R.id.nextgen_native_ad_advertiser)
         val cta = adView.findViewById<TextView>(R.id.nextgen_native_ad_cta)
-        val icon = adView.findViewById<ImageView>(R.id.nextgen_native_ad_icon)
+        val icon: ImageView? = adView.findViewById(R.id.nextgen_native_ad_icon)
         val media: MediaView? = adView.findViewById(R.id.nextgen_native_ad_media)
 
         headline.text = ad.headline
@@ -176,16 +183,13 @@ internal class NativeAdLoader(
         body.setTextOrHide(ad.body)
         adView.bodyView = body
 
-        advertiser.setTextOrHide(ad.advertiser)
-        adView.advertiserView = advertiser
-
         cta.setTextOrHide(ad.callToAction)
         CtaStyler.apply(cta, NextGenAds.ctaShape)
         adView.callToActionView = cta
 
         val iconDrawable = ad.icon?.drawable
-        icon.setImageDrawable(iconDrawable)
-        icon.visibility = if (iconDrawable == null) View.GONE else View.VISIBLE
+        icon?.setImageDrawable(iconDrawable)
+        icon?.visibility = if (iconDrawable == null) View.GONE else View.VISIBLE
         adView.iconView = icon
 
         adView.registerNativeAd(ad, media)

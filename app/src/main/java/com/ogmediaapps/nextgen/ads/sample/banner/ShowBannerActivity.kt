@@ -43,7 +43,7 @@ class ShowBannerActivity : BaseActivity() {
             AdsConfig.bannerShowMoreApp,
             AdsConfig.bannerOnlyShowMoreApp,
             AdCallback("ShowBanner"),
-            AdsConfig.bannerPreloadKey(type))
+            "BannerAct_banner") // The same key that is used for preload must be used in show.
     }
 
     private fun bannerTypeFromIntent(): BannerType {

@@ -50,12 +50,6 @@ open class BaseActivity : AppCompatActivity() {
         header.btnBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
     }
 
-    /** Shows the header's Clear button and runs [onClear] when it is tapped. */
-    protected fun setupHeaderClear(header: ViewHeaderBinding, onClear: () -> Unit) {
-        header.btnClear.isVisible = true
-        header.btnClear.setOnClickListener { onClear() }
-    }
-
     protected fun hideNavigationBar() {
         val controller = WindowCompat.getInsetsController(window, window.decorView)
         controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE

@@ -23,6 +23,7 @@ import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
+import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.common.network.NetworkState
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
 import java.util.Collections
@@ -38,11 +39,9 @@ object AppOpenAds {
 
     // A screen-off this soon after the app stopped means the device was locked from inside the app
     private const val SCREEN_OFF_WINDOW_MS = 2_000L
-
     private val mainHandler = Handler(Looper.getMainLooper())
     private val excluded = CopyOnWriteArraySet<Class<out Activity>>()
     private val suppressCount = AtomicInteger(0)
-
     private var installed = false
     private var appContext: Context? = null
     private var adUnitId: String? = null
@@ -110,11 +109,6 @@ object AppOpenAds {
     @JvmStatic
     fun isLoaded(): Boolean = ad != null && !isExpired()
 
-    /**
-     * @param waitForAdUnitId true when the final ID comes later (e.g. from Remote Config): nothing is
-     * loaded until [updateAdUnitId] is called, so no request is made with [adUnitId] if it gets replaced.
-     * Call [updateAdUnitId] also when that fetch fails, with the default ID, so ads still load.
-     */
     @JvmStatic
     @JvmOverloads
     fun install(application: Application, adUnitId: String, isEnabled: Boolean = true, waitForAdUnitId: Boolean = false) {
@@ -217,6 +211,10 @@ object AppOpenAds {
 
     private fun load() {
         if (!isEnabled) return logDebug("App Open load skipped: disabled")
+        if (!NextGenAdsManager.isInitialized()) {
+            appContext?.let(NextGenAdsManager::initialize)
+            return logDebug("App Open load skipped: SDK not initialized")
+        }
         if (!isAdUnitIdReady) return logDebug("App Open load skipped: waiting for the ad unit ID (Remote Config)")
         if (loading || showing) return
         if (ad != null && !isExpired()) return

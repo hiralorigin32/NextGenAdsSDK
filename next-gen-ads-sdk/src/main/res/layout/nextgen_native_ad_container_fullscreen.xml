@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/nextgen_native_ad_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000">
+
+    <!-- Loading state. A spinner, because the light shimmer would flash on the black screen -->
+    <ProgressBar
+        android:id="@+id/nextgen_native_ad_shimmer"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:indeterminateTint="#FFFFFFFF" />
+
+    <include
+        layout="@layout/nextgen_fullscreen_native_ad_view"
+        android:visibility="gone" />
+
+    <include
+        layout="@layout/nextgen_more_apps_card_fullscreen"
+        android:visibility="gone" />
+
+</com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout>

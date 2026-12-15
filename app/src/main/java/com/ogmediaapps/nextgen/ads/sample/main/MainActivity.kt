@@ -7,30 +7,29 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import com.ogmediaapps.nextgen.ads.splash.InAppUpdateChecker
-import com.ogmediaapps.nextgen.ads.sample.nativeads.ExitDialog
-import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.ogmediaapps.eventbox.OGEventBoxLog
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
-import com.ogmediaapps.nextgen.ads.sample.splash.SplashActivity
 import com.ogmediaapps.nextgen.ads.banner.BannerType
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
-import com.ogmediaapps.nextgen.ads.sample.R
-import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
 import com.ogmediaapps.nextgen.ads.sample.banner.BannerActivity
 import com.ogmediaapps.nextgen.ads.sample.common.AdCallback
-import com.ogmediaapps.nextgen.ads.sample.inter.InterActivity
-import com.ogmediaapps.nextgen.ads.sample.nativeads.NativeActivity
+import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
+import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
 import com.ogmediaapps.nextgen.ads.sample.databinding.ActivityMainBinding
+import com.ogmediaapps.nextgen.ads.sample.inter.InterActivity
+import com.ogmediaapps.nextgen.ads.sample.nativeads.ExitDialog
+import com.ogmediaapps.nextgen.ads.sample.nativeads.FullScreenNativeActivity
+import com.ogmediaapps.nextgen.ads.sample.nativeads.NativeActivity
 import com.ogmediaapps.nextgen.ads.sample.settings.SettingActivity
+import com.ogmediaapps.nextgen.ads.sample.splash.SplashActivity
+import com.ogmediaapps.nextgen.ads.splash.InAppUpdateChecker
 
 class MainActivity : BaseActivity() {
 
@@ -63,7 +62,7 @@ class MainActivity : BaseActivity() {
             AdCallback("ShowBanner"))
 
 //       Inter ad load
-        GoogleInterAds.load(this, AdsConfig.INTER_ID, AdsConfig.isInterAdsEnabled, true, AdsConfig.interMaxShow, AdsConfig.interGapBetweenInter, AdsConfig.interCountdownMs) { loaded ->
+        GoogleInterAds.load(this, AdsConfig.INTER_ID, AdsConfig.isInterAdsEnabled, true, AdsConfig.interMaxShow, AdsConfig.interGapBetweenInter, AdsConfig.interCountdownMs, "InterAct_inter") { loaded ->
             Log.e(TAG, "Interstitial ready: $loaded")
         }
 
@@ -114,6 +113,7 @@ class MainActivity : BaseActivity() {
 
     private fun setupClickListeners() = with(binding) {
         btnNativeAds.setOnClickListener { onNativeAdsClicked() }
+        btnFullScreenNative.setOnClickListener { onFullScreenNativeClicked() }
         btnBannerAds.setOnClickListener { onBannerAdsClicked() }
         btnInterstitialAds.setOnClickListener { onInterstitialAdsClicked() }
         btnBox.setOnClickListener { onBoxClicked() }
@@ -121,6 +121,11 @@ class MainActivity : BaseActivity() {
     }
 
     private fun onNativeAdsClicked() = openScreen("NativeClick", NativeActivity::class.java)
+
+    private fun onFullScreenNativeClicked() {
+        if (!AdsConfig.showFullScreenNative) return logScreenEvent("FullScreenNativeDisabled")
+        openScreen("FullScreenNativeClick", FullScreenNativeActivity::class.java)
+    }
 
     private fun onBannerAdsClicked() = openScreen("BannerClick", BannerActivity::class.java)
 

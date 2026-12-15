@@ -13,6 +13,7 @@ import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
+import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.common.network.NetworkState
 
 object GoogleInterAds {
@@ -26,8 +27,8 @@ object GoogleInterAds {
     @JvmStatic
     var callback: NextGenAdCallback? = null
 
-    // Every ad unit ID has its own ad and loading state, so several IDs never replace each other.
-    private class Slot {
+    // Every preload key (default: the ad unit ID) has its own ad and loading state, so they never replace each other.
+    private class Slot(val adUnitId: String) {
         var ad: InterstitialAd? = null
         var loading = false
         var isEnabled = true
@@ -36,10 +37,10 @@ object GoogleInterAds {
 
     private val slots = HashMap<String, Slot>()
 
-    // The ID used by show() when no ad unit ID is given: the one passed to load() last.
-    private var lastAdUnitId: String? = null
+    // The key used by show() when neither a preload key nor an ad unit ID is given: that of the last load().
+    private var lastKey: String? = null
 
-    // Shared by all ad unit IDs: max show, gap between inters and cooldown count every interstitial.
+    // Shared by all preload keys: max show, gap between inters and cooldown count every interstitial.
     private var maxShow = DEFAULT_MAX_SHOW
     private var gapBetweenInter = DEFAULT_GAP_BETWEEN_INTER
     private var countdownMs = DEFAULT_COUNTDOWN_MS
@@ -54,15 +55,15 @@ object GoogleInterAds {
     var isShowingAd = false
         private set
 
-    private fun slotFor(adUnitId: String?): Slot? = (adUnitId ?: lastAdUnitId)?.let { slots[it] }
+    private fun slotFor(adUnitId: String?, preloadKey: String?): Slot? = (preloadKey ?: adUnitId ?: lastKey)?.let { slots[it] }
 
     @JvmStatic
     @JvmOverloads
-    fun isLoaded(adUnitId: String? = null): Boolean = slotFor(adUnitId)?.ad != null
+    fun isLoaded(adUnitId: String? = null, preloadKey: String? = null): Boolean = slotFor(adUnitId, preloadKey)?.ad != null
 
     @JvmStatic
     @JvmOverloads
-    fun isLoading(adUnitId: String? = null): Boolean = slotFor(adUnitId)?.loading == true
+    fun isLoading(adUnitId: String? = null, preloadKey: String? = null): Boolean = slotFor(adUnitId, preloadKey)?.loading == true
 
     @JvmStatic
     fun shownCount(): Int = shownCount
@@ -83,6 +84,7 @@ object GoogleInterAds {
         maxShow: Int = DEFAULT_MAX_SHOW,
         gapBetweenInter: Int = DEFAULT_GAP_BETWEEN_INTER,
         countdownMs: Long = DEFAULT_COUNTDOWN_MS,
+        preloadKey: String? = null,
         onResult: ((loaded: Boolean) -> Unit)? = null,
     ) {
         activity.runOnUiThread {
@@ -90,10 +92,12 @@ object GoogleInterAds {
             this.maxShow = maxShow
             this.gapBetweenInter = gapBetweenInter
             this.countdownMs = countdownMs
-            val slot = slots.getOrPut(adUnitId) { Slot() }
+            val key = preloadKey ?: adUnitId
+            // A key that now has another ad unit ID (e.g. changed by Remote Config) starts fresh
+            val slot = slots[key]?.takeIf { it.adUnitId == adUnitId } ?: Slot(adUnitId).also { slots[key] = it }
             slot.isEnabled = isEnabled
             slot.reloadOnDismiss = reloadOnDismiss
-            lastAdUnitId = adUnitId
+            lastKey = key
             loadInternal(activity, adUnitId, slot, onResult)
         }
     }
@@ -101,6 +105,10 @@ object GoogleInterAds {
     private fun loadInternal(activity: Activity, unitId: String, slot: Slot, onResult: ((Boolean) -> Unit)?) {
         when {
             !slot.isEnabled -> return skipLoad(unitId, "disabled", onResult, false)
+            !NextGenAdsManager.isInitialized() -> {
+                NextGenAdsManager.initialize(activity)
+                return skipLoad(unitId, "SDK not initialized", onResult, false)
+            }
             !NetworkState.isOnline(activity) -> return skipLoad(unitId, "no internet", onResult, false)
             shownCount >= maxShow -> return skipLoad(unitId, "max_show $maxShow reached", onResult, false)
             slot.loading -> return skipLoad(unitId, "already loading", null, false)
@@ -144,8 +152,8 @@ object GoogleInterAds {
     }
 
     /**
-     * Shows the interstitial of the ad unit ID passed to [load] last.
-     * Max show, gap and cooldown are set in [load] and shared by every ad unit ID.
+     * Shows the interstitial loaded for [preloadKey] (default: [adUnitId]); without both, that of the last [load].
+     * Use the same key here as in [load]. Max show, gap and cooldown are set in [load] and shared by every key.
      */
     @JvmStatic
     @JvmOverloads
@@ -153,6 +161,8 @@ object GoogleInterAds {
         activity: Activity,
         from: String = "",
         showCallback: NextGenAdCallback? = null,
+        adUnitId: String? = null,
+        preloadKey: String? = null,
         onDismissed: (() -> Unit)? = null,
     ) {
         activity.runOnUiThread {
@@ -162,11 +172,11 @@ object GoogleInterAds {
                 onDismissed?.invoke()
             }
 
-            val unitId = lastAdUnitId
-            val slot = unitId?.let { slots[it] }
+            val slot = slotFor(adUnitId, preloadKey)
+            val unitId = slot?.adUnitId
 
             if (isShowingAd) return@runOnUiThread logDebug("Interstitial already showing, from=$from")
-            if (unitId == null || slot == null) return@runOnUiThread skip("load() was never called")
+            if (unitId == null || slot == null) return@runOnUiThread skip("load() was never called for ${preloadKey ?: adUnitId}")
             if (!slot.isEnabled) return@runOnUiThread skip("disabled")
             if (!NetworkState.isOnline(activity)) return@runOnUiThread skip("no internet")
             if (shownCount >= maxShow) return@runOnUiThread skip("max_show $maxShow reached")

@@ -260,7 +260,7 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
         /** Shows the panel on every screen. Does nothing in a release build. */
         fun install(application: Application) {
             val isDebuggable = application.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-            if (!isDebuggable) return
+//            if (!isDebuggable) return
             application.registerActivityLifecycleCallbacks(EventLogOverlay())
         }
     }

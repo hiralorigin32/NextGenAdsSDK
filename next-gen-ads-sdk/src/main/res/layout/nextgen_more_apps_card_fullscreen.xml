@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/nextgen_more_apps_card"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/nextgen_more_apps_media"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter" />
+
+    <!-- The card binder needs the icon view; this design does not show it -->
+    <ImageView
+        android:id="@+id/nextgen_more_apps_icon"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/nextgen_fullscreen_panel_background"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="32dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/nextgen_more_apps_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/nextgen_native_ad_badge_background"
+                android:fontFamily="?attr/nextgenAdFontRegular"
+                android:includeFontPadding="false"
+                android:paddingHorizontal="5dp"
+                android:paddingVertical="1dp"
+                android:text="@string/nextgen_native_ad_badge_text"
+                android:textAllCaps="true"
+                android:textColor="@color/nextgen_ad_badge_text_color"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/nextgen_more_apps_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="?attr/nextgenAdFontMedium"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/nextgen_more_apps_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:fontFamily="?attr/nextgenAdFontRegular"
+            android:maxLines="1"
+            android:textColor="#FFFFFFFF"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/nextgen_more_apps_cta"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/nextgen_ad_cta_background"
+            android:clickable="true"
+            android:ellipsize="end"
+            android:fontFamily="?attr/nextgenAdFontMedium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingHorizontal="20dp"
+            android:textAllCaps="true"
+            android:textColor="@color/nextgen_ad_cta_textColor"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+</LinearLayout>

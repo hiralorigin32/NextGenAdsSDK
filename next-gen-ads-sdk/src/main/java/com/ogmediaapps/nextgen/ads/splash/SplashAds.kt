@@ -95,6 +95,13 @@ object SplashAds {
             if (onDone != null) finish("no internet")
             return
         }
+        if (!NextGenAds.ensureSdkInitialized()) {
+            Log.e(TAG, "Splash ad: SDK not initialized")
+            state = State.FAILED
+            callback?.onAdFailedToLoad("splash", "SDK not initialized")
+            if (onDone != null) finish("SDK not initialized")
+            return
+        }
         state = State.LOADING
         val gen = ++generation
         val adUnitId = if (format == Format.INTER) interAdUnitId else openAdUnitId

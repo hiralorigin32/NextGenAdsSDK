@@ -53,6 +53,10 @@
             android:screenOrientation="nosensor"
             android:exported="false" />
         <activity
+            android:name=".nativeads.FullScreenNativeActivity"
+            android:screenOrientation="nosensor"
+            android:exported="false" />
+        <activity
             android:name=".inter.InterActivity"
             android:screenOrientation="nosensor"
             android:exported="false" />
