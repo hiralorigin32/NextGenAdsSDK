@@ -77,6 +77,7 @@ class ShowNativeActivity : BaseActivity() {
             AdCallback("ShowNative"),
             style,
             "NativeAct_native", // The same key that is used for preload must be used in show.
+            if (type == NativeType.BIG) AdsConfig.nativeBigHeightDp else null,
         )
     }
 

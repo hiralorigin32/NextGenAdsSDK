@@ -3,6 +3,7 @@
     <string name="splash_tagline">স্মার্ট বিজ্ঞাপন, সহজ ইন্টিগ্রেশন</string>
     <string name="splash_loading">লোড হচ্ছে…</string>
     <string name="btn_native_ads">নেটিভ বিজ্ঞাপন</string>
+    <string name="btn_full_screen_native">ফুল স্ক্রিন নেটিভ বিজ্ঞাপন</string>
     <string name="btn_banner_ads">ব্যানার বিজ্ঞাপন</string>
     <string name="btn_interstitial_ads">ইন্টারস্টিশিয়াল বিজ্ঞাপন</string>
     <string name="btn_event">ইভেন্ট</string>

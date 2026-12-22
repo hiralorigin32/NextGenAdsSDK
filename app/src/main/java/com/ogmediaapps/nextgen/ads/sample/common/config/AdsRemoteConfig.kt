@@ -73,11 +73,14 @@ object AdsRemoteConfig {
     private fun applyToAdsConfig() {
 
         AdsConfig.showBanner = getBoolean("showBanner", AdsConfig.showBanner)
+        AdsConfig.showAllBanner = getBoolean("showAllBanner", AdsConfig.showAllBanner)
+        AdsConfig.showMainBanner = getBoolean("showMainBanner", AdsConfig.showMainBanner)
         AdsConfig.showNative = getBoolean("showNative", AdsConfig.showNative)
         AdsConfig.showLanguageNative = getBoolean("showLanguageNative", AdsConfig.showLanguageNative)
         AdsConfig.showExitNative = getBoolean("showExitNative", AdsConfig.showExitNative)
         AdsConfig.showFullScreenNative = getBoolean("showFullScreenNative", AdsConfig.showFullScreenNative)
         AdsConfig.fullScreenNativeCloseDelaySec = getInt("fullScreenNativeCloseDelaySec", AdsConfig.fullScreenNativeCloseDelaySec)
+        AdsConfig.fullScreenHideSystemBars = getBoolean("fullScreenHideSystemBars", AdsConfig.fullScreenHideSystemBars)
         AdsConfig.showBigNativeLanguage = getString("showBigNativeLanguage", AdsConfig.showBigNativeLanguage)
         AdsConfig.showSplashAd = getBoolean("showSplashAd", AdsConfig.showSplashAd)
         AdsConfig.splash_ad = getString("splash_ad", AdsConfig.splash_ad)
@@ -122,6 +125,7 @@ object AdsRemoteConfig {
         AdsConfig.moreAccountName = getString("moreAccountName", AdsConfig.moreAccountName)
 
         AdsConfig.ctaShape = getString("ctaShape", AdsConfig.ctaShape)
+        AdsConfig.nativeBigHeightDp = getInt("nativeBigHeightDp", AdsConfig.nativeBigHeightDp)
 
         AppOpenAds.isEnabled = AdsConfig.isAppOpenEnabled
         // install() ran in MainApplication before this fetch finished, with the default ID
@@ -129,11 +133,15 @@ object AdsRemoteConfig {
         NextGenAds.ctaShape = CtaShape.from(AdsConfig.ctaShape)
 
         Log.e(TAG,"showBanner=${AdsConfig.showBanner}")
+        Log.e(TAG,"nativeBigHeightDp=${AdsConfig.nativeBigHeightDp}")
+        Log.e(TAG,"showAllBanner=${AdsConfig.showAllBanner}")
+        Log.e(TAG,"showMainBanner=${AdsConfig.showMainBanner}")
         Log.e(TAG,"showNative=${AdsConfig.showNative}")
         Log.e(TAG,"showLanguageNative=${AdsConfig.showLanguageNative}")
         Log.e(TAG,"showExitNative=${AdsConfig.showExitNative}")
         Log.e(TAG,"showFullScreenNative=${AdsConfig.showFullScreenNative}")
         Log.e(TAG,"fullScreenNativeCloseDelaySec=${AdsConfig.fullScreenNativeCloseDelaySec}")
+        Log.e(TAG,"fullScreenHideSystemBars=${AdsConfig.fullScreenHideSystemBars}")
         Log.e(TAG,"showBigNativeLanguage=${AdsConfig.showBigNativeLanguage}")
         Log.e(TAG,"showSplashAd=${AdsConfig.showSplashAd}")
         Log.e(TAG,"splash_ad=${AdsConfig.splash_ad}")

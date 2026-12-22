@@ -3,6 +3,7 @@
     <string name="splash_tagline">إعلانات أذكى ودمج أبسط</string>
     <string name="splash_loading">جارٍ التحميل…</string>
     <string name="btn_native_ads">الإعلانات المدمجة</string>
+    <string name="btn_full_screen_native">إعلان مدمج بملء الشاشة</string>
     <string name="btn_banner_ads">إعلانات البانر</string>
     <string name="btn_interstitial_ads">الإعلانات البينية</string>
     <string name="btn_event">حدث</string>

@@ -89,6 +89,7 @@ class LanguageActivity : BaseActivity() {
             AdsConfig.languageNativeShowMoreApp,
             AdsConfig.languageNativeOnlyShowMoreApp,
             AdCallback("LanguageNative"),
+            heightDp = if (isBig) AdsConfig.nativeBigHeightDp else null,
         )
     }
 

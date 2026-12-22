@@ -24,7 +24,8 @@ import java.lang.ref.WeakReference
 
 object SplashAds {
 
-    const val LOAD_TIMEOUT_MS = 8_000L
+    /** Per format, counted from when the request is actually sent (after the SDK init). */
+    const val LOAD_TIMEOUT_MS = 5_000L
 
     internal enum class Format { INTER, OPEN }
 
@@ -47,6 +48,7 @@ object SplashAds {
 
     private var showActivity: WeakReference<Activity>? = null
     private var onDone: (() -> Unit)? = null
+    private var onShowed: (() -> Unit)? = null
 
     @Volatile
     @JvmStatic
@@ -66,19 +68,37 @@ object SplashAds {
     }
 
     /**
-     * Shows the splash ad, then calls [onDone]. Safe to call again from a recreated splash Activity
-     * (theme / configuration change): the new Activity and [onDone] replace the old ones, and an ad
-     * already on screen keeps showing; [onDone] runs when it is closed.
+     * Registers the splash Activity right after [load] and shows the ad as soon as it is loaded (and the
+     * Activity is resumed), then calls [onDone]. [onDone] also runs when every format failed to load.
+     * Call it again from a recreated Activity or from onResume: the new Activity and [onDone] replace the
+     * old ones, a loaded ad is shown, and an ad already on screen keeps showing.
      */
     @JvmStatic
-    fun show(activity: Activity, onDone: () -> Unit) = mainHandler.post {
+    fun show(activity: Activity, onShowed: (() -> Unit)? = null, onDone: () -> Unit) = mainHandler.post {
         showActivity = WeakReference(activity)
+        this.onShowed = onShowed
         this.onDone = onDone
         when (state) {
             State.LOADED -> showLoaded()
             State.LOADING -> Log.e(TAG, "Splash ad: waiting for the load")
             State.SHOWING -> Log.e(TAG, "Splash ad: already showing; continuing when it is closed")
             State.IDLE, State.FAILED -> finish("nothing to show")
+        }
+    }
+
+    /**
+     * The splash time limit is over: stop waiting and call [onDone] now, unless the ad is already on
+     * screen (then [onDone] runs when it is closed). An ad that loads later is destroyed.
+     */
+    @JvmStatic
+    fun giveUp(activity: Activity, onDone: () -> Unit) = mainHandler.post {
+        showActivity = WeakReference(activity)
+        this.onDone = onDone
+        if (state == State.SHOWING) {
+            Log.e(TAG, "Splash ad: time limit reached while showing; continuing when it is closed")
+        } else {
+            generation++
+            finish("time limit reached")
         }
     }
 
@@ -95,26 +115,27 @@ object SplashAds {
             if (onDone != null) finish("no internet")
             return
         }
-        if (!NextGenAds.ensureSdkInitialized()) {
-            Log.e(TAG, "Splash ad: SDK not initialized")
-            state = State.FAILED
-            callback?.onAdFailedToLoad("splash", "SDK not initialized")
-            if (onDone != null) finish("SDK not initialized")
-            return
-        }
+        // Starts the SDK init if needed. Not a reason to give up: on a first install the SDK is often
+        // still initializing here, and the request below is queued on adsExecutor, which is held until
+        // the SDK is ready. The load timeout covers an init that never finishes.
+        if (!NextGenAds.ensureSdkInitialized()) Log.e(TAG, "Splash ad: SDK still initializing; request queued")
         state = State.LOADING
         val gen = ++generation
         val adUnitId = if (format == Format.INTER) interAdUnitId else openAdUnitId
         Log.e(TAG, "Splash ad: loading $format, adUnitId=$adUnitId")
 
-        timeout = Runnable { onStepFailed(gen, "$format load timed out") }.also {
-            mainHandler.postDelayed(it, LOAD_TIMEOUT_MS)
-        }
-
         val request = AdRequest.Builder(adUnitId).build()
         NativeAdAnalytics.logRequested(placement(format), adUnitId)
         callback?.onAdRequested()
         NextGenAds.adsExecutor.execute {
+            // Runs only once adsExecutor is free, i.e. after the SDK init that holds it. The load timeout
+            // starts here, so the wait for a slow first-install init is not counted as a failed load.
+            mainHandler.post {
+                if (gen != generation) return@post
+                timeout = Runnable { onStepFailed(gen, "$format load timed out") }.also {
+                    mainHandler.postDelayed(it, LOAD_TIMEOUT_MS)
+                }
+            }
             when (format) {
                 Format.INTER -> InterstitialAd.load(request, object : AdLoadCallback<InterstitialAd> {
                     override fun onAdLoaded(ad: InterstitialAd) {
@@ -168,7 +189,9 @@ object SplashAds {
         val ad = loadedAd
         if (activity == null || activity.isFinishing || ad == null) return finish("splash screen is gone")
         if (activity is LifecycleOwner && !activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-            return finish("app is in the background")
+            // e.g. the consent form is on top: keep the ad, SplashActivity.onResume calls show() again
+            Log.e(TAG, "Splash ad: loaded, waiting for the splash screen to be resumed")
+            return
         }
         loadedAd = null
         state = State.SHOWING
@@ -206,6 +229,7 @@ object SplashAds {
         mainHandler.post {
             isShowingAd = true
             callback?.onAdShowed()
+            onShowed?.invoke()
         }
     }
 
@@ -251,6 +275,7 @@ object SplashAds {
         steps = emptyList()
         showActivity = null
         onDone = null
+        onShowed = null
     }
 
     private fun cancelTimeout() {

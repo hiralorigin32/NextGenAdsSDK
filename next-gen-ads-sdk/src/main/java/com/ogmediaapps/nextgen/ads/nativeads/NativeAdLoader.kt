@@ -44,6 +44,8 @@ internal class NativeAdLoader(
     private val onlyShowMoreApp: Boolean,
     private val callback: NextGenAdCallback? = null,
     private val style: NativeStyle = NativeStyle.STYLE_5,
+    /** Ad height in dp; null, or below the minimum of [type] (BIG: 250), uses the default of [type]. Ignored by [NativeType.FULL_SCREEN]. */
+    private val heightDp: Int? = null,
 ) : DefaultLifecycleObserver {
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -66,7 +68,8 @@ internal class NativeAdLoader(
             ViewGroup.LayoutParams.MATCH_PARENT
         } else {
             val dividerPx = (root as? AdTouchObserverLayout)?.showDivider() ?: 0
-            (type.heightDp * activity.resources.displayMetrics.density).toInt() + dividerPx
+            val adHeightDp = heightDp?.takeIf { it >= type.minHeightDp } ?: type.heightDp
+            (adHeightDp * activity.resources.displayMetrics.density).toInt() + dividerPx
         }
         container.addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, heightPx))
         container.visibility = View.VISIBLE

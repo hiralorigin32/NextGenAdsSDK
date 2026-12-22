@@ -70,6 +70,7 @@ class ExitDialog(
             AdsConfig.exitNativeShowMoreApp,
             AdsConfig.exitNativeOnlyShowMoreApp,
             AdCallback("ExitDialogNative"),
+            heightDp = AdsConfig.nativeBigHeightDp,
         )
     }
 }

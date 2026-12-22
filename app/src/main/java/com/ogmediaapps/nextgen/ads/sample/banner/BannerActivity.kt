@@ -43,18 +43,15 @@ class BannerActivity : BaseActivity() {
             object : AdCallback("BannerPreload") {
                 override fun onAdLoaded() {
                     super.onAdLoaded()
-                    Toast.makeText(this@BannerActivity, "banner ads loaded", Toast.LENGTH_SHORT).show()
 
                 }
 
                 override fun onAdFailedToLoad(code: String, message: String) {
                     super.onAdFailedToLoad(code, message)
-                    Toast.makeText(this@BannerActivity, "banner ads failed to load", Toast.LENGTH_SHORT).show()
                 }
 
                 override fun onAdShowed() {
                     super.onAdShowed()
-                    Toast.makeText(this@BannerActivity, "banner ads showed", Toast.LENGTH_SHORT).show()
                 }
 
             }
@@ -108,7 +105,7 @@ class BannerActivity : BaseActivity() {
             showToast(message)
         }
 
-        val enabled = AdsConfig.showBanner && !AdsConfig.bannerOnlyShowMoreApp
+        val enabled = AdsConfig.showAllBanner && !AdsConfig.bannerOnlyShowMoreApp
         NextGenAds.preloadBanner(
             this,
             AdsConfig.bannerAdUnitId(type),

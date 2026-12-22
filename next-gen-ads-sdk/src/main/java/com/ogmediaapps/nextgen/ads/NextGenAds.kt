@@ -236,6 +236,7 @@ object NextGenAds {
         callback: NextGenAdCallback? = null,
         style: NativeStyle = NativeStyle.STYLE_1,
         preloadKey: String? = null,
+        heightDp: Int? = null,
     ) {
 
 
@@ -266,7 +267,7 @@ object NextGenAds {
             return
         }
 
-        NativeAdLoader(activity, container, adUnitId, type, preloadKey ?: adUnitId, showMoreApp, onlyShowMoreApp, callback, style).load()
+        NativeAdLoader(activity, container, adUnitId, type, preloadKey ?: adUnitId, showMoreApp, onlyShowMoreApp, callback, style, heightDp).load()
     }
 
     @JvmStatic

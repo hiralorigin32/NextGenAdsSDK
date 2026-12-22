@@ -3,6 +3,7 @@
     <string name="splash_tagline">更智能的广告，更简单的集成</string>
     <string name="splash_loading">加载中…</string>
     <string name="btn_native_ads">原生广告</string>
+    <string name="btn_full_screen_native">全屏原生广告</string>
     <string name="btn_banner_ads">横幅广告</string>
     <string name="btn_interstitial_ads">插页式广告</string>
     <string name="btn_event">事件</string>

@@ -35,7 +35,8 @@ class MainApplication : Application() {
             if (isSuccess) {
                 Log.e(TAG, "Mobile Ads SDK initialized")
             } else {
-                Log.e(TAG, "Mobile Ads SDK initialization failed")
+                // Not final: this is the 10 s wait limit. The SDK can still become ready later (slow first install).
+                Log.e(TAG, "Mobile Ads SDK not ready within the wait limit")
             }
         }
 

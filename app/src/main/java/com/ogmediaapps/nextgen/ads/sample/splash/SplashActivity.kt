@@ -15,6 +15,7 @@ import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.ogmediaapps.nextgen.ads.splash.SplashAds
+import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
 import com.ogmediaapps.nextgen.ads.sample.databinding.ActivitySplashBinding
 import com.ogmediaapps.nextgen.ads.sample.language.NextGenLanguage
@@ -73,28 +74,41 @@ class SplashActivity : BaseActivity() {
         updateProgress(viewModel.currentElapsedMs())
 
         //  GDPR Consent initialize
-        if (savedInstanceState == null && viewModel.needsLanguage()) {
+        if (savedInstanceState == null) {
             GDPRConsentManager.init(this).apply {
                 setTestDeviceIds(AdsConfig.TEST_DEVICE_IDS)
                 resetConsentOnRequest = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
             }.requestGDPRDialog(this)
 
-        //  Preload language native ads
-            viewModel.preloadLanguageNative()
         }
 
         if (savedInstanceState == null) viewModel.refreshConfig()
 
-        //  Force Update dialog
-        viewModel.whenConfigReady { showForceUpdateIfNeeded() }
+        //  Preload language native ad: after Remote Config (real ad unit IDs / big-small flag, so the
+        //  preload key matches LanguageActivity) and after the Mobile Ads SDK is ready.
+        if (viewModel.needsLanguage()) {
+            viewModel.whenConfigReady {
+                if (isFinishing || isDestroyed) return@whenConfigReady
+                NextGenAdsManager.observeReady(this) { ready ->
+                    if (ready) viewModel.preloadLanguageNativeOnce()
+                }
+            }
+        }
 
-        //  splash ads
+        //  Force Update dialog
+        viewModel.whenConfigReady {
+            viewModel.applyConfig()
+            showForceUpdateIfNeeded()
+        }
+
+        //  splash ads: load starts at once, the ad is shown as soon as it is ready; the progress bar is
+        //  the time limit (see SplashViewModel), then the app moves on with or without the ad.
         if (savedInstanceState == null) {
             var started = false
             val startLoad = {
                 if (!started && !isFinishing && !isDestroyed) {
                     started = true
-                    viewModel.loadSplashAd()
+                    if (viewModel.loadSplashAd()) attachSplashAd()
                 }
             }
             viewModel.whenConfigReady { startLoad() }
@@ -110,6 +124,23 @@ class SplashActivity : BaseActivity() {
     override fun onStart() {
         super.onStart()
         startTicking()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back on top (e.g. the consent form closed): a splash ad that loaded meanwhile can show now
+        if (viewModel.splashAdStarted && !viewModel.hasNavigated) attachSplashAd()
+    }
+
+    // Registers this Activity for the splash ad: shown as soon as it is loaded, then the next screen opens.
+    // Also opens the next screen at once when every ad format failed to load.
+    private fun attachSplashAd() {
+        if (isFinishing || isDestroyed || updateDialog != null || viewModel.forceUpdate) return
+        SplashAds.show(this, onShowed = {
+            // The ad is on screen: the splash progress is complete
+            viewModel.completeProgress()
+            updateProgress(viewModel.currentElapsedMs())
+        }) { openNextScreen() }
     }
 
     override fun onStop() {
@@ -147,12 +178,12 @@ class SplashActivity : BaseActivity() {
         continueToNextScreen()
     }
 
-    // Shows the splash ad (or reattaches to the one on screen), then opens the next screen
+    // Time limit reached: stop waiting for the splash ad (or reattach to the one on screen), then open the next screen
     private fun continueToNextScreen() {
         viewModel.whenConfigReady {
             if (isFinishing || isDestroyed) return@whenConfigReady
             if (updateDialog != null) return@whenConfigReady
-            if (viewModel.showSplashAd) SplashAds.show(this) { openNextScreen() } else openNextScreen()
+            if (viewModel.splashAdStarted) SplashAds.giveUp(this) { openNextScreen() } else openNextScreen()
         }
     }
 
@@ -181,7 +212,7 @@ class SplashActivity : BaseActivity() {
     }
 
     private companion object {
-        const val PROGRESS_MAX = 1000
+        const val PROGRESS_MAX = 10000
         const val REMOTE_CONFIG_WAIT_MS = 2000L
     }
 

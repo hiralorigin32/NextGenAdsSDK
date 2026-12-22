@@ -36,12 +36,18 @@ object AdsConfig {
     var exitNativeShowMoreApp = true
     var exitNativeOnlyShowMoreApp = false
     var showBanner = true
+    var showAllBanner = true
+    var showMainBanner = true
     var showNative = true
     var showLanguageNative = true
     var showExitNative = true
     var showFullScreenNative = true
     // Seconds after the full screen native ad appears before its close button is shown
     var fullScreenNativeCloseDelaySec = 5
+    // Height in dp of the BIG native ad; null = not set, the SDK default (300dp) is used
+    var nativeBigHeightDp: Int = 320
+    // Remote Config: true = full-screen native hides the status bar and navigation bar (swipe to show them briefly)
+    var fullScreenHideSystemBars = true
     var isInterAdsEnabled = true
     var showSplashAd = true
     var interMaxShow = GoogleInterAds.DEFAULT_MAX_SHOW

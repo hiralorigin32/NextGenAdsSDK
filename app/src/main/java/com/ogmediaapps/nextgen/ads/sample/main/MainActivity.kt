@@ -56,7 +56,7 @@ class MainActivity : BaseActivity() {
             binding.bannerContainer as ViewGroup,
             AdsConfig.MAIN_BANNER_ID,
             BannerType.SIMPLE,
-            AdsConfig.showBanner,
+            AdsConfig.showMainBanner,
             AdsConfig.bannerShowMoreApp,
             AdsConfig.bannerOnlyShowMoreApp,
             AdCallback("ShowBanner"))

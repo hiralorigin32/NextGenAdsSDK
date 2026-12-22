@@ -3,6 +3,7 @@
     <string name="splash_tagline">Anúncios mais inteligentes, integração mais simples</string>
     <string name="splash_loading">Carregando…</string>
     <string name="btn_native_ads">Anúncios nativos</string>
+    <string name="btn_full_screen_native">Anúncio nativo em tela cheia</string>
     <string name="btn_banner_ads">Anúncios em banner</string>
     <string name="btn_interstitial_ads">Anúncios intersticiais</string>
     <string name="btn_event">Evento</string>

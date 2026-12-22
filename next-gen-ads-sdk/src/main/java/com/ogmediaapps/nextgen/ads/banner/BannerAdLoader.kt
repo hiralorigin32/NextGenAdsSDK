@@ -63,7 +63,7 @@ internal class BannerAdLoader(
         activity.lifecycle.addObserver(this)
 
         val adSize = adSize()
-        slotHeightPx = adSize.getHeightInPixels(activity)
+        slotHeightPx = if (type == BannerType.INLINE) BannerAdRequests.inlineHeightPx(activity) else adSize.getHeightInPixels(activity)
         if (onlyShowMoreApp) {
             slotHeightPx = moreAppsCardHeightPx()
         } else if (showMoreApp) {

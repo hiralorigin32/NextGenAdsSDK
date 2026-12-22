@@ -3,6 +3,7 @@
     <string name="splash_tagline">بہتر اشتہارات، آسان انضمام</string>
     <string name="splash_loading">لوڈ ہو رہا ہے…</string>
     <string name="btn_native_ads">نیٹو اشتہارات</string>
+    <string name="btn_full_screen_native">فل اسکرین نیٹو اشتہار</string>
     <string name="btn_banner_ads">بینر اشتہارات</string>
     <string name="btn_interstitial_ads">انٹرسٹیشل اشتہارات</string>
     <string name="btn_event">ایونٹ</string>

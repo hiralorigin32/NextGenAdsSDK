@@ -1,12 +1,10 @@
 package com.ogmediaapps.nextgen.ads.sample.nativeads
 
 import android.os.Bundle
+import android.view.MotionEvent
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.ogmediaapps.nextgen.ads.NextGenAds
@@ -18,6 +16,7 @@ import com.ogmediaapps.nextgen.ads.sample.databinding.ActivityFullScreenNativeBi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
+
 
 class FullScreenNativeActivity : BaseActivity() {
     private lateinit var binding: ActivityFullScreenNativeBinding
@@ -31,20 +30,22 @@ class FullScreenNativeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
 
         binding = ActivityFullScreenNativeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         logScreenEvent("Create")
-        applyCutoutInsets()
-        hideSystemBars()
+        applySystemBarInsets()
+        applySystemBarVisibility()
+
         onBackPressedDispatcher.addCallback(this, blockBack)
 
         binding.btnClose.setOnClickListener {
             logScreenEvent("CloseClick")
             finish()
         }
+
+
 
         showAd()
     }
@@ -89,18 +90,23 @@ class FullScreenNativeActivity : BaseActivity() {
         }
     }
 
-    private fun hideSystemBars() {
-        val controller = WindowCompat.getInsetsController(window, window.decorView)
-        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        controller.hide(WindowInsetsCompat.Type.systemBars())
+
+
+    // Bars come back after a dialog / focus change: hide them again
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) applySystemBarVisibility()
     }
 
-    // Keeps the close button and AdChoices out from under a camera cutout
-    private fun applyCutoutInsets() {
+    // The ad (and the close button) stay between the bars, or inside the cutout when the bars are hidden
+    private fun applySystemBarInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
     }
+
+
+
 }

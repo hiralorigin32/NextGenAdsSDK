@@ -3,6 +3,7 @@
     <string name="splash_tagline">स्मार्ट विज्ञापन, आसान इंटीग्रेशन</string>
     <string name="splash_loading">लोड हो रहा है…</string>
     <string name="btn_native_ads">नेटिव विज्ञापन</string>
+    <string name="btn_full_screen_native">फुल स्क्रीन नेटिव विज्ञापन</string>
     <string name="btn_banner_ads">बैनर विज्ञापन</string>
     <string name="btn_interstitial_ads">इंटरस्टिशियल विज्ञापन</string>
     <string name="btn_event">इवेंट</string>

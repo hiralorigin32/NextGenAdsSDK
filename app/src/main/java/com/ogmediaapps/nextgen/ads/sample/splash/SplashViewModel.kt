@@ -55,15 +55,35 @@ class SplashViewModel(
         isTicking = false
     }
 
-    fun currentElapsedMs(): Long {
-        val runningMs = if (isTicking) SystemClock.elapsedRealtime() - visibleSinceMs else 0L
-        return (accumulatedElapsedMs + runningMs).coerceAtMost(SPLASH_DURATION)
+    /**
+     * How long the splash may last: the ad gets this long to load and show, then the app moves on.
+     * Shortened once Remote Config says there is no splash ad.
+     */
+    private var durationMs = SPLASH_AD_DURATION
+
+    /** True once the splash ad load was started and the Activity registered for it. */
+    var splashAdStarted = false
+        private set
+
+    fun applyConfig() {
+        durationMs = if (config.showSplashAd) SPLASH_AD_DURATION else SPLASH_NO_AD_DURATION
     }
 
-    fun isTimeUp(elapsedMs: Long) = elapsedMs >= SPLASH_DURATION
+    fun currentElapsedMs(): Long {
+        val runningMs = if (isTicking) SystemClock.elapsedRealtime() - visibleSinceMs else 0L
+        return (accumulatedElapsedMs + runningMs).coerceAtMost(durationMs)
+    }
+
+    /** Jumps the progress to 100%, e.g. when the splash ad is shown. */
+    fun completeProgress() {
+        accumulatedElapsedMs = durationMs
+        visibleSinceMs = SystemClock.elapsedRealtime()
+    }
+
+    fun isTimeUp(elapsedMs: Long) = elapsedMs >= durationMs
 
     fun progressOf(elapsedMs: Long, max: Int): Int =
-        (elapsedMs.toFloat() / SPLASH_DURATION * max).toInt().coerceIn(0, max)
+        (elapsedMs.toFloat() / durationMs * max).toInt().coerceIn(0, max)
 
     // ---- Remote Config ----
 
@@ -84,6 +104,15 @@ class SplashViewModel(
 
     // ---- Ads that need no Activity ----
 
+    private var languagePreloadStarted = false
+
+    /** Preloads once per ViewModel, however many times the SDK-ready flow emits or the Activity is recreated. */
+    fun preloadLanguageNativeOnce() {
+        if (languagePreloadStarted) return
+        languagePreloadStarted = true
+        preloadLanguageNative()
+    }
+
     fun preloadLanguageNative() {
         NextGenAds.preloadLaguageNative(
             AdsConfig.LANGUAGE_BIG_NATIVE_ID,
@@ -94,18 +123,22 @@ class SplashViewModel(
         )
     }
 
-    fun loadSplashAd() {
-        if (!config.showSplashAd) return
+    /** Returns true when a splash ad load was started. */
+    fun loadSplashAd(): Boolean {
+        if (!config.showSplashAd) return false
+        splashAdStarted = true
         SplashAds.load(
             SplashAdType.from(config.splashAdType),
             AdsConfig.SPLASH_INTER_ID,
             AdsConfig.SPLASH_APP_OPEN_ID,
             AdCallback("Splash"),
         )
+        return true
     }
 
     companion object {
-        private const val SPLASH_DURATION = 3000L
+        private const val SPLASH_AD_DURATION = 10_000L
+        private const val SPLASH_NO_AD_DURATION = 3_000L
         private const val KEY_ELAPSED_MS = "splash_elapsed_ms"
 
         val Factory = viewModelFactory {

@@ -3,6 +3,7 @@
     <string name="splash_tagline">Умная реклама, простая интеграция</string>
     <string name="splash_loading">Загрузка…</string>
     <string name="btn_native_ads">Нативная реклама</string>
+    <string name="btn_full_screen_native">Нативная реклама на весь экран</string>
     <string name="btn_banner_ads">Баннерная реклама</string>
     <string name="btn_interstitial_ads">Межстраничная реклама</string>
     <string name="btn_event">Событие</string>

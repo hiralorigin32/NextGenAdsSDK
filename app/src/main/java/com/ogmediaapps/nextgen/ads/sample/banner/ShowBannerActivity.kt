@@ -39,7 +39,7 @@ class ShowBannerActivity : BaseActivity() {
             binding.bannerContainer as ViewGroup,
             AdsConfig.bannerAdUnitId(type),
             type,
-            AdsConfig.showBanner,
+            AdsConfig.showAllBanner,
             AdsConfig.bannerShowMoreApp,
             AdsConfig.bannerOnlyShowMoreApp,
             AdCallback("ShowBanner"),

@@ -123,6 +123,7 @@
 
         <com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
             android:id="@+id/nextgen_native_ad_media"
+            android:background="@color/nextgen_ad_background_color"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_gravity="center_horizontal"

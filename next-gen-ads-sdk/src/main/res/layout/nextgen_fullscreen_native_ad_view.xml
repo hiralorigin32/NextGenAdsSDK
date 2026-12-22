@@ -21,7 +21,7 @@
             android:layout_height="wrap_content"
             android:background="@drawable/nextgen_fullscreen_panel_background"
             android:orientation="vertical"
-            android:paddingHorizontal="20dp"
+            android:paddingHorizontal="15dp"
             android:paddingTop="12dp"
             android:paddingBottom="20dp">
 
@@ -52,6 +52,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:ellipsize="end"
+                    android:textAlignment="viewStart"
                     android:fontFamily="?attr/nextgenAdFontMedium"
                     android:maxLines="1"
                     android:textColor="#FFFFFFFF"
@@ -66,6 +67,7 @@
                 android:ellipsize="end"
                 android:fontFamily="?attr/nextgenAdFontRegular"
                 android:maxLines="1"
+                android:textAlignment="viewStart"
                 android:textColor="#FFFFFFFF"
                 android:textSize="14sp" />
 
