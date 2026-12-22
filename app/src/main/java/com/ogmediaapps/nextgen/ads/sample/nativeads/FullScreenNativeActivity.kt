@@ -45,9 +45,18 @@ class FullScreenNativeActivity : BaseActivity() {
             finish()
         }
 
-
+        // Recreated (e.g. the device theme changed) after the close button was shown: keep it, don't wait again
+        if (savedInstanceState?.getBoolean(KEY_CLOSE_SHOWN) == true) {
+            isCountdownStarted = true
+            binding.btnClose.isVisible = true
+        }
 
         showAd()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_CLOSE_SHOWN, binding.btnClose.isVisible)
     }
 
     private fun showAd() {
@@ -107,6 +116,7 @@ class FullScreenNativeActivity : BaseActivity() {
         }
     }
 
-
-
+    private companion object {
+        const val KEY_CLOSE_SHOWN = "close_button_shown"
+    }
 }

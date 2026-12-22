@@ -5,7 +5,7 @@ plugins {
     id("maven-publish")
 }
 
-val libVersion = "1.0.0-alpha-09"
+val libVersion = "1.0.0-alpha-10"
 
 android {
     namespace = "com.ogmediaapps.nextgen.ads"

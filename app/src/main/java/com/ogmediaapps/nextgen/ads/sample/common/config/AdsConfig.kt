@@ -45,7 +45,7 @@ object AdsConfig {
     // Seconds after the full screen native ad appears before its close button is shown
     var fullScreenNativeCloseDelaySec = 5
     // Height in dp of the BIG native ad; null = not set, the SDK default (300dp) is used
-    var nativeBigHeightDp: Int = 320
+    var nativeBigHeightDp: Int = 300
     // Remote Config: true = full-screen native hides the status bar and navigation bar (swipe to show them briefly)
     var fullScreenHideSystemBars = true
     var isInterAdsEnabled = true
