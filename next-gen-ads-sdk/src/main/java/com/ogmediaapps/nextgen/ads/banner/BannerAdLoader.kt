@@ -7,23 +7,25 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import com.google.android.libraries.ads.mobile.sdk.common.AdValue
 import com.google.android.libraries.ads.mobile.sdk.banner.AdSize
 import com.google.android.libraries.ads.mobile.sdk.banner.AdView
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAd
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdEventCallback
+import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
+import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
 import com.ogmediaapps.nextgen.ads.R
 import com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout
 import com.ogmediaapps.nextgen.ads.moreapps.NextGenMoreAppsManager
@@ -41,6 +43,7 @@ internal class BannerAdLoader(
     private val showMoreApp: Boolean,
     private val onlyShowMoreApp: Boolean,
     private val callback: NextGenAdCallback? = null,
+    private val onPaidEvent: Boolean = false,
 ) : DefaultLifecycleObserver {
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -155,6 +158,13 @@ internal class BannerAdLoader(
                 mainHandler.post { callback?.onAdShowed() }
             }
 
+            override fun onAdPaid(value: AdValue) {
+
+                mainHandler.post { callback?.onAdPaid(value) }
+
+                if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+            }
+
             override fun onAdClicked() {
                 NativeAdAnalytics.logClicked(placement)
                 mainHandler.post { callback?.onAdClicked() }
@@ -195,10 +205,9 @@ internal class BannerAdLoader(
     private fun showMoreAppsCard(app: MoreAppsApp) {
         val frame = slot ?: return
         val card = MoreAppsCardBinder.inflate(frame, moreAppsCardStyle(), app) {
-            NativeAdAnalytics.logMoreClicked(placement)
+            NativeAdAnalytics.onMoreAppsClicked()
             callback?.onMoreAppsClicked()
         }
-        NativeAdAnalytics.logMoreShowed(placement)
         frame.addView(card, 0, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
         val cardHeightPx = moreAppsCardHeightPx()

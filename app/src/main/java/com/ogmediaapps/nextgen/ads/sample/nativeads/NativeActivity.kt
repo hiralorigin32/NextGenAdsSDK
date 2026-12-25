@@ -1,7 +1,6 @@
 package com.ogmediaapps.nextgen.ads.sample.nativeads
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
@@ -22,9 +21,8 @@ class NativeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        logScreenEvent("Create")
         onBackPressedDispatcher.addCallback(this) {
-            logScreenEvent("Back")
+            logPreloadedAds("onBack")
             finish()
         }
         enableEdgeToEdge()
@@ -61,12 +59,10 @@ class NativeActivity : BaseActivity() {
 
     // Preloads a single native type with its own ad unit ID; the SDK keeps one preloaded ad per ad unit ID.
     private fun preloadNative(type: NativeType) {
-        logScreenEvent("Preload" + type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
         setPreloading(type, true)
 
-        fun finish(message: String) {
+        fun finish() {
             setPreloading(type, false)
-            showToast(message)
         }
 
         val enabled = AdsConfig.showNative && !AdsConfig.nativeOnlyShowMoreApp
@@ -76,17 +72,17 @@ class NativeActivity : BaseActivity() {
             object : AdCallback("NativePreload") {
                 override fun onAdLoaded() {
                     super.onAdLoaded()
-                    finish(getString(R.string.toast_native_preloaded, type.name))
+                    finish()
                 }
 
                 override fun onAdFailedToLoad(code: String, message: String) {
                     super.onAdFailedToLoad(code, message)
-                    finish(getString(R.string.toast_native_preload_failed, "${type.name}: $message"))
+                    finish()
                 }
 
                 override fun onAdHidden() {
                     super.onAdHidden()
-                    finish(getString(R.string.toast_native_preload_disabled))
+                    finish()
                 }
             },
             "NativeAct_native",
@@ -100,17 +96,10 @@ class NativeActivity : BaseActivity() {
     }
 
     private fun clearNative(type: NativeType) {
-        logScreenEvent("Clear" + type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
         NextGenAds.clearPreloadedNative(AdsConfig.nativeAdUnitId(type), "NativeAct_native")
-        showToast(getString(R.string.toast_preload_cleared))
-    }
-
-    private fun showToast(message: String) {
-        Toast.makeText(applicationContext, message, Toast.LENGTH_SHORT).show()
     }
 
     private fun openNative(type: NativeType) {
-        logScreenEvent(type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
         startActivity(ShowNativeActivity.newIntent(this, type))
     }
 

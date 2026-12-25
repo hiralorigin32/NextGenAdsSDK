@@ -6,6 +6,8 @@
     <string name="btn_full_screen_native">ফুল স্ক্রিন নেটিভ বিজ্ঞাপন</string>
     <string name="btn_banner_ads">ব্যানার বিজ্ঞাপন</string>
     <string name="btn_interstitial_ads">ইন্টারস্টিশিয়াল বিজ্ঞাপন</string>
+    <string name="btn_rewarded_ads">পুরস্কৃত বিজ্ঞাপন</string>
+    <string name="btn_rewarded_interstitial_ads">পুরস্কৃত ইন্টারস্টিশিয়াল বিজ্ঞাপন</string>
     <string name="btn_event">ইভেন্ট</string>
     <string name="btn_box">বক্স</string>
     <string name="msg_button_clicked">%1$s ক্লিক করা হয়েছে</string>
@@ -40,7 +42,6 @@
     <string name="rate_give_feedback">মতামত দিন</string>
     <string name="rate_on_play_store">Play Store-এ রেটিং দিন</string>
     <string name="rate_close">বন্ধ করুন</string>
-    <string name="rate_no_store">Play Store খোলা যায়নি</string>
     <string name="feedback_title">আপনার মতামত জানান</string>
     <string name="feedback_hint">আরও বিস্তারিত লিখুন যাতে আমরা দ্রুত আপনার সমস্যা খুঁজে সমাধান করতে পারি (কমপক্ষে 6টি অক্ষর)</string>
     <string name="feedback_submit">জমা দিন</string>
@@ -48,7 +49,6 @@
     <string name="feedback_too_short">অন্তত 6টি অক্ষর লিখুন</string>
     <string name="feedback_email_subject">%1$s মতামত</string>
     <string name="feedback_email_body">অ্যাপ: %1$s (সংস্করণ %2$s)\nরেটিং: %3$d / 5\nবিভাগ: %4$s\n\nমতামত:\n%5$s\n\n---\nডিভাইস: %6$s\nAndroid: %7$s</string>
-    <string name="feedback_no_email_app">কোনো ইমেল অ্যাপ পাওয়া যায়নি</string>
     <string name="feedback_header">মতামত</string>
     <string name="exit_dialog_title">অ্যাপ থেকে বের হন</string>
     <string name="exit_dialog_message">আপনি কি নিশ্চিত যে অ্যাপ থেকে বের হতে চান?</string>
@@ -56,14 +56,7 @@
     <string name="exit_dialog_btn_exit">বের হন</string>
     <string name="btn_preload">প্রিলোড</string>
     <string name="btn_clear">মুছুন</string>
-    <string name="toast_preload_cleared">প্রিলোড মুছে ফেলা হয়েছে</string>
     <string name="btn_show">দেখান</string>
-    <string name="toast_native_preloaded">নেটিভ বিজ্ঞাপন প্রিলোড হয়েছে: %1$s</string>
-    <string name="toast_native_preload_failed">নেটিভ বিজ্ঞাপন প্রিলোড ব্যর্থ: %1$s</string>
-    <string name="toast_native_preload_disabled">নেটিভ বিজ্ঞাপন প্রিলোড বন্ধ আছে</string>
-    <string name="toast_banner_preloaded">ব্যানার বিজ্ঞাপন প্রিলোড হয়েছে: %1$s</string>
-    <string name="toast_banner_preload_failed">ব্যানার বিজ্ঞাপন প্রিলোড ব্যর্থ: %1$s</string>
-    <string name="toast_banner_preload_disabled">ব্যানার বিজ্ঞাপন প্রিলোড বন্ধ আছে</string>
     <string-array name="feedback_categories">
         <item>ক্র্যাশ</item>
         <item>খারাপ মান</item>

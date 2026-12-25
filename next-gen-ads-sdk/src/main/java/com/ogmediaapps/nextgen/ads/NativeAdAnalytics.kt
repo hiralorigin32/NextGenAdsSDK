@@ -12,7 +12,7 @@ import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
 internal object NativeAdAnalytics {
 
     const val DEFAULT_DEV_TAG = "NextGenAds"
-    const val FIREBASE_EVENT_TAG = "NextGenAds-FA"
+    const val FIREBASE_EVENT_TAG = "NextGenAds"
 
     @Volatile
     var isLogEnabled = false
@@ -30,17 +30,13 @@ internal object NativeAdAnalytics {
     fun logShowFailed(placement: String, code: Any? = null, reason: String? = null) =
         log(placement, "show_failed", bundleOf("error_code" to code, "error_reason" to reason))
 
-    fun logReload(placement: String, reason: String) = log(placement, "reload", bundleOf("reason" to reason))
     fun logClicked(placement: String) {
         AppOpenAds.onAdClicked()
         log(placement, "clicked")
     }
     fun logShowed(placement: String) = log(placement, "showed")
-    fun logMoreShowed(placement: String) = log(placement, "more_showed")
-    fun logMoreClicked(placement: String) {
-        AppOpenAds.onAdClicked()
-        log(placement, "more_clicked")
-    }
+    // No event, but App Open must know the user is leaving through an ad
+    fun onMoreAppsClicked() = AppOpenAds.onAdClicked()
 
     fun logDebug(message: String?) = logDebug(DEFAULT_DEV_TAG, message)
 

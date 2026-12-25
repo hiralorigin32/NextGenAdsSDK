@@ -3,7 +3,7 @@
     android:id="@+id/nextgen_native_ad_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FF000000">
+    android:background="@color/nextgen_ad_background_color">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,7 +19,6 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/nextgen_fullscreen_panel_background"
             android:orientation="vertical"
             android:paddingHorizontal="15dp"
             android:paddingTop="12dp"
@@ -55,7 +54,7 @@
                     android:textAlignment="viewStart"
                     android:fontFamily="?attr/nextgenAdFontMedium"
                     android:maxLines="1"
-                    android:textColor="#FFFFFFFF"
+                    android:textColor="@color/nextgen_ad_textColor"
                     android:textSize="17sp" />
             </LinearLayout>
 
@@ -68,7 +67,7 @@
                 android:fontFamily="?attr/nextgenAdFontRegular"
                 android:maxLines="1"
                 android:textAlignment="viewStart"
-                android:textColor="#FFFFFFFF"
+                android:textColor="@color/nextgen_ad_textColor"
                 android:textSize="14sp" />
 
             <TextView

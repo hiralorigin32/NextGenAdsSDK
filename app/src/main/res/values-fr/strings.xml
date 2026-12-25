@@ -6,6 +6,8 @@
     <string name="btn_full_screen_native">Publicité native plein écran</string>
     <string name="btn_banner_ads">Bannières publicitaires</string>
     <string name="btn_interstitial_ads">Publicités interstitielles</string>
+    <string name="btn_rewarded_ads">Publicités avec récompense</string>
+    <string name="btn_rewarded_interstitial_ads">Interstitiels avec récompense</string>
     <string name="btn_event">Événement</string>
     <string name="btn_box">Boîte</string>
     <string name="msg_button_clicked">%1$s sélectionné</string>
@@ -40,7 +42,6 @@
     <string name="rate_give_feedback">Donner mon avis</string>
     <string name="rate_on_play_store">Noter sur le Play Store</string>
     <string name="rate_close">Fermer</string>
-    <string name="rate_no_store">Impossible d’ouvrir le Play Store</string>
     <string name="feedback_title">Partagez votre avis</string>
     <string name="feedback_hint">Donnez-nous plus de détails afin que nous puissions trouver et résoudre votre problème plus vite (au moins 6 caractères)</string>
     <string name="feedback_submit">Envoyer</string>
@@ -48,7 +49,6 @@
     <string name="feedback_too_short">Veuillez saisir au moins 6 caractères</string>
     <string name="feedback_email_subject">Avis sur %1$s</string>
     <string name="feedback_email_body">Application : %1$s (version %2$s)\nNote : %3$d / 5\nCatégories : %4$s\n\nAvis :\n%5$s\n\n---\nAppareil : %6$s\nAndroid : %7$s</string>
-    <string name="feedback_no_email_app">Aucune application de messagerie trouvée</string>
     <string name="feedback_header">Avis</string>
     <string name="exit_dialog_title">Quitter l’application</string>
     <string name="exit_dialog_message">Voulez-vous vraiment quitter l’application ?</string>
@@ -56,14 +56,7 @@
     <string name="exit_dialog_btn_exit">Quitter</string>
     <string name="btn_preload">Précharger</string>
     <string name="btn_clear">Effacer</string>
-    <string name="toast_preload_cleared">Préchargement effacé</string>
     <string name="btn_show">Afficher</string>
-    <string name="toast_native_preloaded">Publicité native préchargée: %1$s</string>
-    <string name="toast_native_preload_failed">Échec du préchargement de la publicité native : %1$s</string>
-    <string name="toast_native_preload_disabled">Le préchargement des publicités natives est désactivé</string>
-    <string name="toast_banner_preloaded">Bannière préchargée : %1$s</string>
-    <string name="toast_banner_preload_failed">Échec du préchargement de la bannière : %1$s</string>
-    <string name="toast_banner_preload_disabled">Le préchargement des bannières est désactivé</string>
     <string-array name="feedback_categories">
         <item>Plantages</item>
         <item>Mauvaise qualité</item>

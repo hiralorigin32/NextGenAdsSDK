@@ -3,7 +3,6 @@ package com.ogmediaapps.nextgen.ads.sample.banner
 import androidx.activity.addCallback
 import android.os.Bundle
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
 import androidx.core.view.ViewCompat
@@ -31,15 +30,18 @@ class BannerActivity : BaseActivity() {
         setupHeader(binding.header, R.string.btn_banner_ads)
 
         setupClickListeners()
+        AdsConfig.showPaidEvent = false
 
-        NextGenAds.showBanner(this,
+        NextGenAds.showBanner(
+            this,
             binding.bannerContainer as ViewGroup,
             AdsConfig.BANNER_ID,
             BannerType.SIMPLE,
             AdsConfig.showBanner,
             AdsConfig.bannerShowMoreApp,
             AdsConfig.bannerOnlyShowMoreApp,
-//            AdCallback("ShowBanner")
+            true,
+//          AdCallback("ShowBanner")
             object : AdCallback("BannerPreload") {
                 override fun onAdLoaded() {
                     super.onAdLoaded()
@@ -54,13 +56,13 @@ class BannerActivity : BaseActivity() {
                     super.onAdShowed()
                 }
 
-            }
+
+            },
         )
 
-        logScreenEvent("Create")
 
         onBackPressedDispatcher.addCallback(this) {
-            logScreenEvent("Back")
+            logPreloadedAds("onBack")
             finish()
         }
     }
@@ -97,12 +99,10 @@ class BannerActivity : BaseActivity() {
 
     // Preloads a single banner type; the SDK keeps one preloaded ad per ad unit ID + type.
     private fun preloadBanner(type: BannerType) {
-        logScreenEvent("Preload" + type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
         setPreloading(type, true)
 
-        fun finish(message: String) {
+        fun finish() {
             setPreloading(type, false)
-            showToast(message)
         }
 
         val enabled = AdsConfig.showAllBanner && !AdsConfig.bannerOnlyShowMoreApp
@@ -114,17 +114,17 @@ class BannerActivity : BaseActivity() {
             object : AdCallback("BannerPreload") {
                 override fun onAdLoaded() {
                     super.onAdLoaded()
-                    finish(getString(R.string.toast_banner_preloaded, type.name))
+                    finish()
                 }
 
                 override fun onAdFailedToLoad(code: String, message: String) {
                     super.onAdFailedToLoad(code, message)
-                    finish(getString(R.string.toast_banner_preload_failed, "${type.name}: $message"))
+                    finish()
                 }
 
                 override fun onAdHidden() {
                     super.onAdHidden()
-                    finish(getString(R.string.toast_banner_preload_disabled))
+                    finish()
                 }
             },
             "BannerAct_banner",
@@ -138,17 +138,10 @@ class BannerActivity : BaseActivity() {
     }
 
     private fun clearBanner(type: BannerType) {
-        logScreenEvent("Clear" + type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
         NextGenAds.clearPreloadedBanner(AdsConfig.bannerAdUnitId(type), type, "BannerAct_banner")
-        showToast(getString(R.string.toast_preload_cleared))
-    }
-
-    private fun showToast(message: String) {
-        Toast.makeText(applicationContext, message, Toast.LENGTH_SHORT).show()
     }
 
     private fun openBanner(type: BannerType) {
-        logScreenEvent(type.name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercase) } + "Click")
         startActivity(ShowBannerActivity.newIntent(this, type))
     }
 

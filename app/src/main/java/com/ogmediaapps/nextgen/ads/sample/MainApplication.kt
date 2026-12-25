@@ -58,6 +58,6 @@ class MainApplication : Application() {
     }
 
     private companion object {
-        const val TAG = "NextGenAdsSDK"
+        const val TAG = "NextGenAds"
     }
 }

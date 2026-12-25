@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_background"
+    android:orientation="vertical"
+    tools:context=".rewarded.RewardedActivity">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <!-- One card per ad type: title + Preload / Clear / Show actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_large"
+            android:paddingTop="@dimen/spacing_medium"
+            android:paddingBottom="@dimen/spacing_large">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_ad_type_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:includeFontPadding="false"
+                    android:text="@string/btn_rewarded_ads"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/preloadRewarded"
+                        layout="@layout/view_preload_button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnClearRewarded"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <Button
+                            android:id="@+id/btnRewarded"
+                            style="@style/Widget.NextGenAds.CardActionButton"
+                            android:layout_width="match_parent"
+                            android:background="@drawable/bg_menu_button"
+                            android:text="@string/btn_show"
+                            android:textColor="@color/text_primary"
+                            app:backgroundTint="@null" />
+
+                        <!-- Shown over the button while the ad loads; elevation keeps it above the button -->
+                        <ProgressBar
+                            android:id="@+id/progressRewarded"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:elevation="8dp"
+                            android:indeterminateTint="@color/text_primary"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_medium"
+                android:background="@drawable/bg_ad_type_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:includeFontPadding="false"
+                    android:text="@string/btn_rewarded_interstitial_ads"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/preloadRewardedInterstitial"
+                        layout="@layout/view_preload_button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btnClearRewardedInterstitial"
+                        style="@style/Widget.NextGenAds.CardActionButton"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="@dimen/spacing_medium"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preload_button"
+                        android:text="@string/btn_clear"
+                        android:textColor="@color/colorPrimary"
+                        app:backgroundTint="@null" />
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <Button
+                            android:id="@+id/btnRewardedInterstitial"
+                            style="@style/Widget.NextGenAds.CardActionButton"
+                            android:layout_width="match_parent"
+                            android:background="@drawable/bg_menu_button"
+                            android:text="@string/btn_show"
+                            android:textColor="@color/text_primary"
+                            app:backgroundTint="@null" />
+
+                        <!-- Shown over the button while the ad loads; elevation keeps it above the button -->
+                        <ProgressBar
+                            android:id="@+id/progressRewardedInterstitial"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:elevation="8dp"
+                            android:indeterminateTint="@color/text_primary"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -6,6 +6,8 @@
     <string name="btn_full_screen_native">फुल स्क्रीन नेटिव विज्ञापन</string>
     <string name="btn_banner_ads">बैनर विज्ञापन</string>
     <string name="btn_interstitial_ads">इंटरस्टिशियल विज्ञापन</string>
+    <string name="btn_rewarded_ads">रिवॉर्ड वाले विज्ञापन</string>
+    <string name="btn_rewarded_interstitial_ads">रिवॉर्ड वाले इंटरस्टिशियल विज्ञापन</string>
     <string name="btn_event">इवेंट</string>
     <string name="btn_box">बॉक्स</string>
     <string name="msg_button_clicked">%1$s पर क्लिक किया गया</string>
@@ -40,7 +42,6 @@
     <string name="rate_give_feedback">फ़ीडबैक दें</string>
     <string name="rate_on_play_store">Play Store पर रेट करें</string>
     <string name="rate_close">बंद करें</string>
-    <string name="rate_no_store">Play Store नहीं खुल सका</string>
     <string name="feedback_title">अपना फ़ीडबैक साझा करें</string>
     <string name="feedback_hint">कृपया अधिक विवरण दें ताकि हम आपकी समस्या जल्दी ढूँढकर हल कर सकें (कम से कम 6 अक्षर)</string>
     <string name="feedback_submit">भेजें</string>
@@ -48,7 +49,6 @@
     <string name="feedback_too_short">कृपया कम से कम 6 अक्षर लिखें</string>
     <string name="feedback_email_subject">%1$s फ़ीडबैक</string>
     <string name="feedback_email_body">ऐप: %1$s (वर्शन %2$s)\nरेटिंग: %3$d / 5\nश्रेणियाँ: %4$s\n\nफ़ीडबैक:\n%5$s\n\n---\nडिवाइस: %6$s\nAndroid: %7$s</string>
-    <string name="feedback_no_email_app">कोई ईमेल ऐप नहीं मिला</string>
     <string name="feedback_header">फ़ीडबैक</string>
     <string name="exit_dialog_title">ऐप से बाहर निकलें</string>
     <string name="exit_dialog_message">क्या आप वाकई ऐप से बाहर निकलना चाहते हैं?</string>
@@ -56,14 +56,7 @@
     <string name="exit_dialog_btn_exit">बाहर निकलें</string>
     <string name="btn_preload">प्रीलोड</string>
     <string name="btn_clear">साफ़ करें</string>
-    <string name="toast_preload_cleared">प्रीलोड साफ़ किया गया</string>
     <string name="btn_show">दिखाएँ</string>
-    <string name="toast_native_preloaded">नेटिव विज्ञापन प्रीलोड हो गया: %1$s</string>
-    <string name="toast_native_preload_failed">नेटिव विज्ञापन प्रीलोड विफल: %1$s</string>
-    <string name="toast_native_preload_disabled">नेटिव विज्ञापन प्रीलोड बंद है</string>
-    <string name="toast_banner_preloaded">बैनर विज्ञापन प्रीलोड हो गया: %1$s</string>
-    <string name="toast_banner_preload_failed">बैनर विज्ञापन प्रीलोड विफल: %1$s</string>
-    <string name="toast_banner_preload_disabled">बैनर विज्ञापन प्रीलोड बंद है</string>
     <string-array name="feedback_categories">
         <item>क्रैश</item>
         <item>खराब गुणवत्ता</item>

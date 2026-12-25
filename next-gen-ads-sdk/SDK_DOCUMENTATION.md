@@ -12,7 +12,7 @@
     <th>🔒 Distribution</th>
   </tr>
   <tr>
-    <td align="center"><code>1.0.0-alpha-07</code></td>
+    <td align="center"><code>1.0.0-alpha-10</code></td>
     <td align="center"><b>Android 8.0+</b> (API 26)</td>
     <td align="center"><b>Kotlin</b></td>
     <td align="center"><b>Internal</b></td>
@@ -75,7 +75,7 @@ The SDK is a JitPack dependency. The sample app uses a version catalog.
 ```toml
 [versions]
 googleServices = "4.6.0"
-nextgenAds = "1.0.0-alpha-07"
+nextgenAds = "1.0.0-alpha-10"
 
 [libraries]
 nextgen-ads = { module = "com.github.hiralorigin32:NextGenAdsSDK", version.ref = "nextgenAds" }

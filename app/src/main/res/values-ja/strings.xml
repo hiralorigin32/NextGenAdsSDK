@@ -6,6 +6,8 @@
     <string name="btn_full_screen_native">フルスクリーンネイティブ広告</string>
     <string name="btn_banner_ads">バナー広告</string>
     <string name="btn_interstitial_ads">インタースティシャル広告</string>
+    <string name="btn_rewarded_ads">リワード広告</string>
+    <string name="btn_rewarded_interstitial_ads">リワード インタースティシャル広告</string>
     <string name="btn_event">イベント</string>
     <string name="btn_box">ボックス</string>
     <string name="msg_button_clicked">%1$sをクリックしました</string>
@@ -40,7 +42,6 @@
     <string name="rate_give_feedback">フィードバックを送る</string>
     <string name="rate_on_play_store">Playストアで評価</string>
     <string name="rate_close">閉じる</string>
-    <string name="rate_no_store">Playストアを開けませんでした</string>
     <string name="feedback_title">ご意見をお聞かせください</string>
     <string name="feedback_hint">問題をより早く特定して解決できるよう、詳しくご記入ください（6文字以上）</string>
     <string name="feedback_submit">送信</string>
@@ -48,7 +49,6 @@
     <string name="feedback_too_short">6文字以上入力してください</string>
     <string name="feedback_email_subject">%1$sへのフィードバック</string>
     <string name="feedback_email_body">アプリ：%1$s（バージョン %2$s）\n評価：%3$d / 5\nカテゴリ：%4$s\n\nフィードバック：\n%5$s\n\n---\n端末：%6$s\nAndroid：%7$s</string>
-    <string name="feedback_no_email_app">メールアプリが見つかりません</string>
     <string name="feedback_header">フィードバック</string>
     <string name="exit_dialog_title">アプリを終了</string>
     <string name="exit_dialog_message">アプリを終了してもよろしいですか？</string>
@@ -56,14 +56,7 @@
     <string name="exit_dialog_btn_exit">終了</string>
     <string name="btn_preload">事前読み込み</string>
     <string name="btn_clear">クリア</string>
-    <string name="toast_preload_cleared">事前読み込みをクリアしました</string>
     <string name="btn_show">表示</string>
-    <string name="toast_native_preloaded">ネイティブ広告を事前読み込みしました: %1$s</string>
-    <string name="toast_native_preload_failed">ネイティブ広告の事前読み込みに失敗：%1$s</string>
-    <string name="toast_native_preload_disabled">ネイティブ広告の事前読み込みは無効です</string>
-    <string name="toast_banner_preloaded">バナー広告を事前読み込みしました：%1$s</string>
-    <string name="toast_banner_preload_failed">バナー広告の事前読み込みに失敗：%1$s</string>
-    <string name="toast_banner_preload_disabled">バナー広告の事前読み込みは無効です</string>
     <string-array name="feedback_categories">
         <item>クラッシュ</item>
         <item>品質が悪い</item>

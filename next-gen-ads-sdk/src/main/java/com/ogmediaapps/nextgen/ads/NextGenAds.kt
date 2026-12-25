@@ -8,6 +8,8 @@ import android.util.Log
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
+import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
+import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
 import com.ogmediaapps.nextgen.ads.banner.BannerAdLoader
 import com.ogmediaapps.nextgen.ads.banner.BannerAdPreloader
 import com.ogmediaapps.nextgen.ads.banner.BannerType
@@ -18,6 +20,8 @@ import com.ogmediaapps.nextgen.ads.nativeads.NativeAdLoader
 import com.ogmediaapps.nextgen.ads.nativeads.NativeAdPreloader
 import com.ogmediaapps.nextgen.ads.nativeads.NativeStyle
 import com.ogmediaapps.nextgen.ads.nativeads.NativeType
+import com.ogmediaapps.nextgen.ads.rewarded.RewardedAdLoader
+import com.ogmediaapps.nextgen.ads.rewarded.RewardedType
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import kotlinx.coroutines.runBlocking
@@ -95,6 +99,7 @@ object NextGenAds {
         // Holds the worker thread, so ads requested in the meantime load once the SDK is ready
         adsExecutor.execute {
             val isSuccess = runBlocking { NextGenAdsManager.awaitReady() }
+            if (isSuccess) logEvent("Initialized_NextGenAdsSDK")
             if (listener != null) notifyInitialized(listener, isSuccess)
         }
     }
@@ -112,8 +117,10 @@ object NextGenAds {
         isEnabled: Boolean,
         showMoreApp: Boolean = false,
         onlyShowMoreApp: Boolean = false,
+        onPaidEvent: Boolean = true,
         callback: NextGenAdCallback? = null,
         preloadKey: String? = null,
+
     ) {
         if (!isEnabled) {
             Log.e(TAG, "Banner disabled; not loading $type $adUnitId")
@@ -141,7 +148,7 @@ object NextGenAds {
             callback?.onAdHidden()
             return
         }
-        BannerAdLoader(activity, container, adUnitId, type, preloadKey ?: adUnitId, showMoreApp, onlyShowMoreApp, callback).load()
+        BannerAdLoader(activity, container, adUnitId, type, preloadKey ?: adUnitId, showMoreApp, onlyShowMoreApp, callback, onPaidEvent).load()
     }
 
     @JvmStatic
@@ -237,6 +244,8 @@ object NextGenAds {
         style: NativeStyle = NativeStyle.STYLE_1,
         preloadKey: String? = null,
         heightDp: Int? = null,
+        /** true: the SDK also records the ad's revenue with [NextGenPaidEventManager]. [NextGenAdCallback.onAdPaid] is called either way. */
+        onPaidEvent: Boolean = true,
     ) {
 
 
@@ -267,7 +276,96 @@ object NextGenAds {
             return
         }
 
-        NativeAdLoader(activity, container, adUnitId, type, preloadKey ?: adUnitId, showMoreApp, onlyShowMoreApp, callback, style, heightDp).load()
+        NativeAdLoader(activity, container, adUnitId, type, preloadKey ?: adUnitId, showMoreApp, onlyShowMoreApp, callback, style, heightDp, onPaidEvent).load()
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    fun preloadRewarded(
+        context: Context,
+        adUnitId: String,
+        type: RewardedType = RewardedType.REWARDED,
+        isEnabled: Boolean = true,
+        callback: NextGenAdCallback? = null,
+        preloadKey: String? = null,
+    ) {
+        if (!isEnabled) {
+            Log.e(TAG, "$type preload disabled ($adUnitId)")
+            callback?.onAdHidden()
+            return
+        }
+        if (!NextGenAdsManager.isInitialized()) {
+            NextGenAdsManager.initialize(context)
+            callback?.onAdHidden()
+            return
+        }
+        if (!isInitializeCalled) {
+            Log.e(TAG, "NextGenAds.initialize() must be called before preloadRewarded()")
+            callback?.onAdHidden()
+            return
+        }
+        if (!isOnline()) {
+            Log.e(TAG, "No internet; not preloading $type ($adUnitId)")
+            callback?.onAdFailedToLoad("no_internet", "No internet connection")
+            return
+        }
+        RewardedAdLoader.preload(adUnitId, preloadKey ?: adUnitId, type, callback)
+    }
+
+    /**
+     * Shows the preloaded ad right away; without one, loads it and then shows. The reward comes in
+     * [NextGenAdCallback.onUserEarnedReward]. [NextGenAdCallback.onAdHidden] means nothing will be shown.
+     */
+    @JvmStatic
+    @JvmOverloads
+    fun showRewarded(
+        activity: ComponentActivity,
+        adUnitId: String,
+        type: RewardedType = RewardedType.REWARDED,
+        isEnabled: Boolean,
+        callback: NextGenAdCallback? = null,
+        onPaidEvent: Boolean = true,
+        preloadKey: String? = null,
+    ) {
+        if (!isEnabled) {
+            Log.e(TAG, "$type disabled ($adUnitId)")
+            callback?.onAdHidden()
+            return
+        }
+        if (!NextGenAdsManager.isInitialized()) {
+            NextGenAdsManager.initialize(activity)
+            callback?.onAdHidden()
+            return
+        }
+        if (!isInitializeCalled) {
+            Log.e(TAG, "NextGenAds.initialize() must be called before showRewarded()")
+            callback?.onAdHidden()
+            return
+        }
+        if (!isOnline()) {
+            Log.e(TAG, "No internet; not showing $type ($adUnitId)")
+            callback?.onAdHidden()
+            return
+        }
+        RewardedAdLoader.show(activity, adUnitId, preloadKey ?: adUnitId, type, callback, onPaidEvent)
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    fun clearPreloadedRewarded(adUnitId: String, type: RewardedType = RewardedType.REWARDED, preloadKey: String? = null) =
+        RewardedAdLoader.clear(preloadKey ?: adUnitId, type)
+
+    /** Logs every preloaded (ready or loading) ad under the "NextGenAds" tag. Call on the main thread. */
+    @JvmStatic
+    fun logPreloadedAds(from: String) {
+        val ads = buildList {
+            BannerAdPreloader.status().forEach { add("banner $it") }
+            NativeAdPreloader.status().forEach { add("native $it") }
+            GoogleInterAds.status().forEach { add("inter $it") }
+            RewardedAdLoader.status().forEach { add("rewarded $it") }
+            AppOpenAds.status()?.let { add("app_open: $it") }
+        }
+        Log.e(TAG, "[$from] preloaded ads: " + if (ads.isEmpty()) "none" else ads.joinToString())
     }
 
     @JvmStatic

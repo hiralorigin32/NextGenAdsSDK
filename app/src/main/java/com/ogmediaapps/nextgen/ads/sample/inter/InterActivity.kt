@@ -17,7 +17,6 @@ class InterActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        logScreenEvent("Create")
         enableEdgeToEdge()
 
         binding = ActivityInterBinding.inflate(layoutInflater)
@@ -27,16 +26,16 @@ class InterActivity : BaseActivity() {
         setupHeader(binding.header, R.string.btn_interstitial_ads)
 
         binding.btnShowInter.setOnClickListener {
-            logScreenEvent("ShowAdClick")
-            GoogleInterAds.show(this, showCallback = AdCallback("InterButton"), preloadKey = "InterAct_inter")
+            GoogleInterAds.show(this, showCallback = AdCallback("InterButton"), preloadKey = "InterAct_inter", onPaidEvent = true)
         }
 
         onBackPressedDispatcher.addCallback(this) {
-            logScreenEvent("Back")
+            logPreloadedAds("onBack")
             GoogleInterAds.show(
                 this@InterActivity,
                 showCallback = AdCallback("InterBack"),
                 preloadKey = "InterAct_inter",
+                onPaidEvent = true,
             ) { finish() }
         }
     }

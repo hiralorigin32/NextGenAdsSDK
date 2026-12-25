@@ -28,19 +28,17 @@ class LanguageActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        logScreenEvent("Create")
         enableEdgeToEdge()
         binding = ActivityLanguageBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applySystemBarInsets()
 
         GoogleInterAds.load(this, AdsConfig.LANGUAGE_INTER_ID, AdsConfig.isInterAdsEnabled, false, AdsConfig.interMaxShow, AdsConfig.interGapBetweenInter, AdsConfig.interCountdownMs, "LanguageAct_inter") { loaded ->
-            Log.e("hp", "Interstitial ready: $loaded")
+            Log.e("NextGenAds", "Interstitial ready: $loaded")
         }
 
         adapter = LanguageAdapter(viewModel.languages, viewModel.selectedCode) {
             viewModel.select(it.code)
-            logScreenEvent("ItemClick", Bundle().apply { putString("language", it.code) })
         }
 
         binding.languageList.layoutManager = LinearLayoutManager(this)
@@ -54,13 +52,14 @@ class LanguageActivity : BaseActivity() {
         }
 
         onBackPressedDispatcher.addCallback(this) {
-            logScreenEvent("Back")
+            logPreloadedAds("onBack")
 
             GoogleInterAds.show(
                 this@LanguageActivity,
                 from = "language back",
                 showCallback = AdCallback("LanguageBackInter"),
                 preloadKey = "LanguageAct_inter", // The same key that is used for load must be used in show.
+                onPaidEvent = true,
             ) {
                 if (isFirstRun) {
                     openNextAndFinish()
@@ -90,6 +89,7 @@ class LanguageActivity : BaseActivity() {
             AdsConfig.languageNativeOnlyShowMoreApp,
             AdCallback("LanguageNative"),
             heightDp = if (isBig) AdsConfig.nativeBigHeightDp else null,
+            onPaidEvent = true,
         )
     }
 
@@ -98,7 +98,6 @@ class LanguageActivity : BaseActivity() {
     }
 
     private fun confirm() {
-        logScreenEvent("NextClick", Bundle().apply { putString("language", viewModel.selectedCode) })
         viewModel.saveSelection()
         openNextAndFinish()
     }

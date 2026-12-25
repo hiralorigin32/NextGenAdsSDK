@@ -8,8 +8,6 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import android.os.Bundle
-import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.sample.R
 import com.ogmediaapps.nextgen.ads.sample.main.MainActivity
 import com.ogmediaapps.nextgen.ads.sample.splash.SplashActivity
@@ -18,7 +16,6 @@ import com.ogmediaapps.nextgen.ads.sample.splash.SplashActivity
 class FirebaseMSGService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
-        NextGenAds.logEvent("fcm_new_token")
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
@@ -29,10 +26,6 @@ class FirebaseMSGService : FirebaseMessagingService() {
             var strKey: String? = null
             var strValue: String? = null
             for ((key, value) in data) {
-                NextGenAds.logEvent("fcm_data_received", Bundle().apply {
-                    putString("key", key.take(40))
-                    putString("value", value.take(100))
-                })
                 strKey = key
                 strValue = value
             }

@@ -34,12 +34,10 @@ class ExitDialog(
         dialog.behavior.skipCollapsed = true
 
         binding.btnDialogCancel.setOnClickListener {
-            NextGenAds.logEvent("ExitDialogCancelClick")
             dialog.dismiss()
         }
 
         binding.btnDialogExit.setOnClickListener {
-            NextGenAds.logEvent("ExitDialogExitClick")
             dialog.dismiss()
             onExit()
         }
@@ -56,7 +54,6 @@ class ExitDialog(
 
         AppOpenAds.suppress()
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
-        NextGenAds.logEvent("ExitDialogShow")
         dialog.show()
     }
 
@@ -71,6 +68,7 @@ class ExitDialog(
             AdsConfig.exitNativeOnlyShowMoreApp,
             AdCallback("ExitDialogNative"),
             heightDp = AdsConfig.nativeBigHeightDp,
+            onPaidEvent = true,
         )
     }
 }

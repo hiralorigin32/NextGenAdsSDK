@@ -6,6 +6,7 @@ import android.os.Looper
 import android.util.Log
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
+import com.google.android.libraries.ads.mobile.sdk.common.AdValue
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAdEventCallback
 import com.google.android.libraries.ads.mobile.sdk.common.Ad
@@ -15,10 +16,12 @@ import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdEventCallback
+import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
+import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
 import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
 import java.lang.ref.WeakReference
 
@@ -39,6 +42,7 @@ object SplashAds {
     private var openAdUnitId = ""
 
     private var callback: NextGenAdCallback? = null
+    private var onPaidEvent = true
 
     private var state = State.IDLE
     private var loadedAd: Ad? = null
@@ -57,9 +61,17 @@ object SplashAds {
 
     @JvmStatic
     @JvmOverloads
-    fun load(type: SplashAdType, interAdUnitId: String, openAdUnitId: String, callback: NextGenAdCallback? = null) = mainHandler.post {
+    fun load(
+        type: SplashAdType,
+        interAdUnitId: String,
+        openAdUnitId: String,
+        callback: NextGenAdCallback? = null,
+        /** true: the SDK also records the ad's revenue with [NextGenPaidEventManager]. [NextGenAdCallback.onAdPaid] is called either way. */
+        onPaidEvent: Boolean = true,
+    ) = mainHandler.post {
         reset()
         this.callback = callback
+        this.onPaidEvent = onPaidEvent
         steps = type.steps
         this.interAdUnitId = interAdUnitId
         this.openAdUnitId = openAdUnitId
@@ -201,6 +213,12 @@ object SplashAds {
             is InterstitialAd -> {
                 ad.adEventCallback = object : InterstitialAdEventCallback {
                     override fun onAdShowedFullScreenContent() = onShowed(format)
+
+                    override fun onAdPaid(value: AdValue) {
+                        mainHandler.post { callback?.onAdPaid(value) }
+                        if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+                    }
+
                     override fun onAdClicked() = onClicked(format)
                     override fun onAdDismissedFullScreenContent() = onDismissed()
                     override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) =
@@ -212,6 +230,12 @@ object SplashAds {
             is AppOpenAd -> {
                 ad.adEventCallback = object : AppOpenAdEventCallback {
                     override fun onAdShowedFullScreenContent() = onShowed(format)
+
+                    override fun onAdPaid(value: AdValue) {
+                        mainHandler.post { callback?.onAdPaid(value) }
+                        if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+                    }
+
                     override fun onAdClicked() = onClicked(format)
                     override fun onAdDismissedFullScreenContent() = onDismissed()
                     override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) =

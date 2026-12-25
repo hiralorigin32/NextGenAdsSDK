@@ -3,12 +3,14 @@ package com.ogmediaapps.nextgen.ads.inter
 import android.app.Activity
 import android.os.CountDownTimer
 import android.util.Log
+import com.google.android.libraries.ads.mobile.sdk.common.AdValue
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
 import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdEventCallback
+import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
@@ -64,6 +66,10 @@ object GoogleInterAds {
     @JvmStatic
     @JvmOverloads
     fun isLoading(adUnitId: String? = null, preloadKey: String? = null): Boolean = slotFor(adUnitId, preloadKey)?.loading == true
+
+    internal fun status(): List<String> = slots.mapNotNull { (key, slot) ->
+        if (slot.ad != null) "$key: ready" else if (slot.loading) "$key: loading" else null
+    }
 
     @JvmStatic
     fun shownCount(): Int = shownCount
@@ -163,6 +169,8 @@ object GoogleInterAds {
         showCallback: NextGenAdCallback? = null,
         adUnitId: String? = null,
         preloadKey: String? = null,
+        /** true: the SDK also records the ad's revenue with [NextGenPaidEventManager]. [NextGenAdCallback.onAdPaid] is called either way. */
+        onPaidEvent: Boolean = true,
         onDismissed: (() -> Unit)? = null,
     ) {
         activity.runOnUiThread {
@@ -193,7 +201,7 @@ object GoogleInterAds {
 
             skippedSinceLastShow = 0
             logDebug("Showing interstitial, adUnitId=$unitId, from=$from")
-            readyAd.adEventCallback = eventCallback(activity, unitId, slot, showCallback, onDismissed)
+            readyAd.adEventCallback = eventCallback(activity, unitId, slot, showCallback, onDismissed, onPaidEvent)
             readyAd.show(activity)
         }
     }
@@ -223,6 +231,7 @@ object GoogleInterAds {
         slot: Slot,
         showCallback: NextGenAdCallback?,
         onDismissed: (() -> Unit)?,
+        onPaidEvent: Boolean,
     ) = object : InterstitialAdEventCallback {
         override fun onAdShowedFullScreenContent() {
             activity.runOnUiThread {
@@ -235,6 +244,12 @@ object GoogleInterAds {
         }
 
         override fun onAdImpression() = logDebug("Interstitial IMPRESSION")
+
+
+        override fun onAdPaid(value: AdValue) {
+            activity.runOnUiThread { notify(showCallback) { onAdPaid(value) } }
+            if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+        }
 
         override fun onAdClicked() {
             logDebug("Interstitial CLICKED")

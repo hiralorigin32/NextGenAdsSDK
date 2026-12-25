@@ -27,18 +27,15 @@ class SettingActivity : BaseActivity() {
         setupHeader(binding.header, R.string.settings_title)
 
         binding.cardLanguage.setOnClickListener {
-            logScreenEvent("LanguageClick")
             startActivity(NextGenLanguage.createIntent(this))
         }
         binding.cardRate.setOnClickListener {
-            logScreenEvent("RateClick")
             RateDialog.show(this)
         }
         setupThemeOptions()
 
-        logScreenEvent("Create")
         onBackPressedDispatcher.addCallback(this) {
-            logScreenEvent("Back")
+            logPreloadedAds("onBack")
             finish()
         }
 
@@ -66,7 +63,6 @@ class SettingActivity : BaseActivity() {
                 else -> ThemeMode.SYSTEM
             }
             if (viewModel.isCurrentTheme(mode)) return@setOnCheckedChangeListener
-            logScreenEvent("Theme" + mode.name.lowercase().replaceFirstChar(Char::uppercase) + "Click")
             viewModel.saveTheme(mode)
         }
     }

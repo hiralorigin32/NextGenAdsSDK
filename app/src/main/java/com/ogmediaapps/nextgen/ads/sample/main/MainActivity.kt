@@ -27,6 +27,7 @@ import com.ogmediaapps.nextgen.ads.sample.inter.InterActivity
 import com.ogmediaapps.nextgen.ads.sample.nativeads.ExitDialog
 import com.ogmediaapps.nextgen.ads.sample.nativeads.FullScreenNativeActivity
 import com.ogmediaapps.nextgen.ads.sample.nativeads.NativeActivity
+import com.ogmediaapps.nextgen.ads.sample.rewarded.RewardedActivity
 import com.ogmediaapps.nextgen.ads.sample.settings.SettingActivity
 import com.ogmediaapps.nextgen.ads.sample.splash.SplashActivity
 import com.ogmediaapps.nextgen.ads.splash.InAppUpdateChecker
@@ -36,13 +37,10 @@ class MainActivity : BaseActivity() {
     private lateinit var binding: ActivityMainBinding
 
     private val notificationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            logScreenEvent(if (granted) "NotificationGranted" else "NotificationDenied")
-        }
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        logScreenEvent("Create")
         enableEdgeToEdge()
 
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -59,7 +57,8 @@ class MainActivity : BaseActivity() {
             AdsConfig.showMainBanner,
             AdsConfig.bannerShowMoreApp,
             AdsConfig.bannerOnlyShowMoreApp,
-            AdCallback("ShowBanner"))
+            true,
+            callback = AdCallback("ShowBanner"))
 
 //       Inter ad load
         GoogleInterAds.load(this, AdsConfig.INTER_ID, AdsConfig.isInterAdsEnabled, true, AdsConfig.interMaxShow, AdsConfig.interGapBetweenInter, AdsConfig.interCountdownMs, "InterAct_inter") { loaded ->
@@ -70,7 +69,7 @@ class MainActivity : BaseActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                logScreenEvent("Back")
+                logPreloadedAds("onBack")
                 exitDialog.show()
             }
         })
@@ -89,7 +88,7 @@ class MainActivity : BaseActivity() {
     // Installed here (after Splash / Remote Config), so the current ad unit ID is used right away.
     private fun setupAppOpenAds() {
         AppOpenAds.callback = AdCallback("AppOpen")
-        AppOpenAds.install(application, AdsConfig.APP_OPEN_ID, AdsConfig.isAppOpenEnabled)
+        AppOpenAds.install(application, AdsConfig.APP_OPEN_ID, AdsConfig.isAppOpenEnabled, onPaidEvent = true)
         AppOpenAds.excludeActivity(SplashActivity::class.java, SettingActivity::class.java)
     }
 
@@ -97,9 +96,7 @@ class MainActivity : BaseActivity() {
         InAppUpdateChecker.check(
             this,
             InAppUpdateChecker.InAppUpdateCheck(AdsConfig.updateCheckEnabled, AdsConfig.updateMinVersionCode),
-            onDone = { forcedDeclined ->
-                if (forcedDeclined) logScreenEvent("ForceUpdateDeclined")
-            },
+            onDone = { },
         )
     }
 
@@ -107,7 +104,6 @@ class MainActivity : BaseActivity() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || notificationAskedThisLaunch) return
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
         notificationAskedThisLaunch = true
-        logScreenEvent("NotificationRequest")
         notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
@@ -116,33 +112,34 @@ class MainActivity : BaseActivity() {
         btnFullScreenNative.setOnClickListener { onFullScreenNativeClicked() }
         btnBannerAds.setOnClickListener { onBannerAdsClicked() }
         btnInterstitialAds.setOnClickListener { onInterstitialAdsClicked() }
+
+        btnRewardedAds.setOnClickListener { onRewardedAdsClicked() }
         btnBox.setOnClickListener { onBoxClicked() }
         btnSettings.setOnClickListener { onSettingsClicked() }
     }
 
-    private fun onNativeAdsClicked() = openScreen("NativeClick", NativeActivity::class.java)
+    private fun onNativeAdsClicked() = openScreen(NativeActivity::class.java)
 
     private fun onFullScreenNativeClicked() {
-        if (!AdsConfig.showFullScreenNative) return logScreenEvent("FullScreenNativeDisabled")
-        openScreen("FullScreenNativeClick", FullScreenNativeActivity::class.java)
+        if (!AdsConfig.showFullScreenNative) return
+        openScreen(FullScreenNativeActivity::class.java)
     }
 
-    private fun onBannerAdsClicked() = openScreen("BannerClick", BannerActivity::class.java)
+    private fun onBannerAdsClicked() = openScreen(BannerActivity::class.java)
 
-    private fun onInterstitialAdsClicked() = openScreen("InterClick", InterActivity::class.java)
+    private fun onInterstitialAdsClicked() = openScreen(InterActivity::class.java)
 
-    private fun onSettingsClicked() = openScreen("SettingClick", SettingActivity::class.java)
+    private fun onRewardedAdsClicked() = openScreen(RewardedActivity::class.java)
+
+    private fun onSettingsClicked() = openScreen(SettingActivity::class.java)
 
     private fun onBoxClicked() {
-        logScreenEvent("BoxClick")
         OGEventBoxLog.setEnabled(this, true)
     }
 
-    private fun openScreen(event: String, screen: Class<*>) {
-        logScreenEvent(event)
+    private fun openScreen(screen: Class<*>) {
         startActivity(Intent(this, screen))
     }
-
 
     private fun applySystemBarInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
@@ -153,7 +150,7 @@ class MainActivity : BaseActivity() {
     }
 
     private companion object {
-        const val TAG = "MainActivity"
+        const val TAG = "NextGenAds"
 
         var notificationAskedThisLaunch = false
     }

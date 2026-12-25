@@ -5,7 +5,7 @@ plugins {
     id("maven-publish")
 }
 
-val libVersion = "1.0.0-alpha-10"
+val libVersion = "1.0.0-alpha-11"
 
 android {
     namespace = "com.ogmediaapps.nextgen.ads"
@@ -69,7 +69,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 
-    implementation(libs.ads.mobile.sdk)
+    api(libs.ads.mobile.sdk)
     implementation(libs.eventbox)
     implementation(libs.play.app.update)
 

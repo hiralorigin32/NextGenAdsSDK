@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextGen Ads SDK</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 2rem; color: #333; }
+pre { background-color: #f4f4f4; padding: 1rem; border-radius: 5px; overflow-x: auto; }
+code { background-color: #f4f4f4; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: 'Courier New', monospace; }
+pre code { padding: 0; }
+blockquote { border-left: 4px solid #ddd; margin: 1rem 0; padding-left: 1rem; color: #666; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; vertical-align: top; }
+th { background-color: #f9f9f9; font-weight: bold; }
+hr { border: 0; border-top: 1px solid #ddd; margin: 2rem 0; }
+summary { cursor: pointer; margin: 0.5rem 0; }
+.center { text-align: center; }
+ul.checklist { list-style: none; padding-left: 0; }
+</style>
+</head>
+<body>
+
+<div class="center">
+<h1>📢 NextGen Ads SDK</h1>
+<h3>One SDK for every AdMob format in your app</h3>
+<p>
+<img src="https://img.shields.io/badge/JitPack-1.0.0--alpha--10-green" alt="JitPack Version">
+<img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&amp;logoColor=white" alt="Platform">
+<img src="https://img.shields.io/badge/API-26%2B-blue" alt="Min API">
+<img src="https://img.shields.io/badge/Language-Kotlin-orange" alt="Language">
+<img src="https://img.shields.io/badge/Ads-AdMob%20Next--Gen-red" alt="Ads">
+<img src="https://img.shields.io/badge/Distribution-Internal-lightgrey" alt="Status">
+</p>
+<p>A drop-in Android SDK for banner, native, interstitial, rewarded, splash and App Open ads, with preload, More Apps fallback, GDPR consent, in-app update and Remote Config control.</p>
+</div>
+
+<hr>
+
+<h2>🧭 How It Fits Together</h2>
+<pre><code>Your App (MainApplication)
+ │
+ ├─ AdsRemoteConfig.init()
+ ├─ NextGenAdsManager.initialize()
+ └─ NextGenAds.initialize()
+ │
+ ▼
+NextGen Ads SDK
+ ├─ Banner / Native      → showBanner(), showNative()
+ ├─ Interstitial         → GoogleInterAds
+ ├─ Rewarded             → showRewarded()
+ ├─ Splash / App Open    → SplashAds, AppOpenAds
+ └─ Consent / Update     → GDPRConsentManager, InAppUpdateChecker
+ ▲
+ │
+Remote Config (Firebase)
+ → ad unit IDs, on/off switches and limits, no app release needed</code></pre>
+<p>The SDK loads and shows the ads; you own the ad unit IDs, the placements, the Remote Config keys and the navigation.</p>
+
+<hr>
+
+<h2>📋 Requirements</h2>
+<p>Versions are the ones this sample builds with.</p>
+<table>
+<tr><th>Requirement</th><th>Version</th><th>Why it matters</th></tr>
+<tr><td>Android</td><td>minSdk 26</td><td>The lowest version the SDK supports</td></tr>
+<tr><td>compileSdk / targetSdk</td><td>37</td><td>Used by the sample</td></tr>
+<tr><td>Android Gradle Plugin</td><td>9.5.3</td><td>Used by the sample</td></tr>
+<tr><td>Kotlin</td><td>2.4.0</td><td>The SDK needs Kotlin 2.4 metadata; AGP's built-in compiler is older</td></tr>
+<tr><td>Java toolchain</td><td>11</td><td><code>sourceCompatibility</code> and <code>jvmTarget</code></td></tr>
+<tr><td>Firebase BoM</td><td>35.2.0</td><td>Remote Config and Messaging in the sample</td></tr>
+</table>
+
+<h3>Accounts &amp; credentials to line up first</h3>
+<ul class="checklist">
+<li>☐ <strong>An AdMob App ID</strong> for the manifest</li>
+<li>☐ <strong>Production ad unit IDs</strong> for every format you use</li>
+<li>☐ <strong>A Firebase project</strong> with <code>google-services.json</code> in your app module</li>
+<li>☐ <strong>JitPack credentials</strong>, only if the repository asks for them (get them from your TL/PM)</li>
+</ul>
+
+<hr>
+
+<h2>🚀 Step-by-Step Setup</h2>
+
+<h3>1 · Add the JitPack repository</h3>
+<p><code>settings.gradle.kts</code>:</p>
+<pre><code>dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+    }
+}</code></pre>
+<blockquote>🔑 If JitPack needs credentials, keep them in <code>~/.gradle/gradle.properties</code>. Never write them in a file that is committed or shared.</blockquote>
+
+<h3>2 · Add the dependencies</h3>
+<p><code>gradle/libs.versions.toml</code>:</p>
+<pre><code>[versions]
+kotlin = "2.4.0"
+nextgenAds = "1.0.0-alpha-10"
+
+[libraries]
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+nextgen-ads = { module = "com.github.hiralorigin32:NextGenAdsSDK", version.ref = "nextgenAds" }</code></pre>
+<p>Root <code>build.gradle.kts</code>:</p>
+<pre><code>buildscript {
+    dependencies {
+        classpath(libs.kotlin.gradle.plugin)
+    }
+}</code></pre>
+<p><code>app/build.gradle.kts</code>:</p>
+<pre><code>android {
+    defaultConfig { minSdk = 26 }
+}
+
+dependencies {
+    implementation(libs.nextgen.ads)
+}</code></pre>
+
+<h3>3 · Update the manifest</h3>
+<pre><code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+&lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /&gt;
+
+&lt;application android:name=".MainApplication"&gt;
+    &lt;meta-data
+        android:name="com.google.android.gms.ads.APPLICATION_ID"
+        android:value="@string/admob_app_id" /&gt;
+&lt;/application&gt;</code></pre>
+
+<h3>4 · Initialise in the Application class</h3>
+<pre><code>class MainApplication : Application() {
+
+    override fun onCreate() {
+        super.onCreate()
+
+        AdsRemoteConfig.init()                 // your app's own class, see the sample
+        NextGenAdsManager.initialize(this)     // Mobile Ads SDK
+
+        NextGenAds.initialize(this, AdsConfig.moreAppsConfig()) { isSuccess -&gt;
+            // Main thread. Ads requested earlier are queued until this finishes.
+            Log.d("Ads", "Initialised: $isSuccess")
+        }
+    }
+}</code></pre>
+<blockquote><code>isSuccess = false</code> means the 10 second wait limit passed. It is not final: the SDK can still become ready later.</blockquote>
+<p>Call <code>NextGenAdsManager.initialize()</code> <strong>before</strong> <code>NextGenAds.initialize()</code>, as above.</p>
+
+<h3>What happens inside SDK initialisation</h3>
+<p><code>NextGenAdsManager.initialize()</code> reads the AdMob App ID (from <code>setAppID()</code>, otherwise the manifest) and starts the Mobile Ads SDK off the main thread:</p>
+<pre><code>MobileAds.initialize(appContext!!, initConfig) { initStatus -&gt;
+    applyInitializationStatus(context, initStatus)
+    isInitializing.set(false)
+}</code></pre>
+<ul>
+<li><code>applyInitializationStatus()</code> stores the status. The SDK is ready when at least one adapter is <code>COMPLETE</code>; then <code>isReady</code> becomes <code>true</code>, <code>MobileAds_initialize_done</code> is logged and <code>onAdsReadyAction</code> runs.</li>
+<li><code>isInitializing.set(false)</code> releases the guard that stops two initialisations from running at once.</li>
+</ul>
+<p>This code is internal to the SDK; you do not copy it into your app. If your app calls <code>MobileAds.initialize()</code> itself, hand the result to the SDK instead:</p>
+<pre><code>MobileAds.initialize(applicationContext, initConfig) { initStatus -&gt;
+    NextGenAdsManager.updateAdsManager(applicationContext, initStatus)
+}</code></pre>
+
+<h3>5 · Ask for GDPR consent (splash screen)</h3>
+<pre><code>GDPRConsentManager.init(this).apply {
+    setTestDeviceIds(TEST_DEVICE_IDS)          // debug only
+    resetConsentOnRequest = BuildConfig.DEBUG
+}.requestGDPRDialog(this)
+
+// Next screen: show the form if one is ready
+GDPRConsentManager.init(this).showConsentForm(this)</code></pre>
+
+<h3>6 · Receive ad events</h3>
+<p>Every method of <code>NextGenAdCallback</code> is optional.</p>
+<pre><code>open class AdCallback(private val name: String) : NextGenAdCallback {
+    override fun onAdLoaded() { Log.d(name, "loaded") }
+    override fun onAdFailedToLoad(code: String, message: String) { Log.d(name, "failed $code $message") }
+    override fun onAdShowed() { Log.d(name, "showed") }
+    override fun onAdDismissed() { Log.d(name, "dismissed") }
+    override fun onAdHidden() { Log.d(name, "nothing to show") }
+    override fun onAdPaid(adValue: AdValue) { Log.d(name, "paid ${adValue.valueMicros} ${adValue.currencyCode}") }
+}</code></pre>
+<p>Other events: <code>onAdRequested</code>, <code>onAdClicked</code>, <code>onAdFailedToShow</code>, <code>onUserEarnedReward</code>, <code>onMoreAppsShowed</code>, <code>onMoreAppsClicked</code>.</p>
+
+<hr>
+
+<h2>🎯 Ad Formats</h2>
+<p>💰 Every format below takes <code>onPaidEvent</code> (default <code>true</code>). <code>true</code> adds the ad revenue to the SDK totals; <code>false</code> only calls <code>onAdPaid</code>. See <strong>Paid Events &amp; Revenue</strong>.</p>
+
+<h3>Banner</h3>
+<pre><code>NextGenAds.showBanner(
+    activity = this,
+    container = binding.bannerContainer,
+    adUnitId = BANNER_ID,
+    type = BannerType.ADAPTIVE,   // SIMPLE, ADAPTIVE, INLINE, MEDIUM_RECTANGLE, COLLAPSIBLE
+    isEnabled = true,
+    showMoreApp = true,
+    onlyShowMoreApp = false,
+    callback = AdCallback("Banner"),
+    preloadKey = "Home_banner",
+    onPaidEvent = true,
+)</code></pre>
+
+<h3>Native</h3>
+<pre><code>NextGenAds.showNative(
+    activity = this,
+    container = binding.nativeContainer,
+    adUnitId = NATIVE_ID,
+    type = NativeType.BIG,        // BIG, SMALL_130, SMALL_60, FULL_SCREEN
+    isEnabled = true,
+    showMoreApp = true,
+    onlyShowMoreApp = false,
+    callback = AdCallback("Native"),
+    style = NativeStyle.STYLE_1,  // STYLE_1 to STYLE_6, BIG only
+    preloadKey = "Home_native",
+    onPaidEvent = true,
+)</code></pre>
+<blockquote>For <code>FULL_SCREEN</code> the close button belongs to your app. Show it after a short delay from <code>onAdLoaded</code> or <code>onMoreAppsShowed</code>, and call <code>finish()</code> in <code>onAdHidden</code>.</blockquote>
+
+<h3>Interstitial</h3>
+<pre><code>GoogleInterAds.load(
+    activity = this,
+    adUnitId = INTER_ID,
+    isEnabled = true,
+    reloadOnDismiss = true,
+    maxShow = 10,
+    gapBetweenInter = 1,
+    countdownMs = 3000L,
+    preloadKey = "Home_inter",
+) { loaded -&gt; Log.d("Inter", "loaded = $loaded") }
+
+// Continue after the ad closes. Runs at once if no ad is shown
+GoogleInterAds.show(this, from = "back", preloadKey = "Home_inter", onPaidEvent = true) { finish() }</code></pre>
+
+<h3>Rewarded &amp; Rewarded Interstitial</h3>
+<p>If preloaded it shows at once; otherwise it loads first and then shows.</p>
+<pre><code>NextGenAds.showRewarded(
+    this,
+    REWARDED_ID,
+    RewardedType.REWARDED,        // or REWARDED_INTERSTITIAL
+    true,                         // isEnabled
+    object : AdCallback("Rewarded") {
+        override fun onUserEarnedReward(reward: RewardItem) {
+            // give the reward here, not in onAdDismissed
+        }
+    },
+    preloadKey = "Home_rewarded",
+    onPaidEvent = true,
+)</code></pre>
+
+<blockquote>AdMob policy requires an intro screen with an opt-out before a rewarded interstitial.</blockquote>
+
+<h3>Splash</h3>
+<p>If the first format fails, the other one is tried.</p>
+<pre><code>SplashAds.load(
+    type = SplashAdType.from("inter_then_open"),  // open_then_inter, inter_only, open_only
+    interAdUnitId = SPLASH_INTER_ID,
+    openAdUnitId = SPLASH_APP_OPEN_ID,
+    callback = AdCallback("Splash"),
+    onPaidEvent = true,
+)
+
+SplashAds.show(this) {
+    startActivity(Intent(this, MainActivity::class.java))
+    finish()
+}</code></pre>
+
+<h3>App Open</h3>
+<p>Shown automatically when the user returns to the app.</p>
+<pre><code>AppOpenAds.install(application, APP_OPEN_ID, isEnabled = true, onPaidEvent = true)
+AppOpenAds.excludeActivity(SplashActivity::class.java)
+
+AppOpenAds.suppress()      // while a dialog is open
+AppOpenAds.unsuppress()    // when it closes
+AppOpenAds.skipAppOpen()   // before share, email or browser intents</code></pre>
+
+<hr>
+
+<h2>⚡ Preload</h2>
+<p>Load an ad before its screen opens. Use the <strong>same <code>preloadKey</code></strong> to preload, show and clear.</p>
+<pre><code>NextGenAds.preloadNative(NATIVE_ID, true, AdCallback("NativePreload"), "Home_native")
+NextGenAds.preloadBanner(this, BANNER_ID, BannerType.ADAPTIVE, true, AdCallback("BannerPreload"), "Home_banner")
+NextGenAds.preloadRewarded(this, REWARDED_ID, RewardedType.REWARDED, true, AdCallback("RewardedPreload"), "Home_rewarded")
+
+// Language screen (the method name is spelled this way in the SDK)
+NextGenAds.preloadLaguageNative(BIG_NATIVE_ID, SMALL_NATIVE_ID, true, true, AdCallback("LanguagePreload"))
+
+// Clear
+NextGenAds.clearPreloadedNative(NATIVE_ID, "Home_native")
+NextGenAds.clearPreloadedBanner(BANNER_ID, BannerType.ADAPTIVE, "Home_banner")
+NextGenAds.clearPreloadedRewarded(REWARDED_ID, RewardedType.REWARDED, "Home_rewarded")</code></pre>
+
+<hr>
+
+<h2>💰 Paid Events &amp; Revenue</h2>
+<p><code>onAdPaid(adValue)</code> in your callback fires for every paid impression, whatever <code>onPaidEvent</code> is set to. <code>onPaidEvent</code> only decides whether the SDK also adds that value to its revenue totals.</p>
+<table>
+<tr><th>Ad format</th><th>Where to pass <code>onPaidEvent</code> (default <code>true</code>)</th></tr>
+<tr><td>Banner</td><td><code>NextGenAds.showBanner()</code></td></tr>
+<tr><td>Native</td><td><code>NextGenAds.showNative()</code></td></tr>
+<tr><td>Rewarded, rewarded interstitial</td><td><code>NextGenAds.showRewarded()</code></td></tr>
+<tr><td>Interstitial</td><td><code>GoogleInterAds.show()</code></td></tr>
+<tr><td>Splash</td><td><code>SplashAds.load()</code></td></tr>
+<tr><td>App Open</td><td><code>AppOpenAds.install()</code></td></tr>
+</table>
+<p><strong>1. Start tracking once</strong>, otherwise nothing is added to the totals:</p>
+<pre><code>// Application.onCreate()
+NextGenPaidEventManager.init(this)</code></pre>
+<p><strong>2. Choose per ad</strong> whether it counts:</p>
+<pre><code>NextGenAds.showBanner(
+    activity = this,
+    container = binding.bannerContainer,
+    adUnitId = BANNER_ID,
+    isEnabled = true,
+    onPaidEvent = true,   // false = callback only, not added to the totals
+    callback = object : AdCallback("Banner") {
+        override fun onAdPaid(adValue: AdValue) {
+            // adValue.valueMicros, adValue.currencyCode
+        }
+    },
+)</code></pre>
+<p>When a total reaches $0.01, $0.05 or $0.10, the SDK sends <code>Total_Ads_Revenue_001</code>, <code>_005</code> or <code>_01</code> to Firebase with <code>value</code> and <code>currency</code>.</p>
+<blockquote>The sample app does not call <code>init()</code> yet, so it sends no revenue events.</blockquote>
+
+<hr>
+
+<h2>📈 Analytics Events</h2>
+<p>The SDK sends these to Firebase Analytics.</p>
+<table>
+<tr><th>Group</th><th>Events</th></tr>
+<tr><td>SDK initialisation</td><td><code>Initialized_NextGenAdsSDK</code>, <code>MobileAds_initialize_request</code>, <code>MobileAds_initialize_done</code></td></tr>
+<tr><td>Ads</td><td><code>&lt;placement&gt;_requested</code>, <code>_loaded</code>, <code>_failed</code>, <code>_showed</code>, <code>_clicked</code></td></tr>
+<tr><td>Full screen ads only</td><td><code>&lt;placement&gt;_show_failed</code> (interstitial, rewarded, splash, App Open)</td></tr>
+<tr><td>Preload</td><td><code>banner_preload_*</code> and <code>native_preload_*</code> (<code>requested</code>, <code>loaded</code>, <code>failed</code>)</td></tr>
+<tr><td>Revenue</td><td><code>Total_Ads_Revenue_001</code>, <code>_005</code>, <code>_01</code></td></tr>
+<tr><td>GDPR</td><td><code>GDPR_Dialog_Request</code>, <code>GDPR_Dialog_Show</code></td></tr>
+<tr><td>Update dialogs</td><td><code>InAppUpdateImmediateShow</code>, <code>InAppUpdateFlexibleShow</code>, <code>ForceUpdateDialogShow</code></td></tr>
+</table>
+<p>Placements: <code>banner_&lt;type&gt;</code>, <code>native_&lt;type&gt;</code>, <code>inter</code>, <code>app_open</code>, <code>splash_inter</code>, <code>splash_open</code>, <code>rewarded</code>, <code>rewarded_inter</code>. Send your own event with <code>NextGenAds.logEvent(name, params)</code>.</p>
+<p>All SDK logs use the Logcat tag <code>NextGenAds</code>. Search for <code>event_name</code> to see only the events.</p>
+
+<hr>
+
+<h2>☁️ Remote Config</h2>
+<p>These keys are read by the sample's <code>AdsRemoteConfig</code>. A missing key keeps the default from <code>AdsConfig</code>.</p>
+<table>
+<tr><th>Group</th><th>Keys</th></tr>
+<tr><td>Banner switches</td><td><code>showBanner</code>, <code>showAllBanner</code>, <code>showMainBanner</code></td></tr>
+<tr><td>Native switches</td><td><code>showNative</code>, <code>showLanguageNative</code>, <code>showExitNative</code>, <code>showFullScreenNative</code></td></tr>
+<tr><td>Native look</td><td><code>nativeBigHeightDp</code>, <code>showBigNativeLanguage</code>, <code>ctaShape</code> (<code>round</code> / <code>square</code>), <code>fullScreenNativeCloseDelaySec</code>, <code>fullScreenHideSystemBars</code></td></tr>
+<tr><td>Interstitial</td><td><code>isInterAdsEnabled</code>, <code>interMaxShow</code>, <code>interGapBetweenInter</code>, <code>interCountdownMs</code></td></tr>
+<tr><td>Rewarded, splash, App Open</td><td><code>isRewardedAdsEnabled</code>, <code>showSplashAd</code>, <code>splash_ad</code>, <code>isAppOpenEnabled</code></td></tr>
+<tr><td>Update</td><td><code>updateCheckEnabled</code>, <code>updateMinVersionCode</code>, <code>forceUpdate</code>, <code>appUpdateURL</code></td></tr>
+<tr><td>More Apps</td><td><code>moreAppUrl</code>, <code>moreAccountName</code>, <code>bannerShowMoreApp</code>, <code>bannerOnlyShowMoreApp</code>, <code>nativeShowMoreApp</code>, <code>languageNativeShowMoreApp</code>, <code>languageNativeOnlyShowMoreApp</code>, <code>exitNativeShowMoreApp</code>, <code>exitNativeOnlyShowMoreApp</code></td></tr>
+<tr><td>Banner IDs</td><td><code>ADAPTIVE_BANNER_ID</code>, <code>SIMPLE_BANNER_ID</code>, <code>INLINE_BANNER_ID</code>, <code>MEDIUM_RECTANGLE_BANNER_ID</code>, <code>COLLAPSIBLE_BANNER_ID</code></td></tr>
+<tr><td>Native IDs</td><td><code>NATIVE_ID</code>, <code>SMALL_NATIVE_ID</code>, <code>SMALL_NATIVE_ID_60</code>, <code>LANGUAGE_BIG_NATIVE_ID</code>, <code>LANGUAGE_SMALL_NATIVE_ID</code>, <code>EXIT_NATIVE_ID</code>, <code>FULL_SCREEN_NATIVE_ID</code></td></tr>
+<tr><td>Full screen IDs</td><td><code>INTER_ID</code>, <code>LANGUAGE_INTER_ID</code>, <code>SPLASH_INTER_ID</code>, <code>APP_OPEN_ID</code>, <code>SPLASH_APP_OPEN_ID</code>, <code>REWARDED_ID</code>, <code>REWARDED_INTER_ID</code></td></tr>
+</table>
+<blockquote>In the sample, <code>moreAppUrl</code> and <code>moreAccountName</code> are passed to the SDK before the fetch finishes, so changing them in Firebase has no effect.</blockquote>
+
+<hr>
+
+<h2>⚠️ Common Integration Mistakes</h2>
+
+<h3>❌ Shipping test ad unit IDs</h3>
+<p>The sample's <code>AdsConfig</code> and <code>admob_app_id</code> use Google's test and example IDs. Replace all of them (including <code>BANNER_ID</code> and <code>MAIN_BANNER_ID</code>, which Remote Config does not override) before release.</p>
+
+<h3>❌ Different <code>preloadKey</code> in preload and show</h3>
+<p>The preloaded ad is not found and a new one is requested. Keep each key in one constant.</p>
+
+<h3>❌ Showing an interstitial without loading it</h3>
+<p>Call <code>GoogleInterAds.load()</code> first. Put navigation in the <code>show { }</code> block so it runs even when there is no ad.</p>
+
+<h3>❌ Installing App Open before the real ID arrives</h3>
+<p>With a Remote Config ID, use <code>waitForAdUnitId = true</code> and then call <code>AppOpenAds.updateAdUnitId()</code>.</p>
+
+<h3>❌ Ignoring <code>onAdHidden</code></h3>
+<p>It fires when there is nothing to show. A full screen native screen that ignores it stays empty.</p>
+
+<hr>
+
+<h2>🔎 Feature Reference</h2>
+
+<details>
+<summary><strong>🔄 In-app update</strong></summary>
+<pre><code>InAppUpdateChecker.check(
+    this,
+    InAppUpdateChecker.InAppUpdateCheck(enabled = true, minVersionCode = 0),
+    onDone = { forcedDeclined -&gt; },
+)
+
+// Splash: blocking dialog for a forced update
+val dialog = SplashForceUpdateDialog.show(this, storeUrl)
+dialog?.dismiss()   // in onDestroy</code></pre>
+</details>
+
+<details>
+<summary><strong>📊 Interstitial state</strong></summary>
+<pre><code>GoogleInterAds.isLoaded(preloadKey = "Home_inter")
+GoogleInterAds.isLoading(preloadKey = "Home_inter")
+GoogleInterAds.isShowingAd
+GoogleInterAds.shownCount()
+GoogleInterAds.skippedCalls()
+GoogleInterAds.isCooldownActive()
+GoogleInterAds.reset()</code></pre>
+</details>
+
+<details>
+<summary><strong>🐞 Event Box and preload logs (debug)</strong></summary>
+<pre><code>// app/build.gradle.kts
+implementation("com.github.JpOriginDev:event-box:1.5.0")
+
+// Application.onCreate()
+OGEventBoxLog.setAvailability(OGEventBoxAvailability.DEBUG_ONLY).install(this)
+
+// Log what is preloaded right now
+NextGenAds.logPreloadedAds("Home onCreate")</code></pre>
+</details>
+
+<hr>
+
+<h2>✅ Pre-Launch Checklist</h2>
+<ul class="checklist">
+<li>☐ Real AdMob App ID and ad unit IDs in the release build and in Remote Config</li>
+<li>☐ SDK initialised once, in <code>Application.onCreate()</code></li>
+<li>☐ GDPR consent requested on the splash screen, test settings limited to debug</li>
+<li>☐ Splash and other full screen activities excluded from App Open where needed</li>
+<li>☐ Reward is given only in <code>onUserEarnedReward</code></li>
+<li>☐ No credentials committed to version control</li>
+<li>☐ Release build (with R8) tested on a real device</li>
+</ul>
+
+<hr>
+
+<h2>🛠 Troubleshooting</h2>
+<table>
+<tr><th>🚨 Issue</th><th>🔍 Possible Cause</th><th>✅ Recommended Action</th></tr>
+<tr><td>💰 Ads not loading</td><td>Wrong ID, <code>isEnabled = false</code>, Remote Config switch off, no network</td><td>Check <code>onAdFailedToLoad</code> code and message</td></tr>
+<tr><td>💥 Crash at app start</td><td>AdMob App ID missing from the manifest</td><td>Add the <code>APPLICATION_ID</code> meta-data</td></tr>
+<tr><td>🧨 Gradle: artifact not found</td><td>JitPack repository missing or wrong version</td><td>Check steps 1 and 2</td></tr>
+<tr><td>🧩 Kotlin metadata version error</td><td>Kotlin compiler older than 2.4</td><td>Add the Kotlin Gradle plugin classpath from step 2</td></tr>
+<tr><td>📵 Interstitial not showing</td><td>Not loaded, different key, <code>maxShow</code> or gap limit reached</td><td>Check <code>isLoaded()</code> and <code>isCooldownActive()</code></td></tr>
+<tr><td>🕒 Remote Config change not applied</td><td>Fetch failed or invalid value</td><td>Check the <code>NextGenAds</code> tag in Logcat</td></tr>
+</table>
+
+<hr>
+
+<h2>❓ Support</h2>
+<p>For version updates, issues or integration help: <strong>contact your TL / PM.</strong></p>
+
+</body>
+</html>

@@ -14,10 +14,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.google.android.libraries.ads.mobile.sdk.common.AdChoicesPlacement
+import com.google.android.libraries.ads.mobile.sdk.common.AdValue
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdEventCallback
+import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
@@ -46,6 +48,7 @@ internal class NativeAdLoader(
     private val style: NativeStyle = NativeStyle.STYLE_5,
     /** Ad height in dp; null, or below the minimum of [type] (BIG: 250), uses the default of [type]. Ignored by [NativeType.FULL_SCREEN]. */
     private val heightDp: Int? = null,
+    private val onPaidEvent: Boolean = true,
 ) : DefaultLifecycleObserver {
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -154,6 +157,14 @@ internal class NativeAdLoader(
         }
         nativeAd = ad
         ad.adEventCallback = object : NativeAdEventCallback {
+
+
+            override fun onAdPaid(value: AdValue) {
+                mainHandler.post { callback?.onAdPaid(value) }
+                if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+            }
+
+
             override fun onAdImpression() {
                 NativeAdAnalytics.logShowed(placement)
                 mainHandler.post { callback?.onAdShowed() }
@@ -163,6 +174,8 @@ internal class NativeAdLoader(
                 NativeAdAnalytics.logClicked(placement)
                 mainHandler.post { callback?.onAdClicked() }
             }
+
+
         }
         bindNativeAd(adView, ad)
         Log.e(TAG, "$type native loaded ($adUnitId)")
@@ -221,10 +234,9 @@ internal class NativeAdLoader(
     private fun showMoreAppsCard(app: MoreAppsApp) {
         val card = slot?.findViewById<View>(R.id.nextgen_more_apps_card) ?: return hideSlot()
         MoreAppsCardBinder.bind(card, app) {
-            NativeAdAnalytics.logMoreClicked(placement)
+            NativeAdAnalytics.onMoreAppsClicked()
             callback?.onMoreAppsClicked()
         }
-        NativeAdAnalytics.logMoreShowed(placement)
         Log.e(TAG, "$type native slot showing More Apps")
         reveal(card)
         callback?.onMoreAppsShowed()

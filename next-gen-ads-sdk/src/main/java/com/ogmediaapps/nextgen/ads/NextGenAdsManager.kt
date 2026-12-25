@@ -29,11 +29,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
-/**
- * NextGenAdsManager
- *
- * Manages Mobile Ads SDK initialization and readiness state.
- */
+
 object NextGenAdsManager {
 
     @Volatile
@@ -52,17 +48,8 @@ object NextGenAdsManager {
     private val _status = MutableStateFlow<InitializationStatus?>(null)
     val status: StateFlow<InitializationStatus?> = _status.asStateFlow()
 
-    /**
-     * Optional callback invoked when the SDK successfully initializes and is ready to load ads.
-     * Useful for preloading ads immediately after initialization.
-     */
     var onAdsReadyAction: ((Context) -> Unit)? = null
 
-    /**
-     * Optional callback to track paid ad events. 
-     * Implement this to route ad revenue data to your analytics provider.
-     */
-    var paidEventTracker: ((AdValue) -> Unit)? = null
 
     fun setAppID(googleAppId: String): NextGenAdsManager = apply {
         this.appId = googleAppId
@@ -75,13 +62,16 @@ object NextGenAdsManager {
         if (_isReady.value) return
         val googleAppId = appId.takeUnless { it.isBlank() } ?: context.getGoogleAppId().orEmpty()
         if (googleAppId.isEmpty()) {
-            Log.e("NextGenAdsManager", "Initialization failed: AppID not found")
+            Log.e("NextGenAds", "Initialization failed: AppID not found")
             _isReady.value = false
             isInitializing.set(false)
             return
         }
         if (!isInitializing.compareAndSet(false, true)) return
         appContext = context.applicationContext
+
+        // paid event tracking manager init
+        NextGenPaidEventManager.init(context.applicationContext)
 
         scope.launch(Dispatchers.Default) {
             initMutex.withLock {
@@ -98,13 +88,15 @@ object NextGenAdsManager {
                     } else {
                         NextGenAds.logEvent("MobileAds_initialize_request")
                         val initConfig = InitializationConfig.Builder(googleAppId).build()
+
                         MobileAds.initialize(appContext!!, initConfig) { initStatus ->
                             applyInitializationStatus(context, initStatus)
                             isInitializing.set(false)
                         }
+
                     }
                 } catch (e: Exception) {
-                    Log.e("NextGenAdsManager", "Initialization failed: ${e.message}", e)
+                    Log.e("NextGenAds", "Initialization failed: ${e.message}", e)
                     _isReady.value = false
                     isInitializing.set(false)
                 }
@@ -112,10 +104,6 @@ object NextGenAdsManager {
         }
     }
 
-    /**
-     * @deprecated Use [initialize] instead. This method exists only for
-     * backward compatibility with call sites that cannot be migrated immediately.
-     */
     @JvmStatic
     fun updateAdsManager(context: Context, initializationStatus: InitializationStatus, alreadyInitialized: Boolean = false) {
         if (appContext == null) appContext = context.applicationContext
@@ -140,7 +128,7 @@ object NextGenAdsManager {
                 onAdsReadyAction?.invoke(appContext!!)
             }
         } catch (e: Exception) {
-            Log.e("NextGenAdsManager", "applyInitializationStatus failed: ${e.message}", e)
+            Log.e("NextGenAds", "applyInitializationStatus failed: ${e.message}", e)
         }
     }
 
@@ -189,15 +177,20 @@ object NextGenAdsManager {
         }
     }
 
-    fun trackPaidEventAdValue(adValue: AdValue) {
-        paidEventTracker?.invoke(adValue)
-    }
+    // -------------------------------------------------------------------------
+// Paid event tracking
+// -------------------------------------------------------------------------
+//
+//    fun trackPaidEventAdValue(adValue: AdValue) {
+//        NextGenPaidEventManager.trackAdRevenueMicros(adValue.valueMicros, adValue.currencyCode)
+//    }
+
 }
 
 private fun Context.getGoogleAppId(): String? = runCatching {
     packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA).metaData?.getString("com.google.android.gms.ads.APPLICATION_ID")
 }.onFailure {
-    Log.e("NextGenAdsManager", "Failed to read AdMob App ID: ${it.message}")
+    Log.e("NextGenAds", "Failed to read AdMob App ID: ${it.message}")
 }.getOrNull()
 
 

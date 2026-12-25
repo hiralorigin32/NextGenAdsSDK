@@ -91,6 +91,7 @@ class MyAdCallback(private val tag: String) : NextGenAdCallback {
     override fun onAdFailedToLoad(code: String, message: String) { Log.d(tag, "failed $code $message") }
     override fun onAdShowed() { Log.d(tag, "showed") }
     override fun onAdClicked() { Log.d(tag, "clicked") }
+    override fun onAdPaid(adValue: AdValue) { Log.d(tag, "paid ${adValue.valueMicros} ${adValue.currencyCode}") }
     override fun onAdFailedToShow(message: String) { Log.d(tag, "show failed $message") }
     override fun onAdDismissed() { Log.d(tag, "dismissed") }
     override fun onMoreAppsShowed() { Log.d(tag, "more apps shown") }

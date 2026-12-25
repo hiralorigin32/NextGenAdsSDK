@@ -7,11 +7,8 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
-import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Toast
-import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.sample.R
 import com.ogmediaapps.nextgen.ads.sample.databinding.DialogRateBinding
 
@@ -46,23 +43,19 @@ object RateDialog {
         stars.forEachIndexed { index, star ->
             star.setOnClickListener {
                 rating = index + 1
-                NextGenAds.logEvent("RateDialogStarClick", Bundle().apply { putInt("rating", rating) })
                 render()
             }
         }
 
         binding.btnRateAction.setOnClickListener {
-            NextGenAds.logEvent("RateDialogSubmitClick", Bundle().apply { putInt("rating", rating) })
             dialog.dismiss()
             if (rating >= GOOD_RATING) openPlayStore(activity) else FeedbackActivity.start(activity, rating)
         }
         binding.btnRateClose.setOnClickListener {
-            NextGenAds.logEvent("RateDialogCloseClick")
             dialog.dismiss()
         }
 
         render()
-        NextGenAds.logEvent("RateDialogShow")
         dialog.show()
     }
 
@@ -77,8 +70,7 @@ object RateDialog {
             try {
                 activity.startActivity(web)
             } catch (_: ActivityNotFoundException) {
-                NextGenAds.logEvent("RateDialogStoreFail")
-                Toast.makeText(activity, R.string.rate_no_store, Toast.LENGTH_SHORT).show()
+                // Neither the Play Store nor a browser is available
             }
         }
     }

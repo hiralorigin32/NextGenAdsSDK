@@ -6,6 +6,8 @@
     <string name="btn_full_screen_native">إعلان مدمج بملء الشاشة</string>
     <string name="btn_banner_ads">إعلانات البانر</string>
     <string name="btn_interstitial_ads">الإعلانات البينية</string>
+    <string name="btn_rewarded_ads">إعلانات بمكافأة</string>
+    <string name="btn_rewarded_interstitial_ads">إعلانات بينية بمكافأة</string>
     <string name="btn_event">حدث</string>
     <string name="btn_box">صندوق</string>
     <string name="msg_button_clicked">تم النقر على %1$s</string>
@@ -40,7 +42,6 @@
     <string name="rate_give_feedback">إرسال ملاحظات</string>
     <string name="rate_on_play_store">التقييم على متجر Play</string>
     <string name="rate_close">إغلاق</string>
-    <string name="rate_no_store">تعذّر فتح متجر Play</string>
     <string name="feedback_title">شاركنا ملاحظاتك</string>
     <string name="feedback_hint">يرجى ذكر المزيد من التفاصيل لنتمكن من تحديد مشكلتك وحلها بشكل أسرع (6 أحرف على الأقل)</string>
     <string name="feedback_submit">إرسال</string>
@@ -48,7 +49,6 @@
     <string name="feedback_too_short">يرجى إدخال 6 أحرف على الأقل</string>
     <string name="feedback_email_subject">ملاحظات حول %1$s</string>
     <string name="feedback_email_body">التطبيق: %1$s (الإصدار %2$s)\nالتقييم: %3$d / 5\nالفئات: %4$s\n\nالملاحظات:\n%5$s\n\n---\nالجهاز: %6$s\nAndroid: %7$s</string>
-    <string name="feedback_no_email_app">لم يتم العثور على تطبيق بريد إلكتروني</string>
     <string name="feedback_header">الملاحظات</string>
     <string name="exit_dialog_title">الخروج من التطبيق</string>
     <string name="exit_dialog_message">هل أنت متأكد أنك تريد الخروج من التطبيق؟</string>
@@ -56,14 +56,7 @@
     <string name="exit_dialog_btn_exit">خروج</string>
     <string name="btn_preload">تحميل مسبق</string>
     <string name="btn_clear">مسح</string>
-    <string name="toast_preload_cleared">تم مسح التحميل المسبق</string>
     <string name="btn_show">عرض</string>
-    <string name="toast_native_preloaded">تم التحميل المسبق للإعلان المدمج: %1$s</string>
-    <string name="toast_native_preload_failed">فشل التحميل المسبق للإعلان المدمج: %1$s</string>
-    <string name="toast_native_preload_disabled">التحميل المسبق للإعلانات المدمجة معطّل</string>
-    <string name="toast_banner_preloaded">تم التحميل المسبق لإعلان البانر: %1$s</string>
-    <string name="toast_banner_preload_failed">فشل التحميل المسبق لإعلان البانر: %1$s</string>
-    <string name="toast_banner_preload_disabled">التحميل المسبق لإعلانات البانر معطّل</string>
     <string-array name="feedback_categories">
         <item>أعطال</item>
         <item>جودة سيئة</item>

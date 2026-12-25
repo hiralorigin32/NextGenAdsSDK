@@ -6,6 +6,8 @@
     <string name="btn_full_screen_native">فل اسکرین نیٹو اشتہار</string>
     <string name="btn_banner_ads">بینر اشتہارات</string>
     <string name="btn_interstitial_ads">انٹرسٹیشل اشتہارات</string>
+    <string name="btn_rewarded_ads">انعامی اشتہارات</string>
+    <string name="btn_rewarded_interstitial_ads">انعامی انٹرسٹیشل اشتہارات</string>
     <string name="btn_event">ایونٹ</string>
     <string name="btn_box">باکس</string>
     <string name="msg_button_clicked">%1$s پر کلک کیا گیا</string>
@@ -40,7 +42,6 @@
     <string name="rate_give_feedback">رائے دیں</string>
     <string name="rate_on_play_store">Play Store پر ریٹ کریں</string>
     <string name="rate_close">بند کریں</string>
-    <string name="rate_no_store">Play Store نہیں کھل سکا</string>
     <string name="feedback_title">اپنی رائے دیں</string>
     <string name="feedback_hint">براہ کرم مزید تفصیل بتائیں تاکہ ہم آپ کا مسئلہ جلد تلاش کر کے حل کر سکیں (کم از کم 6 حروف)</string>
     <string name="feedback_submit">جمع کرائیں</string>
@@ -48,7 +49,6 @@
     <string name="feedback_too_short">براہ کرم کم از کم 6 حروف درج کریں</string>
     <string name="feedback_email_subject">%1$s کے بارے میں رائے</string>
     <string name="feedback_email_body">ایپ: %1$s (ورژن %2$s)\nریٹنگ: %3$d / 5\nزمرے: %4$s\n\nرائے:\n%5$s\n\n---\nڈیوائس: %6$s\nAndroid: %7$s</string>
-    <string name="feedback_no_email_app">کوئی ای میل ایپ نہیں ملی</string>
     <string name="feedback_header">رائے</string>
     <string name="exit_dialog_title">ایپ سے باہر نکلیں</string>
     <string name="exit_dialog_message">کیا آپ واقعی ایپ سے باہر نکلنا چاہتے ہیں؟</string>
@@ -56,14 +56,7 @@
     <string name="exit_dialog_btn_exit">باہر نکلیں</string>
     <string name="btn_preload">پری لوڈ</string>
     <string name="btn_clear">صاف کریں</string>
-    <string name="toast_preload_cleared">پری لوڈ صاف کر دیا گیا</string>
     <string name="btn_show">دکھائیں</string>
-    <string name="toast_native_preloaded">نیٹو اشتہار پہلے سے لوڈ ہو گیا: %1$s</string>
-    <string name="toast_native_preload_failed">نیٹو اشتہار پہلے سے لوڈ نہیں ہو سکا: %1$s</string>
-    <string name="toast_native_preload_disabled">نیٹو اشتہار کی پری لوڈنگ بند ہے</string>
-    <string name="toast_banner_preloaded">بینر اشتہار پہلے سے لوڈ ہو گیا: %1$s</string>
-    <string name="toast_banner_preload_failed">بینر اشتہار پہلے سے لوڈ نہیں ہو سکا: %1$s</string>
-    <string name="toast_banner_preload_disabled">بینر اشتہار کی پری لوڈنگ بند ہے</string>
     <string-array name="feedback_categories">
         <item>کریش</item>
         <item>خراب معیار</item>

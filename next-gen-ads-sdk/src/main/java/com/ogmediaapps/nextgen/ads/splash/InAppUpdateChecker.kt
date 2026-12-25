@@ -30,9 +30,9 @@ object InAppUpdateChecker {
                 val type = if (forced) AppUpdateType.IMMEDIATE else AppUpdateType.FLEXIBLE
                 if (!info.isUpdateTypeAllowed(type)) return@addOnSuccessListener onDone(false)
 
-                logEventE(if (type == AppUpdateType.IMMEDIATE) "InAppUpdateImmediateShow" else "InAppUpdateFlexibleShow")
                 logDebug("Splash update: starting ${if (type == AppUpdateType.IMMEDIATE) "immediate" else "flexible"} update (forced=$forced)")
                 if (type == AppUpdateType.IMMEDIATE) onPrompt()
+                logEventE(if (type == AppUpdateType.IMMEDIATE) "InAppUpdateImmediateShow" else "InAppUpdateFlexibleShow")
                 val flow = manager.startUpdateFlow(info, activity, AppUpdateOptions.defaultOptions(type))
                 if (type == AppUpdateType.FLEXIBLE) {
                     onDone(false)
@@ -41,7 +41,6 @@ object InAppUpdateChecker {
                         .addOnFailureListener { onDone(false) }
                 }
             }.addOnFailureListener {
-                logEventE("InAppUpdateCheckFail")
                 logDebug("Splash update: check failed (${it.message})")
                 onDone(false)
             }

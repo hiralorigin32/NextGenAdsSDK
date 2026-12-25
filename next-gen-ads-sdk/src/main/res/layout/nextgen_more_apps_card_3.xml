@@ -15,6 +15,7 @@
         android:layout_height="0dp"
         android:layout_gravity="center_horizontal"
         android:layout_marginHorizontal="5dp"
+        android:layout_marginTop="1dp"
         android:layout_marginBottom="3dp"
         android:layout_weight="1"
         android:adjustViewBounds="true"
@@ -35,7 +36,6 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
             android:orientation="horizontal">
 
             <com.google.android.material.imageview.ShapeableImageView
@@ -44,7 +44,7 @@
                 android:layout_height="52dp"
                 android:layout_marginStart="5dp"
                 android:layout_marginEnd="5dp"
-                android:layout_marginBottom="3dp"
+                android:layout_gravity="center"
                 android:adjustViewBounds="true"
                 android:contentDescription="@null"
                 android:scaleType="centerCrop"
@@ -101,7 +101,7 @@
                     android:id="@+id/nextgen_more_apps_description"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="1dp"
                     android:ellipsize="end"
                     android:fontFamily="?attr/nextgenAdFontRegular"
                     android:includeFontPadding="false"

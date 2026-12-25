@@ -8,7 +8,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.view.ViewCompat
@@ -27,9 +26,8 @@ class FeedbackActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        logScreenEvent("Create")
         onBackPressedDispatcher.addCallback(this) {
-            logScreenEvent("Back")
+            logPreloadedAds("onBack")
             finish()
         }
         enableEdgeToEdge()
@@ -62,16 +60,10 @@ class FeedbackActivity : BaseActivity() {
     }
 
     private fun submit() {
-        logScreenEvent("SubmitClick")
         val categories = binding.chipGroupFeedback.checkedChipIds.map { id -> findViewById<Chip>(id).text.toString() }
         when (val result = viewModel.validate(categories, binding.etFeedback.text.toString())) {
-            is FeedbackViewModel.Validation.Invalid -> Toast.makeText(this, result.message, Toast.LENGTH_SHORT).show()
+            is FeedbackViewModel.Validation.Invalid -> Unit
             is FeedbackViewModel.Validation.Valid -> {
-                logScreenEvent("Submitted", Bundle().apply {
-                    putInt("rating", rating)
-                    putString("categories", result.categories.joinToString(",").take(100))
-                    putInt("text_length", result.message.length)
-                })
                 if (sendEmail(result.categories, result.message)) {
 
                     // not show open ads
@@ -108,8 +100,6 @@ class FeedbackActivity : BaseActivity() {
                 false
             }
         }
-        if (!opened) logScreenEvent("EmailFail")
-        if (!opened) Toast.makeText(this, R.string.feedback_no_email_app, Toast.LENGTH_SHORT).show()
         return opened
     }
 

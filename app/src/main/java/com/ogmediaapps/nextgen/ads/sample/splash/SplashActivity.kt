@@ -51,9 +51,8 @@ class SplashActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        logScreenEvent("Create")
         onBackPressedDispatcher.addCallback(this) {
-            logScreenEvent("Back")
+            logPreloadedAds("onBack")
             isEnabled = false
             onBackPressedDispatcher.onBackPressed()
             isEnabled = true
@@ -212,7 +211,7 @@ class SplashActivity : BaseActivity() {
     }
 
     private companion object {
-        const val PROGRESS_MAX = 10000
+        const val PROGRESS_MAX = 30000
         const val REMOTE_CONFIG_WAIT_MS = 2000L
     }
 

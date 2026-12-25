@@ -1,8 +1,8 @@
 package com.ogmediaapps.nextgen.ads.sample.nativeads
 
 import android.os.Bundle
-import android.view.MotionEvent
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.addCallback
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -25,7 +25,7 @@ class FullScreenNativeActivity : BaseActivity() {
 
     // Back is blocked only while the ad is on screen and the close button is not there yet
     private val blockBack = object : OnBackPressedCallback(false) {
-        override fun handleOnBackPressed() = Unit
+        override fun handleOnBackPressed() = logPreloadedAds("onBack")
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,14 +34,17 @@ class FullScreenNativeActivity : BaseActivity() {
         binding = ActivityFullScreenNativeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        logScreenEvent("Create")
         applySystemBarInsets()
         applySystemBarVisibility()
 
+        // Used once blockBack is disabled; blockBack is added later, so it wins while enabled
+        onBackPressedDispatcher.addCallback(this) {
+            logPreloadedAds("onBack")
+            finish()
+        }
         onBackPressedDispatcher.addCallback(this, blockBack)
 
         binding.btnClose.setOnClickListener {
-            logScreenEvent("CloseClick")
             finish()
         }
 
@@ -85,6 +88,7 @@ class FullScreenNativeActivity : BaseActivity() {
                     finish()
                 }
             },
+            onPaidEvent = true,
         )
     }
 

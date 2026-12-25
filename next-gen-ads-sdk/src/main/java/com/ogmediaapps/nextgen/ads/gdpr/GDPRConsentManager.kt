@@ -2,7 +2,6 @@ package com.ogmediaapps.nextgen.ads.gdpr
 
 import android.app.Activity
 import android.content.Context
-import android.os.Bundle
 import android.util.Log
 import com.google.android.ump.ConsentDebugSettings
 import com.google.android.ump.ConsentForm
@@ -70,6 +69,7 @@ class GDPRConsentManager private constructor(context: Context) {
         if (resetConsentOnRequest) resetConsent()
 
         trackFireLog("GDPR_Dialog_Frm_Continue_Act")
+        NextGenAds.logEvent("GDPR_Dialog_Request")
 
         val params = ConsentRequestParameters.Builder().setTagForUnderAgeOfConsent(false).apply {
             val ids = synchronized(testDeviceIds) { testDeviceIds.toList() }
@@ -113,6 +113,7 @@ class GDPRConsentManager private constructor(context: Context) {
         }
         consentForm = null
         AppOpenAds.suppress()
+        NextGenAds.logEvent("GDPR_Dialog_Show")
         form.show(activity) { formError ->
             AppOpenAds.unsuppress()
             if (formError != null) {
@@ -139,7 +140,6 @@ class GDPRConsentManager private constructor(context: Context) {
 
     private fun trackFireLog(event: String, error: String? = null) {
         Log.e(LOG_TAG, if (error != null) "$event: $error" else event)
-        NextGenAds.logEvent(event, Bundle().apply { if (error != null) putString("error", error.take(100)) })
     }
 }
 

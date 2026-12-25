@@ -3,7 +3,7 @@
     android:id="@+id/nextgen_more_apps_card"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FF000000"
+    android:background="@color/nextgen_ad_background_color"
     android:orientation="vertical">
 
     <ImageView
@@ -25,11 +25,9 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/nextgen_fullscreen_panel_background"
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
-        android:paddingTop="32dp"
-        android:paddingBottom="32dp">
+        android:paddingVertical="30dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -60,7 +58,7 @@
                 android:ellipsize="end"
                 android:fontFamily="?attr/nextgenAdFontMedium"
                 android:maxLines="1"
-                android:textColor="#FFFFFFFF"
+                android:textColor="@color/nextgen_ad_textColor"
                 android:textSize="17sp" />
         </LinearLayout>
 
@@ -68,18 +66,18 @@
             android:id="@+id/nextgen_more_apps_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:ellipsize="end"
             android:fontFamily="?attr/nextgenAdFontRegular"
             android:maxLines="1"
-            android:textColor="#FFFFFFFF"
+            android:textColor="@color/nextgen_ad_textColor"
             android:textSize="14sp" />
 
         <TextView
             android:id="@+id/nextgen_more_apps_cta"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="15dp"
             android:background="@drawable/nextgen_ad_cta_background"
             android:clickable="true"
             android:ellipsize="end"

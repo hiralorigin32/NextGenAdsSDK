@@ -6,6 +6,8 @@
     <string name="btn_full_screen_native">Native Vollbildanzeige</string>
     <string name="btn_banner_ads">Banneranzeigen</string>
     <string name="btn_interstitial_ads">Interstitial-Anzeigen</string>
+    <string name="btn_rewarded_ads">Belohnte Anzeigen</string>
+    <string name="btn_rewarded_interstitial_ads">Belohnte Interstitial-Anzeigen</string>
     <string name="btn_event">Ereignis</string>
     <string name="btn_box">Box</string>
     <string name="msg_button_clicked">%1$s angeklickt</string>
@@ -40,7 +42,6 @@
     <string name="rate_give_feedback">Feedback geben</string>
     <string name="rate_on_play_store">Im Play Store bewerten</string>
     <string name="rate_close">Schließen</string>
-    <string name="rate_no_store">Play Store konnte nicht geöffnet werden</string>
     <string name="feedback_title">Teile dein Feedback</string>
     <string name="feedback_hint">Bitte nenne uns mehr Details, damit wir dein Problem schneller finden und lösen können (mindestens 6 Zeichen)</string>
     <string name="feedback_submit">Senden</string>
@@ -48,7 +49,6 @@
     <string name="feedback_too_short">Bitte gib mindestens 6 Zeichen ein</string>
     <string name="feedback_email_subject">Feedback zu %1$s</string>
     <string name="feedback_email_body">App: %1$s (Version %2$s)\nBewertung: %3$d / 5\nKategorien: %4$s\n\nFeedback:\n%5$s\n\n---\nGerät: %6$s\nAndroid: %7$s</string>
-    <string name="feedback_no_email_app">Keine E-Mail-App gefunden</string>
     <string name="feedback_header">Feedback</string>
     <string name="exit_dialog_title">App beenden</string>
     <string name="exit_dialog_message">Möchtest du die App wirklich beenden?</string>
@@ -56,14 +56,7 @@
     <string name="exit_dialog_btn_exit">Beenden</string>
     <string name="btn_preload">Vorladen</string>
     <string name="btn_clear">Löschen</string>
-    <string name="toast_preload_cleared">Vorladung gelöscht</string>
     <string name="btn_show">Anzeigen</string>
-    <string name="toast_native_preloaded">Native Anzeige vorgeladen: %1$s</string>
-    <string name="toast_native_preload_failed">Vorladen der nativen Anzeige fehlgeschlagen: %1$s</string>
-    <string name="toast_native_preload_disabled">Vorladen nativer Anzeigen ist deaktiviert</string>
-    <string name="toast_banner_preloaded">Banner vorgeladen: %1$s</string>
-    <string name="toast_banner_preload_failed">Vorladen des Banners fehlgeschlagen: %1$s</string>
-    <string name="toast_banner_preload_disabled">Vorladen von Bannern ist deaktiviert</string>
     <string-array name="feedback_categories">
         <item>Abstürze</item>
         <item>Schlechte Qualität</item>

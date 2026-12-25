@@ -29,7 +29,6 @@ class ShowNativeActivity : BaseActivity() {
         binding = ActivityShowNativeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        logScreenEvent("Create")
         applySystemBarInsets()
 
         val type = nativeTypeFromIntent()
@@ -43,7 +42,7 @@ class ShowNativeActivity : BaseActivity() {
         styleButtons().forEach { (button, buttonStyle) -> button.alpha = if (buttonStyle == NativeStyle.STYLE_1) 1f else 0.4f }
 
         onBackPressedDispatcher.addCallback(this) {
-            logScreenEvent("Back")
+            logPreloadedAds("onBack")
             finish()
         }
 
@@ -54,7 +53,6 @@ class ShowNativeActivity : BaseActivity() {
         binding.styleButtons.isVisible = type == NativeType.BIG
         styleButtons().forEach { (button, style) ->
             button.setOnClickListener {
-                logScreenEvent("Style${style.ordinal + 1}Click")
 
                 // The selected style is shown solid, the others faded
                 styleButtons().forEach { (button, buttonStyle) -> button.alpha = if (buttonStyle == style) 1f else 0.4f }
@@ -78,6 +76,7 @@ class ShowNativeActivity : BaseActivity() {
             style,
             "NativeAct_native", // The same key that is used for preload must be used in show.
             if (type == NativeType.BIG) AdsConfig.nativeBigHeightDp else null,
+            true,
         )
     }
 

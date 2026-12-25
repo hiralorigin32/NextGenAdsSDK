@@ -10,8 +10,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
-import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
+import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.R
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.net.toUri
@@ -28,11 +27,9 @@ object SplashForceUpdateDialog {
         }
 
         view.findViewById<TextView>(R.id.btnUpdateApp).setOnClickListener {
-            NativeAdAnalytics.logEventE("ForceUpdateClick")
             open(activity, newAppUrl)
         }
 
-        NativeAdAnalytics.logEventE("ForceUpdateShow")
 
         return Dialog(activity).apply {
             setCancelable(false)
@@ -41,15 +38,15 @@ object SplashForceUpdateDialog {
             window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
             window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             show()
+            NextGenAds.logEvent("ForceUpdateDialogShow")
         }
     }
 
     private fun open(activity: Activity, url: String) {
         try {
             activity.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
-        } catch (e: ActivityNotFoundException) {
-            NativeAdAnalytics.logEventE("ForceUpdateOpenFail")
-            Toast.makeText(activity, R.string.nextgen_update_open_failed, Toast.LENGTH_SHORT).show()
+        } catch (_: ActivityNotFoundException) {
+            // Nothing can open the link; the dialog stays on screen
         }
     }
 }

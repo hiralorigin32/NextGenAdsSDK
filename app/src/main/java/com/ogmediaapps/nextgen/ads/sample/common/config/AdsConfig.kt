@@ -21,6 +21,8 @@ object AdsConfig {
     var EXIT_NATIVE_ID = "ca-app-pub-3940256099942544/2247696110"
     var FULL_SCREEN_NATIVE_ID = "ca-app-pub-3940256099942544/1044960115"
     var INTER_ID = "ca-app-pub-3940256099942544/1033173712"
+    var REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
+    var REWARDED_INTER_ID = "ca-app-pub-3940256099942544/5354046379"
     var LANGUAGE_INTER_ID = "/21775744923/example/interstitial"
     var APP_OPEN_ID = "ca-app-pub-3940256099942544/9257395921"
     var SPLASH_INTER_ID = "ca-app-pub-3940256099942544/1033173712"
@@ -38,6 +40,9 @@ object AdsConfig {
     var showBanner = true
     var showAllBanner = true
     var showMainBanner = true
+
+    var showPaidEvent = true
+
     var showNative = true
     var showLanguageNative = true
     var showExitNative = true
@@ -45,17 +50,16 @@ object AdsConfig {
     // Seconds after the full screen native ad appears before its close button is shown
     var fullScreenNativeCloseDelaySec = 5
     // Height in dp of the BIG native ad; null = not set, the SDK default (300dp) is used
-    var nativeBigHeightDp: Int = 300
+    var nativeBigHeightDp: Int = 280
     // Remote Config: true = full-screen native hides the status bar and navigation bar (swipe to show them briefly)
     var fullScreenHideSystemBars = true
     var isInterAdsEnabled = true
+    var isRewardedAdsEnabled = true
     var showSplashAd = true
     var interMaxShow = GoogleInterAds.DEFAULT_MAX_SHOW
     var interGapBetweenInter = GoogleInterAds.DEFAULT_GAP_BETWEEN_INTER
     var interCountdownMs = GoogleInterAds.DEFAULT_COUNTDOWN_MS
     var isAppOpenEnabled = true
-    // Remote Config: true = preload again after a preloaded ad is shown; false = preloaded ad is used once only
-    var reloadPreloadAfterShow = false
     var updateCheckEnabled = true
     var updateMinVersionCode = 0
     var forceUpdate = false

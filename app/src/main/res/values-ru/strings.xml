@@ -6,6 +6,8 @@
     <string name="btn_full_screen_native">Нативная реклама на весь экран</string>
     <string name="btn_banner_ads">Баннерная реклама</string>
     <string name="btn_interstitial_ads">Межстраничная реклама</string>
+    <string name="btn_rewarded_ads">Реклама с вознаграждением</string>
+    <string name="btn_rewarded_interstitial_ads">Межстраничная реклама с вознаграждением</string>
     <string name="btn_event">Событие</string>
     <string name="btn_box">Бокс</string>
     <string name="msg_button_clicked">Нажато: %1$s</string>
@@ -40,7 +42,6 @@
     <string name="rate_give_feedback">Оставить отзыв</string>
     <string name="rate_on_play_store">Оценить в Play Маркете</string>
     <string name="rate_close">Закрыть</string>
-    <string name="rate_no_store">Не удалось открыть Play Маркет</string>
     <string name="feedback_title">Поделитесь отзывом</string>
     <string name="feedback_hint">Расскажите подробнее, чтобы мы быстрее нашли и решили вашу проблему (не менее 6 символов)</string>
     <string name="feedback_submit">Отправить</string>
@@ -48,7 +49,6 @@
     <string name="feedback_too_short">Введите не менее 6 символов</string>
     <string name="feedback_email_subject">Отзыв о %1$s</string>
     <string name="feedback_email_body">Приложение: %1$s (версия %2$s)\nОценка: %3$d / 5\nКатегории: %4$s\n\nОтзыв:\n%5$s\n\n---\nУстройство: %6$s\nAndroid: %7$s</string>
-    <string name="feedback_no_email_app">Почтовое приложение не найдено</string>
     <string name="feedback_header">Отзыв</string>
     <string name="exit_dialog_title">Выход из приложения</string>
     <string name="exit_dialog_message">Вы действительно хотите выйти из приложения?</string>
@@ -56,14 +56,7 @@
     <string name="exit_dialog_btn_exit">Выйти</string>
     <string name="btn_preload">Предзагрузить</string>
     <string name="btn_clear">Очистить</string>
-    <string name="toast_preload_cleared">Предзагрузка очищена</string>
     <string name="btn_show">Показать</string>
-    <string name="toast_native_preloaded">Нативная реклама предзагружена: %1$s</string>
-    <string name="toast_native_preload_failed">Не удалось предзагрузить нативную рекламу: %1$s</string>
-    <string name="toast_native_preload_disabled">Предзагрузка нативной рекламы отключена</string>
-    <string name="toast_banner_preloaded">Баннер предзагружен: %1$s</string>
-    <string name="toast_banner_preload_failed">Не удалось предзагрузить баннер: %1$s</string>
-    <string name="toast_banner_preload_disabled">Предзагрузка баннеров отключена</string>
     <string-array name="feedback_categories">
         <item>Сбои</item>
         <item>Плохое качество</item>

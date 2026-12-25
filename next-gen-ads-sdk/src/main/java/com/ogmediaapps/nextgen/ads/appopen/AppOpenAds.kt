@@ -13,12 +13,14 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import androidx.core.content.ContextCompat
+import com.google.android.libraries.ads.mobile.sdk.common.AdValue
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAdEventCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
 import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
@@ -45,6 +47,7 @@ object AppOpenAds {
     private var installed = false
     private var appContext: Context? = null
     private var adUnitId: String? = null
+    private var onPaidEvent = true
 
     // False until updateAdUnitId() when install(waitForAdUnitId = true): no load before then
     private var isAdUnitIdReady = true
@@ -109,9 +112,19 @@ object AppOpenAds {
     @JvmStatic
     fun isLoaded(): Boolean = ad != null && !isExpired()
 
+    internal fun status(): String? = if (isLoaded()) "ready" else if (loading) "loading" else null
+
     @JvmStatic
     @JvmOverloads
-    fun install(application: Application, adUnitId: String, isEnabled: Boolean = true, waitForAdUnitId: Boolean = false) {
+    fun install(
+        application: Application,
+        adUnitId: String,
+        isEnabled: Boolean = true,
+        waitForAdUnitId: Boolean = false,
+        /** true: the SDK also records the ad's revenue with [NextGenPaidEventManager]. [NextGenAdCallback.onAdPaid] is called either way. */
+        onPaidEvent: Boolean = true,
+    ) {
+        this.onPaidEvent = onPaidEvent
         this.adUnitId = adUnitId
         this.isEnabled = isEnabled
         if (!installed) isAdUnitIdReady = !waitForAdUnitId
@@ -278,6 +291,11 @@ object AppOpenAds {
                     NativeAdAnalytics.logShowed(PLACEMENT)
                     callback?.onAdShowed()
                 }
+            }
+
+            override fun onAdPaid(value: AdValue) {
+                mainHandler.post { callback?.onAdPaid(value) }
+                if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
             }
 
             override fun onAdClicked() {

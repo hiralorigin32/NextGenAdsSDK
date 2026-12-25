@@ -4,9 +4,9 @@ import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import android.view.MotionEvent
+import com.ogmediaapps.nextgen.ads.NextGenAds
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
-import com.ogmediaapps.nextgen.ads.NextGenAds
 import androidx.appcompat.app.AppCompatActivity
 import com.ogmediaapps.nextgen.ads.sample.databinding.ViewHeaderBinding
 import com.ogmediaapps.nextgen.ads.sample.language.NextGenLanguage
@@ -17,18 +17,8 @@ import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
 
 open class BaseActivity : AppCompatActivity() {
 
-    private val eventPrefix get() = javaClass.simpleName.removeSuffix("Activity") + "Act"
-
-    protected fun logScreenEvent(action: String, params: Bundle = Bundle()) =
-        NextGenAds.logEvent(eventPrefix + action, params)
-
     private var attachedLanguage: String? = null
 
-    /**
-     * Language this screen always shows, whatever the user picked or the device uses; null follows the
-     * picked language. Read in attachBaseContext, before the subclass is initialised: override with a
-     * getter returning a constant, not with a stored property.
-     */
     protected open val fixedLanguageCode: String? get() = null
 
     override fun attachBaseContext(newBase: Context) {
@@ -42,31 +32,35 @@ open class BaseActivity : AppCompatActivity() {
         window.decorView.layoutDirection = resources.configuration.layoutDirection
         NextGenLanguage.clearAppLocale()
 
-//        swipeEdgeHeight = (10 * resources.displayMetrics.density).toInt()
+        swipeEdgeHeight = (10 * resources.displayMetrics.density).toInt()
+
+        logPreloadedAds("onCreate")
     }
 
 
-//    private var swipeEdgeHeight = 0
-//    private var blockTouch = false
-//
-//    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-//        when (ev.actionMasked) {
-//            MotionEvent.ACTION_DOWN -> if (ev.y >= window.decorView.height - swipeEdgeHeight) {
-//                blockTouch = true
-//            }
-//
-//            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (blockTouch) {
-//                blockTouch = false
-//                return true
-//            }
-//        }
-//
-//        if (blockTouch) {
-//            return true
-//        }
-//
-//        return super.dispatchTouchEvent(ev)
-//    }
+    protected fun logPreloadedAds(event: String) = NextGenAds.logPreloadedAds("${javaClass.simpleName} $event")
+
+    private var swipeEdgeHeight = 0
+    private var blockTouch = false
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> if (ev.y >= window.decorView.height - swipeEdgeHeight) {
+                blockTouch = true
+            }
+
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (blockTouch) {
+                blockTouch = false
+                return true
+            }
+        }
+
+        if (blockTouch) {
+            return true
+        }
+
+        return super.dispatchTouchEvent(ev)
+    }
 
     // Remote Config fullScreenHideSystemBars: hide the status bar and navigation bar (a swipe shows them briefly)
      fun applySystemBarVisibility() {

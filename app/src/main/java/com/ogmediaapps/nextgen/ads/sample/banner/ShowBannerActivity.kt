@@ -22,9 +22,8 @@ class ShowBannerActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        logScreenEvent("Create")
         onBackPressedDispatcher.addCallback(this) {
-            logScreenEvent("Back")
+            logPreloadedAds("onBack")
             finish()
         }
         enableEdgeToEdge()
@@ -42,8 +41,9 @@ class ShowBannerActivity : BaseActivity() {
             AdsConfig.showAllBanner,
             AdsConfig.bannerShowMoreApp,
             AdsConfig.bannerOnlyShowMoreApp,
-            AdCallback("ShowBanner"),
-            "BannerAct_banner") // The same key that is used for preload must be used in show.
+            true,
+            callback = AdCallback("ShowBanner"),
+            preloadKey = "BannerAct_banner") // The same key that is used for preload must be used in show.
     }
 
     private fun bannerTypeFromIntent(): BannerType {

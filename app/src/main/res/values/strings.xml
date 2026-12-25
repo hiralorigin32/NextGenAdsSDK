@@ -8,6 +8,8 @@
     <string name="btn_native_ads">Native Ads</string>
     <string name="btn_banner_ads">Banner Ads</string>
     <string name="btn_interstitial_ads">Interstitial Ads</string>
+    <string name="btn_rewarded_ads">Rewarded Ads</string>
+    <string name="btn_rewarded_interstitial_ads">Rewarded Interstitial Ads</string>
     <string name="btn_full_screen_native">Full Screen Native Ad</string>
     <string name="btn_event">Event</string>
     <string name="btn_box">Box</string>
@@ -51,7 +53,6 @@
     <string name="rate_give_feedback">Give Feedback</string>
     <string name="rate_on_play_store">Rate on Play Store</string>
     <string name="rate_close">Close</string>
-    <string name="rate_no_store">Could not open the Play Store</string>
     <string name="feedback_title">Share your feedback</string>
     <string name="feedback_hint">Please tell us more details so that we can locate and solve your problem faster (at least 6 characters)</string>
     <string name="feedback_submit">Submit</string>
@@ -60,7 +61,6 @@
     <string name="feedback_email" translatable="false"></string>
     <string name="feedback_email_subject">%1$s Feedback</string>
     <string name="feedback_email_body">App: %1$s (version %2$s)\nRating: %3$d / 5\nCategories: %4$s\n\nFeedback:\n%5$s\n\n---\nDevice: %6$s\nAndroid: %7$s</string>
-    <string name="feedback_no_email_app">No email app found</string>
     <string name="feedback_header">Feedback</string>
     <string-array name="feedback_categories">
         <item>Crashes</item>
@@ -80,14 +80,7 @@
 
     <string name="btn_preload">Preload</string>
     <string name="btn_clear">Clear</string>
-    <string name="toast_preload_cleared">Preload cleared</string>
     <string name="btn_show">Show</string>
-    <string name="toast_native_preloaded">Native ad preloaded: %1$s</string>
-    <string name="toast_native_preload_failed">Native ad preload failed: %1$s</string>
-    <string name="toast_native_preload_disabled">Native ad preload is disabled</string>
-    <string name="toast_banner_preloaded">Banner ad preloaded: %1$s</string>
-    <string name="toast_banner_preload_failed">Banner ad preload failed: %1$s</string>
-    <string name="toast_banner_preload_disabled">Banner ad preload is disabled</string>
 
     <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
 

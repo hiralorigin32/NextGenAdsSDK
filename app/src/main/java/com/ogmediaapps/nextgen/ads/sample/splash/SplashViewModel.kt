@@ -132,6 +132,7 @@ class SplashViewModel(
             AdsConfig.SPLASH_INTER_ID,
             AdsConfig.SPLASH_APP_OPEN_ID,
             AdCallback("Splash"),
+            onPaidEvent = true,
         )
         return true
     }

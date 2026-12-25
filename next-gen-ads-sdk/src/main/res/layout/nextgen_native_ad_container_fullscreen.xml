@@ -3,15 +3,15 @@
     android:id="@+id/nextgen_native_ad_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FF000000">
+    android:background="@color/nextgen_ad_background_color">
 
-    <!-- Loading state. A spinner, because the light shimmer would flash on the black screen -->
+    <!-- Loading state. A spinner, not a full-screen shimmer -->
     <ProgressBar
         android:id="@+id/nextgen_native_ad_shimmer"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_gravity="center"
-        android:indeterminateTint="#FFFFFFFF" />
+        android:indeterminateTint="@color/nextgen_ad_textColor" />
 
     <include
         layout="@layout/nextgen_fullscreen_native_ad_view"

@@ -6,6 +6,8 @@
     <string name="btn_full_screen_native">Anuncio nativo a pantalla completa</string>
     <string name="btn_banner_ads">Anuncios de banner</string>
     <string name="btn_interstitial_ads">Anuncios intersticiales</string>
+    <string name="btn_rewarded_ads">Anuncios bonificados</string>
+    <string name="btn_rewarded_interstitial_ads">Intersticiales bonificados</string>
     <string name="btn_event">Evento</string>
     <string name="btn_box">Caja</string>
     <string name="msg_button_clicked">Se hizo clic en %1$s</string>
@@ -40,7 +42,6 @@
     <string name="rate_give_feedback">Enviar comentarios</string>
     <string name="rate_on_play_store">Calificar en Play Store</string>
     <string name="rate_close">Cerrar</string>
-    <string name="rate_no_store">No se pudo abrir Play Store</string>
     <string name="feedback_title">Comparte tus comentarios</string>
     <string name="feedback_hint">Cuéntanos más detalles para que podamos encontrar y resolver tu problema más rápido (al menos 6 caracteres)</string>
     <string name="feedback_submit">Enviar</string>
@@ -48,7 +49,6 @@
     <string name="feedback_too_short">Escribe al menos 6 caracteres</string>
     <string name="feedback_email_subject">Comentarios sobre %1$s</string>
     <string name="feedback_email_body">App: %1$s (versión %2$s)\nCalificación: %3$d / 5\nCategorías: %4$s\n\nComentarios:\n%5$s\n\n---\nDispositivo: %6$s\nAndroid: %7$s</string>
-    <string name="feedback_no_email_app">No se encontró ninguna app de correo</string>
     <string name="feedback_header">Comentarios</string>
     <string name="exit_dialog_title">Salir de la app</string>
     <string name="exit_dialog_message">¿Seguro que quieres salir de la aplicación?</string>
@@ -56,14 +56,7 @@
     <string name="exit_dialog_btn_exit">Salir</string>
     <string name="btn_preload">Precargar</string>
     <string name="btn_clear">Borrar</string>
-    <string name="toast_preload_cleared">Precarga borrada</string>
     <string name="btn_show">Mostrar</string>
-    <string name="toast_native_preloaded">Anuncio nativo precargado: %1$s</string>
-    <string name="toast_native_preload_failed">Error al precargar el anuncio nativo: %1$s</string>
-    <string name="toast_native_preload_disabled">La precarga de anuncios nativos está desactivada</string>
-    <string name="toast_banner_preloaded">Banner precargado: %1$s</string>
-    <string name="toast_banner_preload_failed">Error al precargar el banner: %1$s</string>
-    <string name="toast_banner_preload_disabled">La precarga de banners está desactivada</string>
     <string-array name="feedback_categories">
         <item>Fallos</item>
         <item>Mala calidad</item>

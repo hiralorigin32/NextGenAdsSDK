@@ -125,6 +125,12 @@ internal object BannerAdPreloader {
         while (entry.waiters.isNotEmpty()) entry.waiters.removeFirst()(null)
     }
 
+    /** "key: ready / loading" for every preload that holds or is loading an ad. Main thread only. */
+    fun status(): List<String> = entries.mapNotNull { (key, entry) ->
+        dropIfExpired(entry)
+        if (entry.ad != null) "$key: ready" else if (entry.loading) "$key: loading" else null
+    }
+
     private fun dropIfExpired(entry: Entry) {
         val ad = entry.ad ?: return
         if (SystemClock.elapsedRealtime() - entry.loadedAtMs > AD_EXPIRY_MS) {
