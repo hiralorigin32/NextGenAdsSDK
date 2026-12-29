@@ -5,7 +5,7 @@ plugins {
     id("maven-publish")
 }
 
-val libVersion = "1.0.0-alpha-11"
+val libVersion = "1.0.0-alpha-12"
 
 android {
     namespace = "com.ogmediaapps.nextgen.ads"
@@ -79,5 +79,6 @@ dependencies {
     implementation(libs.firebase.messaging)
     implementation(libs.firebase.perf)
 
-
+//    paideventsdk
+    api(libs.paidevent)
 }

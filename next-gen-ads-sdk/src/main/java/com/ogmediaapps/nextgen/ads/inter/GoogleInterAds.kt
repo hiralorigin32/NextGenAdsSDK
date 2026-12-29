@@ -10,13 +10,13 @@ import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdEventCallback
-import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
 import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.common.network.NetworkState
+import com.ogmediaapps.paidevent.PaidEventManager
 
 object GoogleInterAds {
 
@@ -248,7 +248,7 @@ object GoogleInterAds {
 
         override fun onAdPaid(value: AdValue) {
             activity.runOnUiThread { notify(showCallback) { onAdPaid(value) } }
-            if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+            if (onPaidEvent) PaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
         }
 
         override fun onAdClicked() {

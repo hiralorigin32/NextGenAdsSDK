@@ -18,14 +18,12 @@ import com.google.android.libraries.ads.mobile.sdk.banner.AdSize
 import com.google.android.libraries.ads.mobile.sdk.banner.AdView
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAd
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdEventCallback
-import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
-import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
 import com.ogmediaapps.nextgen.ads.R
 import com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout
 import com.ogmediaapps.nextgen.ads.moreapps.NextGenMoreAppsManager
@@ -33,6 +31,7 @@ import com.ogmediaapps.nextgen.ads.moreapps.model.MoreAppsApp
 import com.ogmediaapps.nextgen.ads.moreapps.ui.MoreAppsCardBinder
 import com.ogmediaapps.nextgen.ads.moreapps.ui.MoreAppsCardBinder.CardStyle
 import com.ogmediaapps.nextgen.ads.nativeads.ui.NativeAdShimmerView
+import com.ogmediaapps.paidevent.PaidEventManager
 
 internal class BannerAdLoader(
     private val activity: ComponentActivity,
@@ -162,7 +161,7 @@ internal class BannerAdLoader(
 
                 mainHandler.post { callback?.onAdPaid(value) }
 
-                if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+                if (onPaidEvent) PaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
             }
 
             override fun onAdClicked() {

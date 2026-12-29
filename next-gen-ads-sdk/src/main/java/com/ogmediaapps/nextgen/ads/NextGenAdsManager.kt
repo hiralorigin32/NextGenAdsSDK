@@ -14,6 +14,7 @@ import com.google.android.libraries.ads.mobile.sdk.initialization.AdapterStatus
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationStatus
 import com.ogmediaapps.nextgen.ads.NextGenAds
+import com.ogmediaapps.paidevent.PaidEventManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -71,7 +72,7 @@ object NextGenAdsManager {
         appContext = context.applicationContext
 
         // paid event tracking manager init
-        NextGenPaidEventManager.init(context.applicationContext)
+        PaidEventManager.init(context.applicationContext)
 
         scope.launch(Dispatchers.Default) {
             initMutex.withLock {

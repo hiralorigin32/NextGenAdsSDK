@@ -20,7 +20,6 @@ import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
 import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
-import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
@@ -28,6 +27,7 @@ import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
 import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.common.network.NetworkState
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
+import com.ogmediaapps.paidevent.PaidEventManager
 import java.util.Collections
 import java.util.WeakHashMap
 import java.util.concurrent.CopyOnWriteArraySet
@@ -295,7 +295,7 @@ object AppOpenAds {
 
             override fun onAdPaid(value: AdValue) {
                 mainHandler.post { callback?.onAdPaid(value) }
-                if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+                if (onPaidEvent) PaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
             }
 
             override fun onAdClicked() {

@@ -16,18 +16,15 @@ import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdEventCallback
-import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
-import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
-import com.ogmediaapps.nextgen.ads.appopen.AppOpenAds
+import com.ogmediaapps.paidevent.PaidEventManager
 import java.lang.ref.WeakReference
 
 object SplashAds {
 
-    /** Per format, counted from when the request is actually sent (after the SDK init). */
     const val LOAD_TIMEOUT_MS = 5_000L
 
     internal enum class Format { INTER, OPEN }
@@ -216,7 +213,7 @@ object SplashAds {
 
                     override fun onAdPaid(value: AdValue) {
                         mainHandler.post { callback?.onAdPaid(value) }
-                        if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+                        if (onPaidEvent) PaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
                     }
 
                     override fun onAdClicked() = onClicked(format)
@@ -233,7 +230,7 @@ object SplashAds {
 
                     override fun onAdPaid(value: AdValue) {
                         mainHandler.post { callback?.onAdPaid(value) }
-                        if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+                        if (onPaidEvent) PaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
                     }
 
                     override fun onAdClicked() = onClicked(format)

@@ -19,6 +19,7 @@ retrofit = "2.11.0"
 glide = "4.16.0"
 kotlinxCoroutines = "1.9.0"
 lifecycle = "2.11.1"
+paidevent = "1.0.0-alpha-03"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -44,6 +45,10 @@ firebase-config = { group = "com.google.firebase", name = "firebase-config" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
 firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
 firebase-perf = { module = "com.google.firebase:firebase-perf" }
+
+# paidevent
+paidevent = { module = "com.github.hiralorigin32:PaidEvent", version.ref = "paidevent" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -21,7 +21,7 @@ import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.ogmediaapps.nextgen.ads.NextGenAds
 import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
-import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
+import com.ogmediaapps.paidevent.PaidEventManager
 
 /** Preloads and shows rewarded / rewarded interstitial ads. Call from [NextGenAds] only; everything runs on the main thread. */
 internal object RewardedAdLoader {
@@ -188,7 +188,7 @@ internal object RewardedAdLoader {
 
         fun paid(value: AdValue) = mainHandler.post {
             callback?.onAdPaid(value)
-            if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+            if (onPaidEvent) PaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
         }
 
         // Same as native / banner: a preload that was used is replaced when reloadPreloadAfterShow is on

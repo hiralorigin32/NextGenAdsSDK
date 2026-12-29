@@ -19,7 +19,6 @@ import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdEventCallback
-import com.ogmediaapps.nextgen.ads.NextGenPaidEventManager
 import com.ogmediaapps.nextgen.ads.NativeAdAnalytics
 import com.ogmediaapps.nextgen.ads.NextGenAdCallback
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
@@ -33,6 +32,7 @@ import com.ogmediaapps.nextgen.ads.appopen.AdTouchObserverLayout
 import com.ogmediaapps.nextgen.ads.moreapps.NextGenMoreAppsManager
 import com.ogmediaapps.nextgen.ads.moreapps.model.MoreAppsApp
 import com.ogmediaapps.nextgen.ads.moreapps.ui.MoreAppsCardBinder
+import com.ogmediaapps.paidevent.PaidEventManager
 import kotlinx.coroutines.launch
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader as GoogleNativeAdLoader
 
@@ -118,9 +118,8 @@ internal class NativeAdLoader(
 
     private fun requestGoogleAd() {
         val request = NativeAdRequest.Builder(adUnitId, listOf(NativeAd.NativeAdType.NATIVE))
-            // The full screen ad's close button sits at the top right, where AdChoices is by default
-            .apply { if (type == NativeType.FULL_SCREEN) setAdChoicesPlacement(AdChoicesPlacement.TOP_LEFT) }
-            .build()
+            .apply { if (type == NativeType.FULL_SCREEN) setAdChoicesPlacement(AdChoicesPlacement.TOP_LEFT) }.build()
+
         NativeAdAnalytics.logRequested(placement, adUnitId)
         callback?.onAdRequested()
 
@@ -158,12 +157,10 @@ internal class NativeAdLoader(
         nativeAd = ad
         ad.adEventCallback = object : NativeAdEventCallback {
 
-
             override fun onAdPaid(value: AdValue) {
                 mainHandler.post { callback?.onAdPaid(value) }
-                if (onPaidEvent) NextGenPaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
+                if (onPaidEvent) PaidEventManager.trackAdRevenueMicros(value.valueMicros, value.currencyCode)
             }
-
 
             override fun onAdImpression() {
                 NativeAdAnalytics.logShowed(placement)
@@ -175,8 +172,8 @@ internal class NativeAdLoader(
                 mainHandler.post { callback?.onAdClicked() }
             }
 
-
         }
+
         bindNativeAd(adView, ad)
         Log.e(TAG, "$type native loaded ($adUnitId)")
         reveal(adView)
