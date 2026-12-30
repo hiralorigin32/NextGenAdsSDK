@@ -98,7 +98,7 @@ object AdsRemoteConfig {
         AdsConfig.bannerShowMoreApp = getBoolean("bannerShowMoreApp", AdsConfig.bannerShowMoreApp)
         AdsConfig.bannerOnlyShowMoreApp = getBoolean("bannerOnlyShowMoreApp", AdsConfig.bannerOnlyShowMoreApp)
         AdsConfig.nativeShowMoreApp = getBoolean("nativeShowMoreApp", AdsConfig.nativeShowMoreApp)
-//        AdsConfig.nativeOnlyShowMoreApp = getBoolean("nativeOnlyShowMoreApp", AdsConfig.nativeOnlyShowMoreApp)
+        AdsConfig.nativeOnlyShowMoreApp = getBoolean("nativeOnlyShowMoreApp", AdsConfig.nativeOnlyShowMoreApp)
         AdsConfig.languageNativeShowMoreApp = getBoolean("languageNativeShowMoreApp", AdsConfig.languageNativeShowMoreApp)
         AdsConfig.languageNativeOnlyShowMoreApp = getBoolean("languageNativeOnlyShowMoreApp", AdsConfig.languageNativeOnlyShowMoreApp)
         AdsConfig.exitNativeShowMoreApp = getBoolean("exitNativeShowMoreApp", AdsConfig.exitNativeShowMoreApp)

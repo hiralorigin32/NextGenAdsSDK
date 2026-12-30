@@ -17,24 +17,24 @@ internal object NativeAdAnalytics {
     @Volatile
     var isLogEnabled = false
 
+    // Ad load and show steps are written to Logcat only; they are not analytics events
     fun logRequested(placement: String, adUnitId: String? = null, attempt: String? = null) =
-        log(placement, "requested", bundleOf("ad_unit_id" to adUnitId, "attempt" to attempt))
+        logAd(placement, "requested", "ad_unit_id" to adUnitId, "attempt" to attempt)
 
     fun logLoaded(placement: String, adUnitId: String? = null, loadTimeMs: Long? = null) =
-        log(placement, "loaded", bundleOf("ad_unit_id" to adUnitId, "load_time_ms" to loadTimeMs))
-
+        logAd(placement, "loaded", "ad_unit_id" to adUnitId, "load_time_ms" to loadTimeMs)
 
     fun logFailed(placement: String, adUnitId: String? = null, code: Any? = null, reason: String? = null, loadTimeMs: Long? = null, stage: String? = null) =
-        log(placement, "failed", bundleOf("ad_unit_id" to adUnitId, "error_code" to code, "error_reason" to reason, "load_time_ms" to loadTimeMs, "stage" to stage))
+        logAd(placement, "failed", "ad_unit_id" to adUnitId, "error_code" to code, "error_reason" to reason, "load_time_ms" to loadTimeMs, "stage" to stage)
 
     fun logShowFailed(placement: String, code: Any? = null, reason: String? = null) =
-        log(placement, "show_failed", bundleOf("error_code" to code, "error_reason" to reason))
+        logAd(placement, "show_failed", "error_code" to code, "error_reason" to reason)
 
     fun logClicked(placement: String) {
         AppOpenAds.onAdClicked()
-        log(placement, "clicked")
+        logEventE("${placement}_clicked")
     }
-    fun logShowed(placement: String) = log(placement, "showed")
+    fun logShowed(placement: String) = logAd(placement, "showed")
     // No event, but App Open must know the user is leaving through an ad
     fun onMoreAppsClicked() = AppOpenAds.onAdClicked()
 
@@ -69,17 +69,9 @@ internal object NativeAdAnalytics {
         }
     }
 
-    private fun log(placement: String, suffix: String, params: Bundle = Bundle()) = logEventE("${placement}_$suffix", params)
-
-    private fun bundleOf(vararg pairs: Pair<String, Any?>) = Bundle().apply {
-        pairs.forEach { (key, value) ->
-            when (value) {
-                null -> Unit
-                is Int -> putInt(key, value)
-                is Long -> putLong(key, value)
-                else -> putString(key, value.toString().take(100))
-            }
-        }
+    private fun logAd(placement: String, step: String, vararg details: Pair<String, Any?>) {
+        val text = details.filter { it.second != null }.joinToString { "${it.first}=${it.second}" }
+        logDebug("${placement}_$step $text".trim())
     }
 
     private fun sanitizeEventName(raw: String): String {

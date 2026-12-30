@@ -330,15 +330,14 @@ NextGenPaidEventManager.init(this)</code></pre>
 <table>
 <tr><th>Group</th><th>Events</th></tr>
 <tr><td>SDK initialisation</td><td><code>Initialized_NextGenAdsSDK</code>, <code>MobileAds_initialize_request</code>, <code>MobileAds_initialize_done</code></td></tr>
-<tr><td>Ads</td><td><code>&lt;placement&gt;_requested</code>, <code>_loaded</code>, <code>_failed</code>, <code>_showed</code>, <code>_clicked</code></td></tr>
-<tr><td>Full screen ads only</td><td><code>&lt;placement&gt;_show_failed</code> (interstitial, rewarded, splash, App Open)</td></tr>
-<tr><td>Preload</td><td><code>banner_preload_*</code> and <code>native_preload_*</code> (<code>requested</code>, <code>loaded</code>, <code>failed</code>)</td></tr>
+<tr><td>Ads</td><td><code>&lt;placement&gt;_clicked</code></td></tr>
 <tr><td>Revenue</td><td><code>Total_Ads_Revenue_001</code>, <code>_005</code>, <code>_01</code></td></tr>
 <tr><td>GDPR</td><td><code>GDPR_Dialog_Request</code>, <code>GDPR_Dialog_Show</code></td></tr>
 <tr><td>Update dialogs</td><td><code>InAppUpdateImmediateShow</code>, <code>InAppUpdateFlexibleShow</code>, <code>ForceUpdateDialogShow</code></td></tr>
 </table>
 <p>Placements: <code>banner_&lt;type&gt;</code>, <code>native_&lt;type&gt;</code>, <code>inter</code>, <code>app_open</code>, <code>splash_inter</code>, <code>splash_open</code>, <code>rewarded</code>, <code>rewarded_inter</code>. Send your own event with <code>NextGenAds.logEvent(name, params)</code>.</p>
 <p>All SDK logs use the Logcat tag <code>NextGenAds</code>. Search for <code>event_name</code> to see only the events.</p>
+<p>Ad load and show steps are Logcat logs only, not Firebase events: <code>&lt;placement&gt;_requested</code>, <code>_loaded</code>, <code>_failed</code>, <code>_showed</code> and, for full screen ads, <code>_show_failed</code>. Preloads use <code>banner_preload_*</code> and <code>native_preload_*</code>.</p>
 
 <hr>
 

@@ -29,6 +29,8 @@ class ShowNativeActivity : BaseActivity() {
         binding = ActivityShowNativeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        applySystemBarInsets()
+
         val type = nativeTypeFromIntent()
         setupHeader(binding.header, type.labelRes())
 

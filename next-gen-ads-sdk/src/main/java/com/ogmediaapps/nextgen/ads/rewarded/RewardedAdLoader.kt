@@ -40,7 +40,10 @@ internal object RewardedAdLoader {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val slots = HashMap<String, Slot>()
-    private var isShowingAd = false
+
+    @Volatile
+    var isShowingAd = false
+        private set
 
     fun preload(adUnitId: String, key: String, type: RewardedType, callback: NextGenAdCallback?) {
         mainHandler.post {

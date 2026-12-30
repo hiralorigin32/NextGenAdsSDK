@@ -27,6 +27,8 @@ import com.ogmediaapps.nextgen.ads.NextGenAds.TAG
 import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.common.network.NetworkState
 import com.ogmediaapps.nextgen.ads.inter.GoogleInterAds
+import com.ogmediaapps.nextgen.ads.rewarded.RewardedAdLoader
+import com.ogmediaapps.nextgen.ads.splash.SplashAds
 import com.ogmediaapps.paidevent.PaidEventManager
 import java.util.Collections
 import java.util.WeakHashMap
@@ -139,6 +141,8 @@ object AppOpenAds {
             override fun onActivityStopped(activity: Activity) {
                 if (!startedActivities.remove(activity)) return
                 if (startedCount == 0 && !activity.isChangingConfigurations && !showing) {
+                    // Leaving and coming back while another full-screen ad is up must not add an App Open on top of it
+                    if (isOtherAdShowing()) return logDebug("App left while a full-screen ad is showing: App Open won't show on return")
                     if (isScreenOff()) {
                         // Device locked / screen timed out while in the app: unlocking is not a return to the app
                         return logDebug("Screen turned off (device locked): App Open won't show on unlock")
@@ -220,6 +224,9 @@ object AppOpenAds {
 
     private fun isExpired() = SystemClock.elapsedRealtime() - loadedAtMs > AD_EXPIRY_MS
 
+    // Interstitial, rewarded / rewarded interstitial or splash
+    private fun isOtherAdShowing() = GoogleInterAds.isShowingAd || RewardedAdLoader.isShowingAd || SplashAds.isShowingAd
+
     private fun isGoogleAdScreen(activity: Activity) = activity.javaClass.name.startsWith("com.google.android.")
 
     private fun load() {
@@ -274,7 +281,7 @@ object AppOpenAds {
 
     private fun show(activity: Activity) {
         if (!isEnabled) return
-        if (GoogleInterAds.isShowingAd) return logDebug("App Open skipped: an interstitial is showing")
+        if (isOtherAdShowing()) return logDebug("App Open skipped: another full-screen ad is showing")
         if (!NetworkState.isOnline(activity)) return logDebug("App Open skipped: no internet")
         val loaded = ad
         if (loaded == null || isExpired()) {
