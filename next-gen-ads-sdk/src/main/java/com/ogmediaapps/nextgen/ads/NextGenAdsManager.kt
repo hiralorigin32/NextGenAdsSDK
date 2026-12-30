@@ -121,11 +121,8 @@ object NextGenAdsManager {
             } ?: false
             _isReady.value = ready
 
-            if (!alreadyInitialized && ready) {
-                NextGenAds.logEvent("MobileAds_initialize_done")
-            }
-
             if (ready) {
+                NextGenAds.logEvent("MobileAds_initialize_done")
                 onAdsReadyAction?.invoke(appContext!!)
             }
         } catch (e: Exception) {
