@@ -12,7 +12,7 @@
     <string name="btn_rewarded_interstitial_ads">Rewarded Interstitial Ads</string>
     <string name="btn_full_screen_native">Full Screen Native Ad</string>
     <string name="btn_event">Event</string>
-    <string name="btn_box">Box</string>
+    <string name="btn_box">Event Box</string>
     <string name="msg_button_clicked">%1$s clicked</string>
 
     <string name="btn_simple_banner">Simple Banner</string>

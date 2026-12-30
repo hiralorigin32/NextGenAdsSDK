@@ -106,7 +106,6 @@
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_box"
-                android:visibility="gone"
                 app:backgroundTint="@null" />
 
         </LinearLayout>
