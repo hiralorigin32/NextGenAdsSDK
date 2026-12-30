@@ -4,7 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import com.google.android.libraries.ads.mobile.sdk.MobileAds

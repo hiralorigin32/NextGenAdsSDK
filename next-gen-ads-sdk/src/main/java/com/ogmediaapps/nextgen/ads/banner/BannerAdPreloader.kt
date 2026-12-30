@@ -4,7 +4,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAd
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRequest
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
@@ -41,7 +41,6 @@ internal object BannerAdPreloader {
         if (entry.ad != null) callback?.onAdLoaded()
         if (entry.ad != null || entry.loading) return
         entry.loading = true
-        Log.e(TAG, "Preloading banner ad ($key)")
         NativeAdAnalytics.logRequested(PLACEMENT, adUnitId)
         callback?.onAdRequested()
 
@@ -56,7 +55,6 @@ internal object BannerAdPreloader {
                 }
 
                 override fun onAdFailedToLoad(adError: LoadAdError) {
-                    Log.e(TAG, "Banner preload failed ($key): ${adError.code} ${adError.message}")
                     NativeAdAnalytics.logFailed(PLACEMENT, adUnitId, adError.code, adError.message)
                     mainHandler.post {
                         callback?.onAdFailedToLoad(adError.code.toString(), adError.message)
@@ -110,7 +108,6 @@ internal object BannerAdPreloader {
             if (!NextGenAds.reloadPreloadAfterShow) { entry.ad = ad; entry.loadedAtMs = SystemClock.elapsedRealtime() }
             waiter(ad)
         } else {
-            Log.e(TAG, "Banner preload loaded ($key)")
             entry.ad = ad
             entry.loadedAtMs = SystemClock.elapsedRealtime()
         }

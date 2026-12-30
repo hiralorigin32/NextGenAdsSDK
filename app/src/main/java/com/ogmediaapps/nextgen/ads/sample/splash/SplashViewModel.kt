@@ -110,16 +110,27 @@ class SplashViewModel(
     fun preloadLanguageNativeOnce() {
         if (languagePreloadStarted) return
         languagePreloadStarted = true
-        preloadLanguageNative()
+        preloadLanguageNative(object : AdCallback("LanguageNativePreload") {
+            // Not loaded: try again the next time the splash comes to the foreground
+            override fun onAdFailedToLoad(code: String, message: String) {
+                super.onAdFailedToLoad(code, message)
+                languagePreloadStarted = false
+            }
+
+            override fun onAdHidden() {
+                super.onAdHidden()
+                languagePreloadStarted = false
+            }
+        })
     }
 
-    fun preloadLanguageNative() {
+    fun preloadLanguageNative(callback: AdCallback = AdCallback("LanguageNativePreload")) {
         NextGenAds.preloadLaguageNative(
             AdsConfig.LANGUAGE_BIG_NATIVE_ID,
             AdsConfig.LANGUAGE_SMALL_NATIVE_ID,
             AdsConfig.isBigNativeLanguage(),
             AdsConfig.showLanguageNative && !AdsConfig.languageNativeOnlyShowMoreApp,
-            AdCallback("LanguageNativePreload"),
+            callback,
         )
     }
 

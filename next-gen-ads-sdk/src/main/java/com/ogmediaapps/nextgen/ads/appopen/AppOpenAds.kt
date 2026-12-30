@@ -11,7 +11,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import androidx.core.content.ContextCompat
 import com.google.android.libraries.ads.mobile.sdk.common.AdValue
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
@@ -242,7 +242,6 @@ object AppOpenAds {
         ad = null
         val unitId = adUnitId ?: return logDebug("App Open load skipped: install() was never called")
         loading = true
-        logDebug("Requesting Google App Open ad, adUnitId=$unitId")
         val request = AdRequest.Builder(unitId).build()
         NativeAdAnalytics.logRequested(PLACEMENT, unitId)
         callback?.onAdRequested()
@@ -259,7 +258,6 @@ object AppOpenAds {
                         }
                         this@AppOpenAds.ad = ad
                         loadedAtMs = SystemClock.elapsedRealtime()
-                        logDebug("Google App Open ad LOADED, adUnitId=$unitId")
                         NativeAdAnalytics.logLoaded(PLACEMENT, unitId)
                         callback?.onAdLoaded()
                     }
@@ -268,7 +266,6 @@ object AppOpenAds {
                 override fun onAdFailedToLoad(adError: LoadAdError) {
                     mainHandler.post {
                         loading = false
-                        logDebug("Google App Open ad FAILED, adUnitId=$unitId, code=${adError.code}, message=${adError.message}")
                         NativeAdAnalytics.logFailed(PLACEMENT, unitId, adError.code, adError.message)
                         callback?.onAdFailedToLoad(adError.code.toString(), adError.message)
                         // The ID changed while this was loading: try again with the new one
@@ -294,7 +291,6 @@ object AppOpenAds {
                 mainHandler.post {
                     showing = true
                     isShowingAd = true
-                    logDebug("App Open SHOWED")
                     NativeAdAnalytics.logShowed(PLACEMENT)
                     callback?.onAdShowed()
                 }
@@ -306,7 +302,6 @@ object AppOpenAds {
             }
 
             override fun onAdClicked() {
-                logDebug("App Open CLICKED")
                 NativeAdAnalytics.logClicked(PLACEMENT)
                 mainHandler.post { callback?.onAdClicked() }
             }

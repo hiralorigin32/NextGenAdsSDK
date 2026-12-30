@@ -3,7 +3,7 @@ package com.ogmediaapps.nextgen.ads.splash
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.google.android.libraries.ads.mobile.sdk.common.AdValue
@@ -29,7 +29,8 @@ object SplashAds {
 
     internal enum class Format { INTER, OPEN }
 
-    private enum class State { IDLE, LOADING, LOADED, SHOWING, FAILED }
+    // RETRY: the load failed while the splash was in the background; show() tries it again
+    private enum class State { IDLE, LOADING, LOADED, SHOWING, FAILED, RETRY }
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -91,6 +92,7 @@ object SplashAds {
             State.LOADED -> showLoaded()
             State.LOADING -> Log.e(TAG, "Splash ad: waiting for the load")
             State.SHOWING -> Log.e(TAG, "Splash ad: already showing; continuing when it is closed")
+            State.RETRY -> loadStep()
             State.IDLE, State.FAILED -> finish("nothing to show")
         }
     }
@@ -131,7 +133,6 @@ object SplashAds {
         state = State.LOADING
         val gen = ++generation
         val adUnitId = if (format == Format.INTER) interAdUnitId else openAdUnitId
-        Log.e(TAG, "Splash ad: loading $format, adUnitId=$adUnitId")
 
         val request = AdRequest.Builder(adUnitId).build()
         NativeAdAnalytics.logRequested(placement(format), adUnitId)
@@ -179,18 +180,28 @@ object SplashAds {
         state = State.LOADED
         NativeAdAnalytics.logLoaded(placement(steps[stepIndex]))
         callback?.onAdLoaded()
-        Log.e(TAG, "Splash ad: ${steps[stepIndex]} loaded")
         if (onDone != null) showLoaded()
     }
 
     private fun onStepFailed(gen: Int, reason: String) {
         if (gen != generation) return
         cancelTimeout()
-        Log.e(TAG, "Splash ad: $reason")
         steps.getOrNull(stepIndex)?.let { NativeAdAnalytics.logFailed(placement(it), reason = reason) }
         callback?.onAdFailedToLoad("splash", reason)
+        // The user left the app: don't skip the format or move on from here, try again when they are back.
+        // An ad that still arrives for this request (after a timeout) is kept.
+        if (isSplashInBackground()) {
+            state = State.RETRY
+            Log.e(TAG, "Splash ad: splash is in the background; will retry when it is back")
+            return
+        }
         stepIndex++
         loadStep()
+    }
+
+    private fun isSplashInBackground(): Boolean {
+        val owner = showActivity?.get() as? LifecycleOwner ?: return false
+        return !owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
     }
 
     private fun showLoaded() {
@@ -270,7 +281,6 @@ object SplashAds {
     private fun onShowFailed(message: String) {
         mainHandler.post {
             isShowingAd = false
-            Log.e(TAG, "Splash ad: ${steps.getOrNull(stepIndex)} failed to show: $message")
             steps.getOrNull(stepIndex)?.let { NativeAdAnalytics.logShowFailed(placement(it), reason = message) }
             callback?.onAdFailedToShow(message)
             stepIndex++

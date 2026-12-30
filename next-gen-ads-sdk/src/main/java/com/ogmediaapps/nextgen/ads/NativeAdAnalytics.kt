@@ -1,7 +1,7 @@
 package com.ogmediaapps.nextgen.ads
 
 import android.os.Bundle
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import com.google.firebase.analytics.analytics
 import com.google.firebase.Firebase
 import com.ogmediaapps.nextgen.ads.common.extensions.toFirebaseEventName
@@ -60,7 +60,7 @@ internal object NativeAdAnalytics {
     fun logEventE(eventName: String, params: Bundle = Bundle()) {
         try {
             val name = sanitizeEventName(eventName)
-            logDebug(FIREBASE_EVENT_TAG, "event_name = $name")
+            android.util.Log.e(FIREBASE_EVENT_TAG, "event_name = $name")
             EventLogStore.add(name, params)
             Firebase.analytics.logEvent(name, params)
             OGEventBoxLog.log(name, params)

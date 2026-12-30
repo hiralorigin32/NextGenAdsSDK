@@ -2,7 +2,7 @@ package com.ogmediaapps.nextgen.ads.inter
 
 import android.app.Activity
 import android.os.CountDownTimer
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import com.google.android.libraries.ads.mobile.sdk.common.AdValue
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
@@ -121,7 +121,6 @@ object GoogleInterAds {
             slot.ad != null -> return skipLoad(unitId, "already loaded", onResult, true)
         }
         slot.loading = true
-        logDebug("Requesting Google interstitial, adUnitId=$unitId")
         val request = AdRequest.Builder(unitId).build()
         NativeAdAnalytics.logRequested(PLACEMENT, unitId)
         callback?.onAdRequested()
@@ -132,7 +131,6 @@ object GoogleInterAds {
                     activity.runOnUiThread {
                         slot.loading = false
                         slot.ad = ad
-                        logDebug("Google interstitial LOADED, adUnitId=$unitId")
                         NativeAdAnalytics.logLoaded(PLACEMENT, unitId)
                         callback?.onAdLoaded()
                         onResult?.invoke(true)
@@ -142,7 +140,6 @@ object GoogleInterAds {
                 override fun onAdFailedToLoad(adError: LoadAdError) {
                     activity.runOnUiThread {
                         slot.loading = false
-                        logDebug("Google interstitial FAILED, adUnitId=$unitId, code=${adError.code}, message=${adError.message}")
                         NativeAdAnalytics.logFailed(PLACEMENT, unitId, adError.code, adError.message)
                         callback?.onAdFailedToLoad(adError.code.toString(), adError.message)
                         onResult?.invoke(false)
@@ -237,7 +234,6 @@ object GoogleInterAds {
             activity.runOnUiThread {
                 isShowingAd = true
                 shownCount++
-                logDebug("Interstitial SHOWED ($shownCount), adUnitId=$unitId")
                 NativeAdAnalytics.logShowed(PLACEMENT)
                 notify(showCallback) { onAdShowed() }
             }
@@ -252,7 +248,6 @@ object GoogleInterAds {
         }
 
         override fun onAdClicked() {
-            logDebug("Interstitial CLICKED")
             NativeAdAnalytics.logClicked(PLACEMENT)
             activity.runOnUiThread { notify(showCallback) { onAdClicked() } }
         }
@@ -273,7 +268,6 @@ object GoogleInterAds {
             activity.runOnUiThread {
                 slot.ad = null
                 isShowingAd = false
-                logDebug("Interstitial FAILED TO SHOW: ${fullScreenContentError.message}")
                 NativeAdAnalytics.logShowFailed(PLACEMENT, reason = fullScreenContentError.message)
                 notify(showCallback) { onAdFailedToShow(fullScreenContentError.message) }
                 onDismissed?.invoke()

@@ -192,8 +192,8 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
             if (event.params.isNotEmpty()) out.append("\n    ").append(event.params)
             out.append("\n")
             val color = when {
-                event.name.endsWith("failed") -> "#FF8A80"
-                event.name.endsWith("showed") || event.name.endsWith("clicked") -> "#B9F6CA"
+                event.name.contains("fail", ignoreCase = true) -> "#FF8A80"
+                event.name.contains("showed", ignoreCase = true) || event.name.contains("clicked", ignoreCase = true) -> "#B9F6CA"
                 else -> null
             }
             if (color != null) out.setSpan(ForegroundColorSpan(color.toColorInt()), start, out.length, 0)
@@ -255,7 +255,7 @@ class EventLogOverlay private constructor() : Application.ActivityLifecycleCallb
     override fun onActivityDestroyed(activity: Activity) = Unit
 
     companion object {
-        private const val MAX_LINES = 100
+        private const val MAX_LINES = 500
 
         /** Shows the panel on every screen. Does nothing in a release build. */
         fun install(application: Application) {

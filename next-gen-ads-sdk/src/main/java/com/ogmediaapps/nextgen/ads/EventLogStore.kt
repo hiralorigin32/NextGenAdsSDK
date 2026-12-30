@@ -6,7 +6,7 @@ import android.os.Looper
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * Keeps the latest analytics events (ad events and screen events) in memory,
+ * Keeps the latest analytics events and SDK log lines in memory,
  * so an app can show them in a debug panel. Nothing is saved to disk.
  */
 object EventLogStore {

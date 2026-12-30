@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup

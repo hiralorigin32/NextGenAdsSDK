@@ -2,7 +2,7 @@ package com.ogmediaapps.nextgen.ads
 
 import android.content.Context
 import android.content.pm.PackageManager
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner

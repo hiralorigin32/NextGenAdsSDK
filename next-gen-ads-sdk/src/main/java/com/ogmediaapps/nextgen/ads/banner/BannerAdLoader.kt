@@ -2,7 +2,7 @@ package com.ogmediaapps.nextgen.ads.banner
 
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -138,7 +138,6 @@ internal class BannerAdLoader(
                     }
 
                     override fun onAdFailedToLoad(adError: LoadAdError) {
-                        Log.e(TAG, "$type banner failed to load ($adUnitId): ${adError.code} ${adError.message}")
                         NativeAdAnalytics.logFailed(placement, adUnitId, adError.code, adError.message)
                         mainHandler.post {
                             if (!isReleased) callback?.onAdFailedToLoad(adError.code.toString(), adError.message)
@@ -173,7 +172,6 @@ internal class BannerAdLoader(
 
     private fun onGoogleAdLoaded() {
         if (isReleased) return
-        Log.e(TAG, "$type banner loaded ($adUnitId)")
         removeShimmer()
         callback?.onAdLoaded()
     }

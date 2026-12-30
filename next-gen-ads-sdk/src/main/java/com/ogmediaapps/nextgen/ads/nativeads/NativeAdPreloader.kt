@@ -3,7 +3,7 @@ package com.ogmediaapps.nextgen.ads.nativeads
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
@@ -35,7 +35,6 @@ internal object NativeAdPreloader {
         if (entry.ad != null) callback?.onAdLoaded()
         if (entry.ad != null || entry.loading) return@post
         entry.loading = true
-        Log.e(TAG, "Preloading native ad ($key)")
         val request = NativeAdRequest.Builder(adUnitId, listOf(NativeAd.NativeAdType.NATIVE)).build()
         NativeAdAnalytics.logRequested(PLACEMENT, adUnitId)
         callback?.onAdRequested()
@@ -51,7 +50,6 @@ internal object NativeAdPreloader {
                 }
 
                 override fun onAdFailedToLoad(adError: LoadAdError) {
-                    Log.e(TAG, "Native preload failed ($adUnitId): ${adError.code} ${adError.message}")
                     NativeAdAnalytics.logFailed(PLACEMENT, adUnitId, adError.code, adError.message)
                     mainHandler.post {
                         callback?.onAdFailedToLoad(adError.code.toString(), adError.message)
@@ -94,11 +92,9 @@ internal object NativeAdPreloader {
         val waiter = entry.waiters.removeFirstOrNull()
         failRemainingWaiters(entry)
         if (waiter != null) {
-            Log.e(TAG, "Native preload loaded; ($key)")
             if (!NextGenAds.reloadPreloadAfterShow) { entry.ad = ad; entry.loadedAtMs = SystemClock.elapsedRealtime() }
             waiter(ad)
         } else {
-            Log.e(TAG, "Native preload loaded ($key)")
             entry.ad = ad
             entry.loadedAtMs = SystemClock.elapsedRealtime()
         }

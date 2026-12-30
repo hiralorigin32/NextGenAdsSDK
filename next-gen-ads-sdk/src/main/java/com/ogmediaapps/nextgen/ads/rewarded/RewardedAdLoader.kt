@@ -3,7 +3,7 @@ package com.ogmediaapps.nextgen.ads.rewarded
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
 import com.google.android.libraries.ads.mobile.sdk.common.Ad
@@ -156,7 +156,6 @@ internal object RewardedAdLoader {
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 mainHandler.post {
                     slot.loading = false
-                    Log.e(TAG, "$type failed to load (${slot.adUnitId}): ${adError.code} ${adError.message}")
                     NativeAdAnalytics.logFailed(type.placement, slot.adUnitId, adError.code, adError.message)
                     callback?.onAdFailedToLoad(adError.code.toString(), adError.message)
                     val waiter = slot.waiter

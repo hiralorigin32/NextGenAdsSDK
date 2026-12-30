@@ -2,7 +2,7 @@ package com.ogmediaapps.nextgen.ads.gdpr
 
 import android.app.Activity
 import android.content.Context
-import android.util.Log
+import com.ogmediaapps.nextgen.ads.common.log.Log
 import com.google.android.ump.ConsentDebugSettings
 import com.google.android.ump.ConsentForm
 import com.google.android.ump.ConsentInformation

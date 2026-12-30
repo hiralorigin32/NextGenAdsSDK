@@ -14,6 +14,7 @@ import androidx.activity.viewModels
 import com.ogmediaapps.nextgen.ads.sample.common.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import com.ogmediaapps.nextgen.ads.splash.SplashAds
 import com.ogmediaapps.nextgen.ads.NextGenAdsManager
 import com.ogmediaapps.nextgen.ads.sample.common.config.AdsConfig
@@ -53,9 +54,9 @@ class SplashActivity : BaseActivity() {
 
         onBackPressedDispatcher.addCallback(this) {
             logPreloadedAds("onBack")
-            isEnabled = false
-            onBackPressedDispatcher.onBackPressed()
-            isEnabled = true
+            // Back only sends the app to the background (on every Android version): the splash stays alive,
+            // so its ad and the language preload carry on when the user returns.
+            moveTaskToBack(true)
         }
 
         // Transparent bars; icons dark on the light theme, light on the dark theme
@@ -128,7 +129,8 @@ class SplashActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         // Back on top (e.g. the consent form closed): a splash ad that loaded meanwhile can show now
-        if (viewModel.splashAdStarted && !viewModel.hasNavigated) attachSplashAd()
+        // or the next screen could not be opened because the app was in the background then.
+        if (viewModel.hasNavigated) continueToNextScreen() else if (viewModel.splashAdStarted) attachSplashAd()
     }
 
     // Registers this Activity for the splash ad: shown as soon as it is loaded, then the next screen opens.
@@ -193,6 +195,8 @@ class SplashActivity : BaseActivity() {
 
     private fun openNextScreen() {
         if (isFinishing || isDestroyed) return
+        // Never from the background (Android may block it): onResume comes back here
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
         val next = if (viewModel.needsLanguage()) {
             NextGenLanguage.createIntent(this, MainActivity::class.java)
         } else {
